@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -26,4 +28,12 @@ public record BudgetRuleRequest(
     @NotNull BudgetPeriod period,
     @NotNull @DecimalMin(value = "0.0", inclusive = false) BigDecimal limitAmount,
     @NotEmpty List<@NotNull @Min(1) @Max(1000) Integer> thresholds,
-    String callbackUrl) {}
+    String callbackUrl) {
+
+  /** Copies {@code thresholds}, keeping nulls so validation can report them. */
+  public BudgetRuleRequest {
+    thresholds = thresholds == null
+        ? null
+        : Collections.unmodifiableList(new ArrayList<>(thresholds));
+  }
+}

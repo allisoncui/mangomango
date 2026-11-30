@@ -11,4 +11,10 @@ import java.util.List;
  * @param message human-readable summary
  * @param details per-field problems, empty when not applicable
  */
-public record ErrorResponse(String error, String message, List<String> details) {}
+public record ErrorResponse(String error, String message, List<String> details) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+  public ErrorResponse {
+    details = List.copyOf(details);
+  }
+}

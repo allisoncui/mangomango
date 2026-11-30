@@ -35,6 +35,12 @@ public record BudgetStatus(
     List<Integer> crossedThresholds,
     List<Integer> newlyCrossedThresholds) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+  public BudgetStatus {
+    crossedThresholds = List.copyOf(crossedThresholds);
+    newlyCrossedThresholds = List.copyOf(newlyCrossedThresholds);
+  }
+
   /** Returns true when at least one alert threshold is crossed. */
   public boolean anyThresholdCrossed() {
     return !crossedThresholds.isEmpty();

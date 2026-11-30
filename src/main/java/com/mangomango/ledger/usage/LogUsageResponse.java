@@ -25,4 +25,10 @@ public record LogUsageResponse(
     int pricingVersion,
     List<BudgetStatus> budgets,
     boolean budgetThresholdBreached,
-    boolean alertTriggered) {}
+    boolean alertTriggered) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+  public LogUsageResponse {
+    budgets = List.copyOf(budgets);
+  }
+}
