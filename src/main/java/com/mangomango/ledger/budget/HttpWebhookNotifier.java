@@ -33,7 +33,18 @@ public class HttpWebhookNotifier implements WebhookNotifier {
           .retrieve()
           .toBodilessEntity();
     } catch (RestClientException | IllegalArgumentException ex) {
-      LOG.warn("Budget webhook to {} failed: {}", alert.callbackUrl(), ex.getMessage());
+      LOG.warn(
+          "Budget webhook to {} failed: {}",
+          singleLine(alert.callbackUrl()),
+          singleLine(ex.getMessage()));
     }
+  }
+
+  /**
+   * Replaces CR and LF with {@code _} so client-supplied text (the callback URL, and error
+   * messages that echo it) cannot forge extra log lines.
+   */
+  static String singleLine(String text) {
+    return text == null ? null : text.replace('\r', '_').replace('\n', '_');
   }
 }

@@ -69,4 +69,16 @@ class HttpWebhookNotifierTest {
     assertThatCode(() -> notifier.send(alert("http://127.0.0.1:1/hook")))
         .doesNotThrowAnyException();
   }
+
+  @Test
+  void singleLineReplacesCarriageReturnsAndLineFeeds() {
+    assertThat(HttpWebhookNotifier.singleLine("http://x/a\r\nFAKE LOG LINE\n"))
+        .isEqualTo("http://x/a__FAKE LOG LINE_");
+  }
+
+  @Test
+  void singleLineKeepsPlainTextAndNull() {
+    assertThat(HttpWebhookNotifier.singleLine("http://x/hook")).isEqualTo("http://x/hook");
+    assertThat(HttpWebhookNotifier.singleLine(null)).isNull();
+  }
 }
