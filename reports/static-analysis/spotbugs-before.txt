@@ -1,0 +1,121 @@
+SpotBugs 4.10.5 + FindSecBugs 1.14.0, effort Max, threshold Low
+Total bugs: 59
+
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetController.java:30
+    new com.mangomango.ledger.budget.BudgetController(BudgetService) may expose internal representation by storing an externally mutable object into BudgetController.budgetService
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/budget/BudgetController.java:39
+    com.mangomango.ledger.budget.BudgetController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/budget/BudgetController.java:69
+    com.mangomango.ledger.budget.BudgetController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/budget/BudgetController.java:61
+    com.mangomango.ledger.budget.BudgetController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/budget/BudgetController.java:54
+    com.mangomango.ledger.budget.BudgetController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/budget/BudgetController.java:48
+    com.mangomango.ledger.budget.BudgetController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/budget/BudgetRuleRequest.java:23
+    com.mangomango.ledger.budget.BudgetRuleRequest.thresholds() may expose internal representation by returning BudgetRuleRequest.thresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetRuleRequest.java:23
+    new com.mangomango.ledger.budget.BudgetRuleRequest(BudgetScope, String, BudgetPeriod, BigDecimal, List, String) may expose internal representation by storing an externally mutable object into BudgetRuleRequest.thresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/budget/BudgetRuleResponse.java:24
+    com.mangomango.ledger.budget.BudgetRuleResponse.crossedThresholds() may expose internal representation by returning BudgetRuleResponse.crossedThresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/budget/BudgetRuleResponse.java:24
+    com.mangomango.ledger.budget.BudgetRuleResponse.thresholds() may expose internal representation by returning BudgetRuleResponse.thresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetRuleResponse.java:24
+    new com.mangomango.ledger.budget.BudgetRuleResponse(String, UUID, BudgetScope, String, BudgetPeriod, BigDecimal, List, String, BigDecimal, BigDecimal, List) may expose internal representation by storing an externally mutable object into BudgetRuleResponse.crossedThresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetRuleResponse.java:24
+    new com.mangomango.ledger.budget.BudgetRuleResponse(String, UUID, BudgetScope, String, BudgetPeriod, BigDecimal, List, String, BigDecimal, BigDecimal, List) may expose internal representation by storing an externally mutable object into BudgetRuleResponse.thresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetService.java:43
+    new com.mangomango.ledger.budget.BudgetService(BudgetRuleRepository, BudgetAlertRepository, UsageEventRepository, ApplicationEventPublisher, Clock) may expose internal representation by storing an externally mutable object into BudgetService.alertRepository
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/budget/BudgetStatus.java:25
+    com.mangomango.ledger.budget.BudgetStatus.crossedThresholds() may expose internal representation by returning BudgetStatus.crossedThresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/budget/BudgetStatus.java:25
+    com.mangomango.ledger.budget.BudgetStatus.newlyCrossedThresholds() may expose internal representation by returning BudgetStatus.newlyCrossedThresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetStatus.java:25
+    new com.mangomango.ledger.budget.BudgetStatus(UUID, BudgetScope, String, Instant, Instant, BigDecimal, BigDecimal, BigDecimal, BigDecimal, List, List) may expose internal representation by storing an externally mutable object into BudgetStatus.crossedThresholds
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/BudgetStatus.java:25
+    new com.mangomango.ledger.budget.BudgetStatus(UUID, BudgetScope, String, Instant, Instant, BigDecimal, BigDecimal, BigDecimal, BigDecimal, List, List) may expose internal representation by storing an externally mutable object into BudgetStatus.newlyCrossedThresholds
+[P3 SECURITY] CRLF_INJECTION_LOGS  com/mangomango/ledger/budget/HttpWebhookNotifier.java:36
+    This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/budget/HttpWebhookNotifier.java:22
+    new com.mangomango.ledger.budget.HttpWebhookNotifier(RestClient) may expose internal representation by storing an externally mutable object into HttpWebhookNotifier.restClient
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/catalog/CatalogController.java:27
+    new com.mangomango.ledger.catalog.CatalogController(CatalogService) may expose internal representation by storing an externally mutable object into CatalogController.catalogService
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/catalog/CatalogController.java:36
+    com.mangomango.ledger.catalog.CatalogController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/catalog/CatalogController.java:49
+    com.mangomango.ledger.catalog.CatalogController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/catalog/CatalogController.java:56
+    com.mangomango.ledger.catalog.CatalogController is a Spring endpoint (Controller)
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/catalog/CatalogController.java:42
+    com.mangomango.ledger.catalog.CatalogController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/common/ErrorResponse.java:14
+    com.mangomango.ledger.common.ErrorResponse.details() may expose internal representation by returning ErrorResponse.details
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/common/ErrorResponse.java:14
+    new com.mangomango.ledger.common.ErrorResponse(String, String, List) may expose internal representation by storing an externally mutable object into ErrorResponse.details
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/metrics/MetricsController.java:36
+    com.mangomango.ledger.metrics.MetricsController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/metrics/UsageSummary.java:21
+    com.mangomango.ledger.metrics.UsageSummary.costBreakdown() may expose internal representation by returning UsageSummary.costBreakdown
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/metrics/UsageSummary.java:21
+    com.mangomango.ledger.metrics.UsageSummary.groups() may expose internal representation by returning UsageSummary.groups
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/metrics/UsageSummary.java:21
+    com.mangomango.ledger.metrics.UsageSummary.timeSeries() may expose internal representation by returning UsageSummary.timeSeries
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/metrics/UsageSummary.java:21
+    new com.mangomango.ledger.metrics.UsageSummary(Instant, Instant, Granularity, GroupBy, UsageStats, List, List, List) may expose internal representation by storing an externally mutable object into UsageSummary.costBreakdown
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/metrics/UsageSummary.java:21
+    new com.mangomango.ledger.metrics.UsageSummary(Instant, Instant, Granularity, GroupBy, UsageStats, List, List, List) may expose internal representation by storing an externally mutable object into UsageSummary.groups
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/metrics/UsageSummary.java:21
+    new com.mangomango.ledger.metrics.UsageSummary(Instant, Instant, Granularity, GroupBy, UsageStats, List, List, List) may expose internal representation by storing an externally mutable object into UsageSummary.timeSeries
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/recommendation/RecommendationController.java:30
+    com.mangomango.ledger.recommendation.RecommendationController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    com.mangomango.ledger.recommendation.RecommendationResponse.excluded() may expose internal representation by returning RecommendationResponse.excluded
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    com.mangomango.ledger.recommendation.RecommendationResponse.rankedOptions() may expose internal representation by returning RecommendationResponse.rankedOptions
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    com.mangomango.ledger.recommendation.RecommendationResponse.weights() may expose internal representation by returning RecommendationResponse.weights
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    new com.mangomango.ledger.recommendation.RecommendationResponse(RecommendationResponse$Option, RecommendationResponse$Option, boolean, Map, List, List) may expose internal representation by storing an externally mutable object into RecommendationResponse.excluded
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    new com.mangomango.ledger.recommendation.RecommendationResponse(RecommendationResponse$Option, RecommendationResponse$Option, boolean, Map, List, List) may expose internal representation by storing an externally mutable object into RecommendationResponse.rankedOptions
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationResponse.java:20
+    new com.mangomango.ledger.recommendation.RecommendationResponse(RecommendationResponse$Option, RecommendationResponse$Option, boolean, Map, List, List) may expose internal representation by storing an externally mutable object into RecommendationResponse.weights
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/recommendation/RecommendationResponse.java:42
+    com.mangomango.ledger.recommendation.RecommendationResponse$Option.scoreBreakdown() may expose internal representation by returning RecommendationResponse$Option.scoreBreakdown
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationResponse.java:42
+    new com.mangomango.ledger.recommendation.RecommendationResponse$Option(String, String, int, int, BigDecimal, Double, Double, long, double, Map) may expose internal representation by storing an externally mutable object into RecommendationResponse$Option.scoreBreakdown
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationService.java:58
+    new com.mangomango.ledger.recommendation.RecommendationService(CatalogService, BudgetService, UsageEventRepository, LedgerProperties, Clock) may expose internal representation by storing an externally mutable object into RecommendationService.budgetService
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/recommendation/RecommendationService.java:57
+    new com.mangomango.ledger.recommendation.RecommendationService(CatalogService, BudgetService, UsageEventRepository, LedgerProperties, Clock) may expose internal representation by storing an externally mutable object into RecommendationService.catalogService
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/savings/SavingsController.java:30
+    com.mangomango.ledger.savings.SavingsController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/savings/SavingsRequest.java:19
+    com.mangomango.ledger.savings.SavingsRequest.alternatives() may expose internal representation by returning SavingsRequest.alternatives
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/savings/SavingsRequest.java:19
+    new com.mangomango.ledger.savings.SavingsRequest(Instant, Instant, String, List) may expose internal representation by storing an externally mutable object into SavingsRequest.alternatives
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/savings/SavingsResponse.java:25
+    com.mangomango.ledger.savings.SavingsResponse.alternatives() may expose internal representation by returning SavingsResponse.alternatives
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/savings/SavingsResponse.java:25
+    com.mangomango.ledger.savings.SavingsResponse.excluded() may expose internal representation by returning SavingsResponse.excluded
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/savings/SavingsResponse.java:25
+    com.mangomango.ledger.savings.SavingsResponse.unknownModelsUsed() may expose internal representation by returning SavingsResponse.unknownModelsUsed
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/savings/SavingsResponse.java:25
+    new com.mangomango.ledger.savings.SavingsResponse(Instant, Instant, String, long, BigDecimal, long, int, List, List, List) may expose internal representation by storing an externally mutable object into SavingsResponse.alternatives
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/savings/SavingsResponse.java:25
+    new com.mangomango.ledger.savings.SavingsResponse(Instant, Instant, String, long, BigDecimal, long, int, List, List, List) may expose internal representation by storing an externally mutable object into SavingsResponse.excluded
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/savings/SavingsResponse.java:25
+    new com.mangomango.ledger.savings.SavingsResponse(Instant, Instant, String, long, BigDecimal, long, int, List, List, List) may expose internal representation by storing an externally mutable object into SavingsResponse.unknownModelsUsed
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/savings/SavingsService.java:37
+    new com.mangomango.ledger.savings.SavingsService(UsageEventRepository, CatalogService) may expose internal representation by storing an externally mutable object into SavingsService.catalogService
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP  com/mangomango/ledger/usage/LogUsageResponse.java:21
+    com.mangomango.ledger.usage.LogUsageResponse.budgets() may expose internal representation by returning LogUsageResponse.budgets
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/usage/LogUsageResponse.java:21
+    new com.mangomango.ledger.usage.LogUsageResponse(UUID, boolean, BigDecimal, int, List, boolean, boolean) may expose internal representation by storing an externally mutable object into LogUsageResponse.budgets
+[P3 SECURITY] SPRING_ENDPOINT  com/mangomango/ledger/usage/UsageController.java:35
+    com.mangomango.ledger.usage.UsageController is a Spring endpoint (Controller)
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/usage/UsageService.java:42
+    new com.mangomango.ledger.usage.UsageService(UsageEventRepository, CatalogService, BudgetService, Clock) may expose internal representation by storing an externally mutable object into UsageService.budgetService
+[P2 MALICIOUS_CODE] EI_EXPOSE_REP2  com/mangomango/ledger/usage/UsageService.java:41
+    new com.mangomango.ledger.usage.UsageService(UsageEventRepository, CatalogService, BudgetService, Clock) may expose internal representation by storing an externally mutable object into UsageService.catalogService

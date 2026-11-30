@@ -22,8 +22,8 @@
     <java.version>21</java.version>
     <checkstyle.version>10.26.1</checkstyle.version>
     <!-- Analysis tools new enough to read JDK 26 class files, so the build also passes when Maven
-         runs on a JDK newer than 21: PMD 7.17.0 (bundled with maven-pmd-plugin 3.28.0) and
-         JaCoCo 0.8.13 cannot. -->
+         runs on a JDK newer than 21: PMD 7.17.0 (bundled with maven-pmd-plugin 3.28.0),
+         JaCoCo 0.8.13 and SpotBugs 4.9.3 cannot. -->
     <pmd.version>7.30.0</pmd.version>
   </properties>
 
@@ -143,6 +143,34 @@
         <executions>
           <execution>
             <id>pmd</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <version>4.10.5.0</version>
+        <configuration>
+          <effort>Max</effort>
+          <threshold>Low</threshold>
+          <xmlOutput>true</xmlOutput>
+          <excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
+          <plugins>
+            <plugin>
+              <groupId>com.h3xstream.findsecbugs</groupId>
+              <artifactId>findsecbugs-plugin</artifactId>
+              <version>1.14.0</version>
+            </plugin>
+          </plugins>
+        </configuration>
+        <executions>
+          <execution>
+            <id>spotbugs</id>
             <phase>verify</phase>
             <goals>
               <goal>check</goal>
