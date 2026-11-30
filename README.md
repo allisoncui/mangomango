@@ -9,7 +9,7 @@ providers itself.
 
 ## Build, run and test
 
-Requires Java 21 and Maven. All build, run and test configuration is in the repository:
+Requires Java 21 or newer (CI uses 21) and Maven. All build, run and test configuration is in the repository:
 [`pom.xml`](pom.xml), [`src/main/resources/application.yml`](src/main/resources/application.yml),
 [`docker-compose.yml`](docker-compose.yml) and [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
@@ -49,7 +49,7 @@ own tests; see [`clients/usage-cli`](clients/usage-cli).
 - **Checkstyle** with the **Google Java Style** ruleset (`google_checks.xml`, bundled with
   Checkstyle), configured in [`pom.xml`](pom.xml). It checks main and test code, and any warning
   fails the build.
-- **PMD** with its default Maven ruleset, run during `mvn verify`.
+- **PMD** 7.30.0 with its default Maven ruleset, run during `mvn verify`.
 - Both run in CI on every pull request.
 
 ### Reports for the `t2-iteration-1` release
