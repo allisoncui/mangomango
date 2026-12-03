@@ -299,5 +299,13 @@ class SavingsServiceTest {
       assertThat(response.alternatives().get(0).projectedCost()).isEqualByComparingTo("0");
       assertThat(response.alternatives().get(0).savingsPercent()).isEqualByComparingTo("0");
     }
+
+    @Test
+    void rejectsStartEqualToEnd() {
+      assertThatThrownBy(() -> service.analyze("c1", new SavingsRequest(START, START, null, null)))
+          .isInstanceOf(ValidationException.class)
+          .hasMessageContaining("start must be before end");
+      verifyNoInteractions(usageRepository, catalogService);
+    }
   }
 }

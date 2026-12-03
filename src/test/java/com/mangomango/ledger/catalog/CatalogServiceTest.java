@@ -91,4 +91,37 @@ class CatalogServiceTest {
         .isInstanceOf(ValidationException.class)
         .hasMessageContaining("No price");
   }
+
+  private static ModelPrice version(int version, Instant effective) {
+    return new ModelPrice("openai", "gpt-x", version, BigDecimal.ONE, BigDecimal.ONE, null, 8000,
+        3, effective, effective);
+  }
+
+  @Test
+  void currentOrLatestPrefersTheVersionInEffect() {
+    ModelPrice active = version(1, NOW.minusSeconds(100));
+    when(repository.findInEffectAt("openai", "gpt-x", NOW)).thenReturn(Optional.of(active));
+
+    assertThat(service.currentOrLatest(ModelKey.of("openai", "gpt-x"))).contains(active);
+    verify(repository, never()).findTopByProviderAndModelIdOrderByVersionDesc(any(), any());
+  }
+
+  @Test
+  void currentOrLatestFallsBackToTheLatestVersionWhenNoneIsInEffectYet() {
+    ModelPrice future = version(1, NOW.plusSeconds(3_600));
+    when(repository.findInEffectAt("openai", "gpt-x", NOW)).thenReturn(Optional.empty());
+    when(repository.findTopByProviderAndModelIdOrderByVersionDesc("openai", "gpt-x"))
+        .thenReturn(Optional.of(future));
+
+    assertThat(service.currentOrLatest(ModelKey.of("openai", "gpt-x"))).contains(future);
+  }
+
+  @Test
+  void currentOrLatestIsEmptyForAnUnknownModel() {
+    when(repository.findInEffectAt("openai", "nope", NOW)).thenReturn(Optional.empty());
+    when(repository.findTopByProviderAndModelIdOrderByVersionDesc("openai", "nope"))
+        .thenReturn(Optional.empty());
+
+    assertThat(service.currentOrLatest(ModelKey.of("openai", "nope"))).isEmpty();
+  }
 }

@@ -279,6 +279,19 @@ class UsageServiceTest {
       verify(repository, never()).save(any());
       verifyNoInteractions(budgetService);
     }
+
+    @Test
+    void acceptsCachedTokensEqualToInputTokens() {
+      when(catalogService.requirePriceAt(GPT_4O, CALL_TIME)).thenReturn(PRICE);
+      when(repository.save(any(UsageEvent.class))).thenAnswer(inv -> inv.getArgument(0));
+      when(budgetService.evaluateAfterUsage(any())).thenReturn(List.of());
+
+      LogUsageResponse response = service.log("c1",
+          request("openai", "gpt-4o", 1_000L, 0L, 1_000L, CALL_TIME, null));
+
+      // Every input token at the $1.25 cached rate, per million.
+      assertThat(response.cost()).isEqualByComparingTo("0.00125");
+    }
   }
 
   @Nested
