@@ -34,6 +34,13 @@ public record SavingsResponse(
     List<Excluded> excluded,
     List<String> unknownModelsUsed) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+  public SavingsResponse {
+    alternatives = List.copyOf(alternatives);
+    excluded = List.copyOf(excluded);
+    unknownModelsUsed = List.copyOf(unknownModelsUsed);
+  }
+
   /**
    * One alternative model's projected cost.
    *

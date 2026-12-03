@@ -1,0 +1,3 @@
+SpotBugs 4.10.5 + FindSecBugs 1.14.0, effort Max, threshold Low
+Total bugs: 0
+

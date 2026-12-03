@@ -9,12 +9,12 @@ providers itself.
 
 ## Build, run and test
 
-Requires Java 21 and Maven. All build, run and test configuration is in the repository:
+Requires Java 21 or newer (CI uses 21) and Maven. All build, run and test configuration is in the repository:
 [`pom.xml`](pom.xml), [`src/main/resources/application.yml`](src/main/resources/application.yml),
 [`docker-compose.yml`](docker-compose.yml) and [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ```bash
-mvn verify                      # Checkstyle, unit + API tests, JaCoCo report, PMD
+mvn verify                      # Checkstyle, unit + API tests, JaCoCo report, PMD, SpotBugs
 mvn test                        # unit + API tests only
 mvn test -Dtest=UsageServiceTest   # one test class
 mvn spring-boot:run             # starts on :8080 with in-memory H2 and a sample catalog
@@ -30,7 +30,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 93 unit and API tests in
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 101 unit and API tests in
 one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
@@ -49,8 +49,13 @@ own tests; see [`clients/usage-cli`](clients/usage-cli).
 - **Checkstyle** with the **Google Java Style** ruleset (`google_checks.xml`, bundled with
   Checkstyle), configured in [`pom.xml`](pom.xml). It checks main and test code, and any warning
   fails the build.
-- **PMD** with its default Maven ruleset, run during `mvn verify`.
-- Both run in CI on every pull request.
+- **PMD** 7.30.0 with its default Maven ruleset, run during `mvn verify`.
+- **SpotBugs** 4.10.5 bug finder with the **FindSecBugs** 1.14.0 security plugin, all default
+  detectors at the strictest settings (`effort=Max`, `threshold=Low`), run on the service during
+  `mvn verify`; any finding fails the build. Disabled checks and their reasons are in
+  [`spotbugs-exclude.xml`](spotbugs-exclude.xml). Before/after reports (59 bugs found, 0 after
+  fixes) and what was fixed: [`reports/static-analysis/`](reports/static-analysis/README.md).
+- All three run in CI on every pull request.
 
 ### Reports for the `t2-iteration-1` release
 
@@ -325,7 +330,9 @@ patterns.
 The Markdown documentation (this README, [`SPEC.md`](SPEC.md) and
 [`clients/usage-cli/README.md`](clients/usage-cli/README.md)) was also drafted with AI help, as the
 prompts table below records, but carries no inline header. The contents of [`reports/`](reports) are
-Checkstyle and JaCoCo tool output rather than written code.
+Checkstyle, JaCoCo and SpotBugs tool output rather than written code, except
+[`reports/static-analysis/README.md`](reports/static-analysis/README.md), which was drafted with AI
+help and carries the header comment.
 
 ### Token usage
 
@@ -347,3 +354,4 @@ throughout the development process, as well as the files affected by the changes
 | Fixing Checkstyle errors / updating Checkstyle configuration | "Fix these Checkstyle errors: [files and output]. We follow Google Java Style, enforced through Maven and GitHub Actions. Preserve behavior, and don't relax checks just to make the build pass. Run the Maven check and report the result." | Corrects style violations while maintaining the proposed Google Java Style and build enforcement. | Affected Java files; `pom.xml` (`maven-checkstyle-plugin` with `google_checks.xml`) and `.github/workflows/ci.yml` only if necessary |
 | Updating README | "Update the project layout section of README.md to match the actual directory tree and briefly explain each part's role. Don't list proposed components as if they already exist." | Updates the documented directory structure to reflect the actual repository. | `README.md` |
 | Add client README setup guide | "Write a setup and testing guide for the client we've actually built, based on its real code: prerequisites, starting the service and client, supported commands, how to verify output and common errors. Make clear that the client, not the ledger, calls AI providers. Include curl examples and use placeholders instead of real credentials." | Produces a setup and testing guide for the implemented demo client, consistent with its actual API usage. | `clients/usage-cli/README.md` |
+| Static analysis with SpotBugs | "Add SpotBugs with the FindSecBugs plugin to the service build at the strictest default settings and save the first report. Fix the real bugs it finds without changing API behavior; exclude only false positives, with a written reason for each. Re-run and save the after report, add tests for the fixes, and run it in CI." | Adds SpotBugs + FindSecBugs to `mvn verify`; makes record collections defensive copies; strips CR/LF from webhook failure logs; excludes Spring-injection and endpoint-marker findings with reasons; saves before (59) / after (0) reports. | `pom.xml`; `spotbugs-exclude.xml`; `.github/workflows/ci.yml`; ten record classes; `HttpWebhookNotifier.java`; `HttpWebhookNotifierTest.java`; `RecordCopiesTest.java`; `reports/static-analysis/` |

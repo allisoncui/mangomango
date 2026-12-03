@@ -34,6 +34,12 @@ public record BudgetRuleResponse(
     BigDecimal percentConsumed,
     List<Integer> crossedThresholds) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+  public BudgetRuleResponse {
+    thresholds = List.copyOf(thresholds);
+    crossedThresholds = List.copyOf(crossedThresholds);
+  }
+
   /** Combines a rule with its current status. */
   public static BudgetRuleResponse of(String status, BudgetRule rule, BudgetStatus current) {
     return new BudgetRuleResponse(

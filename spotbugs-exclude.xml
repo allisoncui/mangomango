@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated using Claude Code. -->
+<!--
+  SpotBugs checks turned off for this project, each with the reason. Everything else in the
+  default SpotBugs detectors and the FindSecBugs plugin runs at effort Max, threshold Low.
+-->
+<FindBugsFilter
+    xmlns="https://github.com/spotbugs/filter/3.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/3.1.0/spotbugs/etc/findbugsfilter.xsd">
+
+  <!--
+    SPRING_ENDPOINT (FindSecBugs) is informational: it flags every @RestController method as
+    "a Spring endpoint, review it" and reports no defect. The endpoints' inputs are validated
+    and covered by the API tests.
+  -->
+  <Match>
+    <Bug pattern="SPRING_ENDPOINT"/>
+  </Match>
+
+  <!--
+    EI_EXPOSE_REP2 on constructor-injected Spring beans (services, repositories, the RestClient)
+    in @Service/@RestController/@Component classes: Spring injects one shared singleton into each
+    collaborator on purpose, so "storing an externally mutable object" is the design, not a leak.
+    Records are not matched here; their mutable collections are copied instead.
+  -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Or>
+      <Class name="~.*Controller"/>
+      <Class name="~.*Service"/>
+      <Class name="com.mangomango.ledger.budget.HttpWebhookNotifier"/>
+    </Or>
+  </Match>
+</FindBugsFilter>

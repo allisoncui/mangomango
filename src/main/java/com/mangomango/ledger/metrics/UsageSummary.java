@@ -28,6 +28,13 @@ public record UsageSummary(
     List<TimePoint> timeSeries,
     List<Group> groups) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+  public UsageSummary {
+    costBreakdown = List.copyOf(costBreakdown);
+    timeSeries = List.copyOf(timeSeries);
+    groups = List.copyOf(groups);
+  }
+
   /**
    * Cost attributed to one model.
    *

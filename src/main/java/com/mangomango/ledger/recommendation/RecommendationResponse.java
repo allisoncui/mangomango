@@ -3,6 +3,8 @@
 package com.mangomango.ledger.recommendation;
 
 import java.math.BigDecimal;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +26,13 @@ public record RecommendationResponse(
     Map<String, Double> weights,
     List<Option> rankedOptions,
     List<Exclusion> excluded) {
+
+  /** Copies the collections, keeping weight order, so the record cannot change once built. */
+  public RecommendationResponse {
+    weights = Collections.unmodifiableMap(new LinkedHashMap<>(weights));
+    rankedOptions = List.copyOf(rankedOptions);
+    excluded = List.copyOf(excluded);
+  }
 
   /**
    * One scored model.
@@ -49,7 +58,13 @@ public record RecommendationResponse(
       Double errorRate,
       long sampleSize,
       double score,
-      Map<String, Double> scoreBreakdown) {}
+      Map<String, Double> scoreBreakdown) {
+
+    /** Copies {@code scoreBreakdown}, keeping its order. */
+    public Option {
+      scoreBreakdown = Collections.unmodifiableMap(new LinkedHashMap<>(scoreBreakdown));
+    }
+  }
 
   /**
    * A model left out of the ranking.
