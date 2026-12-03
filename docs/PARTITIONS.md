@@ -3,7 +3,8 @@
 
 For every major unit of the service and every API endpoint, this document lists the input
 partitions (valid and invalid), the boundary values at, below and above each limit, and the tests
-that target each one. Partitions that no test targets yet are marked **gap**.
+that target each one. Every partition listed has at least one test. Boundary tests that found a
+bug are listed under [Findings](#findings).
 
 All tests listed here run in `mvn test` / `mvn verify`, and so in CI on every pull request.
 
@@ -12,6 +13,7 @@ All tests listed here run in `mvn test` / `mvn verify`, and so in CI on every pu
 - **ID** names a partition: `V` valid, `I` invalid, `B` boundary value. IDs restart in each
   section, so `U2 V3` is partition V3 of unit U2.
 - **Tests** are given as `Class#method`, or `Class.Nested#method` for tests in a `@Nested` group.
+  For a `@ParameterizedTest`, the row that targets the partition is given in parentheses.
   `API` is short for [`LedgerApiTest`](../src/test/java/com/mangomango/ledger/LedgerApiTest.java).
   The other classes are in `src/test/java/com/mangomango/ledger/<package>/`.
 - A unit partition is usually tested in the unit test with test doubles; the same partition at the
@@ -24,7 +26,10 @@ doubles for its repositories and collaborators and a fixed `Clock`. Related case
 `@Nested` classes with their own setup (for example `UsageServiceTest.Replay` stubs a stored
 record that every replay case reuses). `LedgerApiTest` starts the application once on a random
 port; each test gets a fresh client ID and model-name suffix so tests share no data and need no
-ordering.
+ordering. Its boundary tests are grouped by endpoint in `@Nested` classes (`UsageBoundaries`,
+`BudgetBoundaries`, `CatalogBoundaries`, `RecommendationBoundaries`, `RangeBoundaries`,
+`ClientIsolation`) that reuse the outer class's server, setup and request helpers, and use
+`@ParameterizedTest` rows for the values at, below and above each limit.
 
 ---
 
@@ -37,6 +42,8 @@ ordering.
 | V1 | Non-blank ID | Returned trimmed | Every `API` test that succeeds, e.g. `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
 | I1 | Whitespace-only, e.g. `"   "` | `400` | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` |
 | I2 | Header absent | `400 malformed_request` | `API#logUsageRejectsUnknownModelAndInvalidPayload` (third request), `API#metricsRejectInvalidRangesAndParameters` (last request) |
+| B1 | 255 characters (the `client_id` column size) | Accepted | `API.UsageBoundaries#clientIdOf255CharactersIsAccepted` |
+| B2 | 256 characters | `400` expected; currently `409` (finding F1) | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (`@Disabled` until F1 is fixed) |
 
 HTTP strips whitespace around header values before the service sees them, so a whitespace-only
 header arrives as absent (I2) and a padded `" demo "` arrives as `demo`. We confirmed this on the
@@ -55,7 +62,7 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 | | I3 | Seen key, timestamp differs by 1 s | 409 | `UsageServiceTest.Replay#differentTimestampConflicts` |
 | `cachedInputTokens` vs `inputTokens` | V5 | Absent | Treated as 0 | `UsageServiceTest.NewReport#missingCachedTokensAreTreatedAsZero` |
 | | V6 | Below input (4,000 of 10,000) | Cached price applied | `UsageServiceTest.NewReport#pricesWithVersionInEffectAtRequestTimestamp` |
-| | B1 | Equal to input | Accepted | **gap** |
+| | B1 | Equal to input | Accepted, all input at cached price | `UsageServiceTest.Validation#acceptsCachedTokensEqualToInputTokens` |
 | | B2 | Input + 1 (1,001 of 1,000) | `ValidationException`, nothing stored | `UsageServiceTest.Validation#rejectsMoreCachedTokensThanInputTokens` |
 | `requestTimestamp` vs now + 5 min skew | V7 | In the past | Accepted | `UsageServiceTest.NewReport#*` |
 | | B3 | Exactly now + 5 min | Accepted | `UsageServiceTest.Validation#acceptsTimestampWithinAllowedClockSkew` |
@@ -78,10 +85,12 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 | V1 | No cached tokens | input and output priced per million | `CostCalculatorTest#pricesInputAndOutputPerMillionTokens` |
 | V2 | Cached tokens, model has a cached price | Cached portion at cached price | `CostCalculatorTest#cachedTokensUseCachedPrice` |
 | V3 | Cached tokens, no cached price | Cached portion at input price | `CostCalculatorTest#cachedTokensFallBackToInputPriceWhenNoCachedPrice` |
-| B2 | Every input token cached | Only cached and output price | **gap** |
+| B2 | Every input token cached | Only cached and output price | `CostCalculatorTest#everyInputTokenCachedUsesOnlyTheCachedAndOutputPrices` |
 | V4 | `Money.percent` with whole > 0 | `part / whole * 100`, 2 decimals | `BudgetServiceTest#firesEachNewlyCrossedThresholdOnceWithWebhook` (85%) |
-| B3 | `Money.percent` with whole = 0 | `0.00`, no division error | `SavingsServiceTest.Scope#noUsageInRangeGivesZeroCostsAndPercent` |
-| V5 | `Money.percent` with negative part | Negative percent (alternative costs more) | **gap** |
+| B3 | `Money.percent` with whole = 0 | `0.00`, no division error | `MoneyTest#percentOfZeroWholeIsZero`, `SavingsServiceTest.Scope#noUsageInRangeGivesZeroCostsAndPercent` |
+| V5 | `Money.percent` with negative part | Negative percent (alternative costs more) | `MoneyTest#percentOfNegativePartIsNegative` |
+| V6 | `Money.percent` with a repeating result | Rounded half-up to 2 decimals | `MoneyTest#percentRoundsHalfUpToTwoDecimals` |
+| B4 | `Money.tokenCost` exactly half of $0.000001 / just below | Rounds up / down | `MoneyTest#tokenCostRoundsHalfUpAtTheSixthDecimal` |
 
 ### U4 `CatalogService` (Op 5)
 
@@ -101,7 +110,9 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 | `activeModel` | V9 / I4 | Active version exists / does not | Version / `NotFoundException` (404) | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `history` | V10 / I5 | Model has versions / none | Oldest first / 404 | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `activeModels` | V11 | Mix of active and future versions | Only active ones | `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
-| `currentOrLatest` | V12 / V13 / I6 | In effect / only future versions / unknown | Active / latest / empty | Through doubles in `SavingsServiceTest`; the method itself: **gap** |
+| `currentOrLatest` | V12 | Version in effect | That version; latest not looked up | `CatalogServiceTest#currentOrLatestPrefersTheVersionInEffect` |
+| | V13 | Only future versions | Latest version | `CatalogServiceTest#currentOrLatestFallsBackToTheLatestVersionWhenNoneIsInEffectYet` |
+| | I6 | Unknown model | Empty | `CatalogServiceTest#currentOrLatestIsEmptyForAnUnknownModel` |
 
 ### U5 `BudgetPeriod.start(at)` / `end(at)`
 
@@ -110,8 +121,8 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 | V1 | `DAILY`, mid-day | UTC midnight to next midnight | `BudgetPeriodTest#dailyPeriodCoversUtcDay` |
 | V2 | `WEEKLY`, a Thursday | Monday to next Monday | `BudgetPeriodTest#weeklyPeriodStartsMonday` |
 | V3 | `MONTHLY`, mid-month | 1st to 1st of next month | `BudgetPeriodTest#monthlyPeriodCoversCalendarMonth` |
-| B1 | `at` exactly on a period start (e.g. Monday 00:00) | That period, not the previous one | **gap** |
-| B2 | `at` one instant before a period start | The previous period | **gap** |
+| B1 | `at` exactly on a period start (e.g. Monday 00:00) | That period, not the previous one | `BudgetPeriodTest#instantExactlyAtPeriodStartBelongsToThatPeriod` |
+| B2 | `at` one nanosecond before a period start | The previous period | `BudgetPeriodTest#instantJustBeforePeriodStartBelongsToPreviousPeriod` |
 
 ### U6 `BudgetService` rule validation (`create` / `update`, Op 4)
 
@@ -119,16 +130,16 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 |---|---|---|---|---|
 | `scope` + `scopeValue` | V1 | `CLIENT`, no value | Accepted | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
 | | V2 | `PROJECT` / `PROVIDER` with a value | Accepted | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
-| | V3 | `PROVIDER` value in mixed case | Stored lower-case | **gap** |
-| | V4 | `CLIENT` with whitespace-only value | Treated as absent | **gap** |
+| | V3 | `PROVIDER` value in mixed case | Stored lower-case | `BudgetServiceTest#normalizesProviderScopeValueToLowerCase` |
+| | V4 | `CLIENT` with whitespace-only value | Treated as absent | `BudgetServiceTest#treatsWhitespaceOnlyScopeValueAsAbsentForClientScope` |
 | | I1 | `CLIENT` with a value | `ValidationException` (400) | `BudgetServiceTest#rejectsScopeValueForClientScope`, `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
 | | I2 | `PROJECT` / `PROVIDER` without a value | 400 | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
 | `callbackUrl` | V5 | Absent | Accepted, no webhooks | `BudgetServiceTest#recordsAlertButSendsNoWebhookWithoutCallbackUrl` |
 | | V6 | Absolute `https` URL | Accepted | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | I3 | Non-http scheme (`ftp://`) | 400 | `BudgetServiceTest#rejectsNonHttpCallbackUrl`, `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
-| | I4 | Relative URL / no host | 400 | **gap** |
-| | I5 | Unparseable URL | 400 | **gap** |
-| `thresholds` | V7 | Duplicates / unsorted | Stored de-duplicated, ascending | **gap** |
+| | I4 | Relative URL / no scheme / no host | 400 | `BudgetServiceTest#rejectsRelativeHostlessOrUnparseableCallbackUrls` (`/hooks/budget`, `example.com/hook`, `http://`) |
+| | I5 | Unparseable URL | 400 | `BudgetServiceTest#rejectsRelativeHostlessOrUnparseableCallbackUrls` (`http://exa mple.com`) |
+| `thresholds` | V7 | Duplicates / unsorted | Stored de-duplicated, ascending | `BudgetServiceTest#storesThresholdsDeduplicatedInAscendingOrder`, `API.BudgetBoundaries#thresholdsAreStoredDeduplicatedAndSorted` |
 | `update` / `get` / `delete` target | V8 | Own rule | Updated / returned / deleted | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner`, `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | I6 | Another client's rule | `NotFoundException` (404) | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner`, `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | I7 | Unknown ID | 404 | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
@@ -145,12 +156,12 @@ under endpoint E4.
 | | V2 | `PROJECT`, same project | Applies | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | V3 | `PROJECT`, other project | Skipped | `BudgetServiceTest#projectRuleIgnoresEventsFromOtherProjects`, `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | V4 | `PROVIDER`, same provider | Applies, sums only that provider | `BudgetServiceTest#providerRuleSumsOnlyThatProvider` |
-| | V5 | `PROVIDER`, other provider | Skipped | **gap** |
+| | V5 | `PROVIDER`, other provider | Skipped | `BudgetServiceTest#providerRuleIgnoresEventsFromOtherProviders` |
 | Percent used vs thresholds | V6 | Below every threshold (10%) | None crossed | `BudgetServiceTest#providerRuleSumsOnlyThatProvider` |
 | | V7 | Between thresholds (85% of 50/80/100) | 50 and 80 crossed | `BudgetServiceTest#firesEachNewlyCrossedThresholdOnceWithWebhook` |
-| | B1 | Exactly at a threshold (50.00%) | Crossed (`>=`) | **gap** |
-| | B2 | Just below a threshold (49.99%) | Not crossed | **gap** |
-| | V8 | Spend over the limit | `remaining = 0`, never negative | **gap** |
+| | B1 | Exactly at a threshold (50.00%) | Crossed (`>=`) | `BudgetServiceTest#spendExactlyAtThresholdCrossesIt` |
+| | B2 | Just below a threshold (49.99%) | Not crossed | `BudgetServiceTest#spendJustBelowThresholdDoesNotCrossIt` |
+| | V8 | Spend over the limit (120%) | `remaining = 0`, never negative; every threshold crossed | `BudgetServiceTest#spendOverTheLimitLeavesZeroRemaining` |
 | Alert history | V9 | Threshold already fired this period | Not fired again | `BudgetServiceTest#firesEachNewlyCrossedThresholdOnceWithWebhook`, `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | V10 | Newly crossed, rule has callback | Alert stored and webhook event published | `BudgetServiceTest#firesEachNewlyCrossedThresholdOnceWithWebhook` |
 | | V11 | Newly crossed, no callback | Alert stored, nothing published | `BudgetServiceTest#recordsAlertButSendsNoWebhookWithoutCallbackUrl` |
@@ -205,23 +216,23 @@ under endpoint E4.
 |---|---|---|---|---|
 | Context window vs required (`prompt + output`, or `minContextWindow` if larger) | V1 | Model window larger | Candidate | `RecommendationServiceTest#excludesModelsBelowContextWindowOrTier` (`ok`) |
 | | I1 | Model window smaller | Excluded with reason | `RecommendationServiceTest#excludesModelsBelowContextWindowOrTier` (`tiny-ctx`) |
-| | B1 | Window exactly equal to required | Candidate | **gap** |
-| `expectedOutputTokens` | V2 | Absent | 500 assumed | **gap** (not asserted) |
+| | B1 | Window exactly equal to required (1,500) / one below (1,499) | Candidate / excluded | `RecommendationServiceTest#keepsModelWhoseContextWindowEqualsTheRequiredTokens` |
+| `expectedOutputTokens` | V2 | Absent | 500 assumed | `RecommendationServiceTest#assumesFiveHundredOutputTokensWhenNotGiven` |
 | Tier vs `taskComplexity` / `minCapabilityTier` | V3 | `HIGH` (tier 4) | Lower tiers excluded | `RecommendationServiceTest#excludesModelsBelowContextWindowOrTier` |
 | | V4 | Explicit `minCapabilityTier` | Lower tiers excluded | `API#recommendationUsesCatalogAndHistory` |
-| | V5 | Both given | Higher of the two used | **gap** |
+| | V5 | Both given | Higher of the two used | `RecommendationServiceTest#usesTheHigherOfTaskComplexityAndExplicitMinimumTier` |
 | `maxLatencyMs` | V6 | Recorded average above tolerance | Excluded with reason | `RecommendationServiceTest#excludesModelsWhoseRecordedLatencyExceedsTolerance` (`slow`) |
 | | V7 | No recorded history | Kept | `RecommendationServiceTest#excludesModelsWhoseRecordedLatencyExceedsTolerance` (`fast`) |
-| | B2 | Recorded average exactly equal to tolerance | Kept | **gap** |
+| | B2 | Recorded average exactly equal to tolerance | Kept | `RecommendationServiceTest#keepsModelWhoseRecordedLatencyEqualsTheTolerance` |
 | `optimizeFor` | V8 | Absent | `LOWEST_COST` weights | `RecommendationServiceTest#excludesModelsBelowContextWindowOrTier` |
 | | V9 | `LOWEST_COST` | Cheapest wins | `RecommendationServiceTest#picksCheapestQualifyingModelWithFallbackFromAnotherProvider` |
 | | V10 | `HIGHEST_CAPABILITY` | Capability weighted 0.6 | `RecommendationServiceTest#budgetPressureShiftsWeightTowardCost` |
-| | V11 | `LOWEST_LATENCY` | Latency weighted 0.6 | **gap** |
+| | V11 | `LOWEST_LATENCY` | Latency weighted 0.6 | `RecommendationServiceTest#lowestLatencyWeightsLatencyMost` |
 | Budget state | V12 | No threshold crossed | `budgetPressure=false` | `RecommendationServiceTest#picksCheapestQualifyingModelWithFallbackFromAnotherProvider` |
 | | V13 | A threshold crossed | `budgetPressure=true`, cost weight raised, weights still sum to 1 | `RecommendationServiceTest#reportsBudgetPressureWhenThresholdIsCrossed`, `RecommendationServiceTest#budgetPressureShiftsWeightTowardCost` |
 | Result | V14 | Another provider qualifies | Fallback from that provider | `RecommendationServiceTest#picksCheapestQualifyingModelWithFallbackFromAnotherProvider` |
 | | V15 | Only one provider qualifies | `fallback = null` | `RecommendationServiceTest#excludesModelsBelowContextWindowOrTier` |
-| | V16 | Nothing qualifies | `recommended = null`, all excluded | **gap** |
+| | V16 | Nothing qualifies | `recommended = null`, all excluded | `RecommendationServiceTest#recommendsNothingWhenNoModelQualifies` |
 
 ### U12 `SavingsService.analyze(clientId, request)` (Op 6)
 
@@ -229,7 +240,7 @@ under endpoint E4.
 |---|---|---|---|---|
 | `start` vs `end` | V1 | `start < end` | Analysis | `SavingsServiceTest.Repricing#*` |
 | | I1 | `start > end` | `ValidationException` (400), nothing queried | `SavingsServiceTest.Scope#rejectsStartNotBeforeEnd`, `API#savingsRejectInvalidRanges` |
-| | B1 | `start == end` | 400 | **gap** |
+| | B1 | `start == end` | 400 | `SavingsServiceTest.Scope#rejectsStartEqualToEnd` |
 | `projectTag` | V2 | Absent | Every call | `SavingsServiceTest.Repricing#*` |
 | | V3 | Padded | Trimmed; only that project | `SavingsServiceTest.Scope#projectTagIsTrimmedAndRestrictsTheCallsAnalyzed` |
 | `alternatives` | V4 | Absent / empty | Every active catalog model | `SavingsServiceTest.Scope#noAlternativesComparesEveryActiveCatalogModel` |
@@ -272,29 +283,30 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | Body | I1 | Missing required fields | `400 validation_error`, `details` lists fields | `API#logUsageRejectsUnknownModelAndInvalidPayload` |
 | `provider` + `modelId` | V1 | In catalog, any case | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` (`"OpenAI"`) |
 | | I2 | Not in catalog | `400` "not in the catalog" | `API#logUsageRejectsUnknownModelAndInvalidPayload` |
-| `inputTokens` (`>= 0`) | B1 | `0` | `201` | **gap** |
-| | B2 | `-1` | `400` | **gap** |
-| `outputTokens` (`>= 0`) | B3 | `0` | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` (third call) |
-| | B4 | `-1` | `400` | **gap** |
+| `inputTokens` (`>= 0`) | B1 | `0` | `201` | `API.UsageBoundaries#numericFields` (`inputTokens = 0`) |
+| | B2 | `-1` | `400` | `API.UsageBoundaries#numericFields` (`inputTokens = -1`) |
+| `outputTokens` (`>= 0`) | B3 | `0` | `201` | `API.UsageBoundaries#numericFields` (`outputTokens = 0`), `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
+| | B4 | `-1` | `400` | `API.UsageBoundaries#numericFields` (`outputTokens = -1`) |
 | `cachedInputTokens` | V2 | Absent | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
-| | B5 | Equal to `inputTokens` | `201` | **gap** |
-| | B6 | `inputTokens + 1` | `400` | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` (101 of 100) |
-| | B7 | `-1` | `400` | **gap** |
+| | B5 | Equal to `inputTokens` | `201` | `API.UsageBoundaries#numericFields` (`cachedInputTokens = 100`) |
+| | B6 | `inputTokens + 1` | `400` | `API.UsageBoundaries#numericFields` (`cachedInputTokens = 101`), `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` |
+| | B7 | `0` / `-1` | `201` / `400` | `API.UsageBoundaries#numericFields` (`cachedInputTokens = 0`, `= -1`) |
 | `idempotencyKey` (1–200 chars) | V3 | New key | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
 | | V4 | Same key, same call | `200`, `replayed=true`, same `recordId` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
 | | V5 | Same key, other client | `201` | `API#logUsageRejectsReusedKeyForDifferentCallButScopesKeysPerClient` |
 | | I3 | Same key, different call | `409 conflict` naming the key | `API#logUsageRejectsReusedKeyForDifferentCallButScopesKeysPerClient` |
-| | B8 | 200 characters | `201` | **gap** |
-| | B9 | 201 characters | `400` | **gap** |
+| | B8 | 0 / 1 / 200 characters | `400` / `201` / `201` | `API.UsageBoundaries#stringLengths` (`idempotencyKey` 0, 1, 200) |
+| | B9 | 201 characters | `400` | `API.UsageBoundaries#stringLengths` (`idempotencyKey` 201) |
 | `requestTimestamp` | V6 | Past | Priced at that time | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
 | | I4 | 1 hour ahead | `400` "future" | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` |
-| `latencyMs` (`>= 0`) | B10 | `-1` | `400` | **gap** |
+| `latencyMs` (`>= 0`) | B10 | `0` / `-1` | `201` / `400` | `API.UsageBoundaries#numericFields` (`latencyMs = 0`, `= -1`) |
 | `status` | V7 | `SUCCESS` / `ERROR` | `201` | `API#metricsAggregateAndGroupUsage` |
-| | I5 | Unknown value | `400 malformed_request` | **gap** |
+| | I5 | Unknown value | `400 malformed_request` | `API.UsageBoundaries#unknownStatusIsMalformed` |
 | `projectTag` (max 100) | V8 | Absent / set | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` / `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
-| | B11 | 100 characters | `201` | **gap** |
-| | B12 | 101 characters | `400` | **gap** |
+| | B11 | 100 characters | `201` | `API.UsageBoundaries#stringLengths` (`projectTag` 100) |
+| | B12 | 101 characters | `400` | `API.UsageBoundaries#stringLengths` (`projectTag` 101) |
 | Header | I6 | Whitespace-only / absent | `400` | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` / `API#logUsageRejectsUnknownModelAndInvalidPayload` |
+| | B13 | 255 / 256 characters | `201` / `400` expected (F1) | See U1 B1, B2 |
 
 ### E2 `GET /api/v1/usage/metrics` (Usage Metrics)
 
@@ -302,18 +314,18 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 |---|---|---|---|---|
 | `start`, `end` | V1 | Valid range | `200` with totals, series, groups, breakdown | `API#metricsAggregateAndGroupUsage` |
 | | I1 | `start > end` | `400` "start must be before end" | `API#metricsRejectInvalidRangesAndParameters` |
-| | B1 | `start == end` | `400` | **gap** (unit: U9 B1) |
+| | B1 | `start == end` | `400` | `API.RangeBoundaries#metricsRejectStartEqualToEnd` |
 | | I2 | `start` missing | `400 malformed_request` | `API#metricsRejectInvalidRangesAndParameters` |
-| | I3 | Not an ISO-8601 instant | `400 malformed_request` | **gap** |
-| `end` exclusive | B2 | Call exactly at `end` | Not counted | **gap** |
+| | I3 | Not an ISO-8601 instant | `400 malformed_request` | `API.RangeBoundaries#metricsRejectNonIsoInstants` |
+| `end` exclusive | B2 | Call exactly at `end` / `end` 1 ms later | Not counted / counted | `API.RangeBoundaries#metricsEndIsExclusive` |
 | `granularity` | V2 | Absent | `DAILY` | `API#metricsAggregateAndGroupUsage` (second query) |
 | | V3 | `DAILY` | One point per day | `API#metricsAggregateAndGroupUsage` |
 | | I4 | `YEARLY` | `400 malformed_request` | `API#metricsRejectInvalidRangesAndParameters` |
 | `groupBy` | V4 | `PROVIDER` | Groups by provider | `API#metricsAggregateAndGroupUsage` |
-| | I5 | Unknown value | `400 malformed_request` | **gap** |
+| | I5 | Unknown value | `400 malformed_request` | `API.RangeBoundaries#metricsRejectUnknownGroupBy` |
 | `project` | V5 | Set | Only that project | `API#metricsAggregateAndGroupUsage` |
 | Header | I6 | Absent | `400` | `API#metricsRejectInvalidRangesAndParameters` |
-| Client isolation | V6 | Another client's calls in range | Not counted | **gap** |
+| Client isolation | V6 | Another client's calls in range | Not counted | `API.ClientIsolation#metricsCountOnlyTheCallersUsage` |
 
 ### E3 `POST /api/v1/recommendations` (Routing Recommendation)
 
@@ -321,16 +333,16 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 |---|---|---|---|---|
 | Body | V1 | Valid | `200` with recommendation, breakdown, weights | `API#recommendationUsesCatalogAndHistory` |
 | `estimatedPromptTokens` | I1 | Missing | `400 validation_error` | `API#recommendationRejectsInvalidRequests` |
-| | B1 | `0` | `200` | **gap** |
-| | B2 | `-1` | `400` | **gap** |
-| `minCapabilityTier` (1–5) | B3 | `0` | `400` | **gap** |
-| | B4 | `1` | `200` | **gap** |
+| | B1 | `0` | `200` | `API.RecommendationBoundaries#numericFields` (`estimatedPromptTokens = 0`) |
+| | B2 | `-1` | `400` | `API.RecommendationBoundaries#numericFields` (`estimatedPromptTokens = -1`) |
+| `minCapabilityTier` (1–5) | B3 | `0` | `400` | `API.RecommendationBoundaries#numericFields` (`minCapabilityTier = 0`) |
+| | B4 | `1` | `200` | `API.RecommendationBoundaries#numericFields` (`minCapabilityTier = 1`) |
 | | V2 | `2` | `200` | `API#recommendationUsesCatalogAndHistory` |
-| | B5 | `5` | `200` | **gap** |
-| | B6 | `6` | `400` | **gap** (`9` is tested: `API#recommendationRejectsInvalidRequests`) |
-| `expectedOutputTokens`, `minContextWindow`, `maxLatencyMs` (`>= 0`) | B7 | `-1` | `400` | **gap** |
+| | B5 | `5` | `200` | `API.RecommendationBoundaries#numericFields` (`minCapabilityTier = 5`) |
+| | B6 | `6` | `400` | `API.RecommendationBoundaries#numericFields` (`minCapabilityTier = 6`); `9`: `API#recommendationRejectsInvalidRequests` |
+| `expectedOutputTokens`, `minContextWindow`, `maxLatencyMs` (`>= 0`) | B7 | `0` / `-1` | `200` / `400` | `API.RecommendationBoundaries#numericFields` (one row per field and value) |
 | `optimizeFor` | I2 | Unknown value | `400 malformed_request` | `API#recommendationRejectsInvalidRequests` |
-| `taskComplexity` | I3 | Unknown value | `400 malformed_request` | **gap** |
+| `taskComplexity` | I3 | Unknown value | `400 malformed_request` | `API.RecommendationBoundaries#unknownTaskComplexityIsMalformed` |
 
 ### E4 `/api/v1/budgets` (Budget Rules)
 
@@ -340,15 +352,15 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `POST` scope rules | I1 | `CLIENT` with `scopeValue`; `PROJECT` without | `400` | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
 | | I2 | Unknown `scope` (`TEAM`) | `400 malformed_request` | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
 | `callbackUrl` | I3 | `ftp://` | `400` | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` |
-| `limitAmount` (`> 0`) | B1 | `0` | `400` | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` (together with empty thresholds) |
-| | B2 | `0.01` | `201` | **gap** |
-| | B3 | `-1` | `400` | **gap** |
-| `thresholds` (non-empty, each 1–1000) | I4 | Empty list | `400` | `API#budgetRulesRejectInvalidScopesThresholdsAndCallbacks` (together with `limitAmount` 0) |
-| | B4 | `0` | `400` | **gap** |
-| | B5 | `1` | `201` | **gap** |
-| | B6 | `1000` | `201` | **gap** |
-| | B7 | `1001` | `400` | **gap** |
-| `period` | I5 | Unknown value | `400 malformed_request` | **gap** |
+| `limitAmount` (`> 0`) | B1 | `0` | `400` | `API.BudgetBoundaries#limitAmountMustBePositive` (`0`) |
+| | B2 | `0.01` | `201` | `API.BudgetBoundaries#limitAmountMustBePositive` (`0.01`) |
+| | B3 | `-1` | `400` | `API.BudgetBoundaries#limitAmountMustBePositive` (`-1`) |
+| `thresholds` (non-empty, each 1–1000) | I4 | Empty list | `400`, `details` names `thresholds` | `API.BudgetBoundaries#emptyThresholdsAreRejectedOnTheirOwn` |
+| | B4 | `0` | `400` | `API.BudgetBoundaries#thresholdRange` (`0`) |
+| | B5 | `1` | `201` | `API.BudgetBoundaries#thresholdRange` (`1`) |
+| | B6 | `1000` | `201` | `API.BudgetBoundaries#thresholdRange` (`1000`) |
+| | B7 | `1001` | `400` | `API.BudgetBoundaries#thresholdRange` (`1001`) |
+| `period` | I5 | Unknown value | `400 malformed_request` | `API.BudgetBoundaries#unknownPeriodIsMalformed` |
 | `GET` list | V2 | Own rules / another client | `200` own rules / `200 []` | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
 | `GET /{id}` | V3 | Own rule | `200` with spend, percent, crossed thresholds | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | I6 | Another client's / deleted rule | `404` | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
@@ -356,7 +368,7 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `PUT /{id}` | V4 | Own rule | `200`, `status=updated`, fields replaced | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
 | | I8 | Another client's / unknown ID | `404` | `API#budgetRulesCanBeListedAndUpdatedOnlyByTheirOwner` |
 | `DELETE /{id}` | V5 | Own rule | `204`, then `GET` gives `404` | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
-| | I9 | Another client's rule | `404`, rule kept | **gap** |
+| | I9 | Another client's rule | `404`, rule kept | `API.BudgetBoundaries#anotherClientCannotDeleteTheRule` |
 | Alerts through `POST /usage` | V6 | Crossing 50% | `alertTriggered`, one webhook | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | V7 | Further spend, no new threshold | No new alert or webhook | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
 | | V8 | Spend on another project | Rule not listed | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable` |
@@ -368,12 +380,12 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `POST` caller | V1 | Admin | `201`, next version | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` |
 | | I1 | Non-admin | `403` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` |
 | `POST` prices (`>= 0`) | I2 | `inputPricePerMillion = -1` | `400 validation_error` | `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
-| | B1 | `0` | `201` (free model) | **gap** |
-| `contextWindow` (`>= 1`) | B2 | `0` | `400` | **gap** |
-| | B3 | `1` | `201` | **gap** |
-| `capabilityTier` (1–5) | B4 | `0` | `400` | **gap** |
-| | B5 | `1` / `5` | `201` | **gap** (3 tested throughout) |
-| | B6 | `6` | `400` | **gap** (`9` is tested together with a negative price) |
+| | B1 | `0` / `-0.01`, input and output price | `201` (free model) / `400` | `API.CatalogBoundaries#numericFields` (one row per field and value) |
+| `contextWindow` (`>= 1`) | B2 | `0` | `400` | `API.CatalogBoundaries#numericFields` (`contextWindow = 0`) |
+| | B3 | `1` | `201` | `API.CatalogBoundaries#numericFields` (`contextWindow = 1`) |
+| `capabilityTier` (1–5) | B4 | `0` | `400` | `API.CatalogBoundaries#numericFields` (`capabilityTier = 0`) |
+| | B5 | `1` / `5` | `201` | `API.CatalogBoundaries#numericFields` (`capabilityTier = 1`, `= 5`) |
+| | B6 | `6` | `400` | `API.CatalogBoundaries#numericFields` (`capabilityTier = 6`) |
 | `effectiveDate` | V2 | Past / future | Active now / stored but not active | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET` | V3 | — | Active version of each model | `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET /{provider}/{modelId}` | V4 / I3 | Known / unknown | `200` active version / `404` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
@@ -386,10 +398,10 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | Body | V1 | Valid, with alternatives | `200`: actual cost, alternatives cheapest first, exclusions | `API#savingsRepricesUsageUnderAlternatives` |
 | `start`, `end` | I1 | `start > end` | `400` | `API#savingsRejectInvalidRanges` |
 | | I2 | `end` missing | `400 validation_error` | `API#savingsRejectInvalidRanges` |
-| | B1 | `start == end` | `400` | **gap** |
+| | B1 | `start == end` | `400` | `API.RangeBoundaries#savingsRejectStartEqualToEnd` |
 | `alternatives[]` | I3 | Entry missing `modelId` | `400 validation_error` | `API#savingsRejectInvalidRanges` |
 | | V2 | Lower tier / too-small window | Listed in `excluded` | `API#savingsRepricesUsageUnderAlternatives` |
-| | V3 | Absent | Every active model compared | **gap** (unit: U12 V4) |
+| | V3 | Absent | Every active model compared | `API.RangeBoundaries#savingsWithoutAlternativesComparesEveryActiveModel` |
 
 ---
 
@@ -405,4 +417,14 @@ what one request stores is what later requests read:
 | Only admin clients write the shared catalog; everyone reads it | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` |
 | Stored usage drives later budget, metrics and savings results | `API#budgetThresholdAlertsFireOnceAndRulesAreManageable`, `API#metricsAggregateAndGroupUsage`, `API#savingsRepricesUsageUnderAlternatives` |
 | Stored price history is used when pricing later reports | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
-| Metrics and savings exclude other clients' usage | **gap** |
+| Metrics and savings exclude other clients' usage | `API.ClientIsolation#metricsCountOnlyTheCallersUsage`, `API.ClientIsolation#savingsAnalyzeOnlyTheCallersUsage` |
+
+---
+
+## Findings
+
+Bugs found by the boundary tests above.
+
+| ID | Found by | Bug | Status |
+|---|---|---|---|
+| F1 | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (U1 B2) | An `X-Client-Id` over 255 characters is stored in a 255-character `client_id` column without a length check. The database rejects the insert and the service answers `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, so the client retries forever instead of getting `400`. | Open. The test is `@Disabled` with this reason and will be enabled by the fix, in a separate PR. |
