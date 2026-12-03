@@ -7,6 +7,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.mockito.ArgumentMatchers.any;
@@ -19,6 +20,7 @@ import com.mangomango.ledger.budget.WebhookNotifier;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
@@ -26,7 +28,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -492,5 +498,298 @@ class LedgerApiTest {
         .post("/api/v1/savings/analysis").then()
         .statusCode(400)
         .body("error", equalTo("validation_error"));
+  }
+
+  /**
+   * Boundary values at, below and above each limit on the usage report body. Partitions:
+   * docs/PARTITIONS.md, E1.
+   */
+  @Nested
+  class UsageBoundaries {
+
+    private String model;
+
+    @BeforeEach
+    void addPricedModel() {
+      model = addModel("openai", "gpt", "1.00", "2.00", 128_000, 3,
+          Instant.parse("2025-01-01T00:00:00Z"));
+    }
+
+    private Map<String, Object> report() {
+      return usage("openai", model, 100, 10, recently(), 5, "SUCCESS", null);
+    }
+
+    @ParameterizedTest(name = "{0} = {1} -> {2}")
+    @CsvSource({
+        "inputTokens, 0, 201", "inputTokens, -1, 400",
+        "outputTokens, 0, 201", "outputTokens, -1, 400",
+        "latencyMs, 0, 201", "latencyMs, -1, 400",
+        "cachedInputTokens, 0, 201", "cachedInputTokens, -1, 400",
+        "cachedInputTokens, 100, 201", "cachedInputTokens, 101, 400"})
+    void numericFields(String field, long value, int status) {
+      Map<String, Object> body = report();
+      body.put(field, value);
+
+      as(client).body(body).post("/api/v1/usage").then().statusCode(status);
+    }
+
+    @ParameterizedTest(name = "{0} of {1} characters -> {2}")
+    @CsvSource({
+        "idempotencyKey, 0, 400", "idempotencyKey, 1, 201",
+        "idempotencyKey, 200, 201", "idempotencyKey, 201, 400",
+        "projectTag, 100, 201", "projectTag, 101, 400"})
+    void stringLengths(String field, int length, int status) {
+      Map<String, Object> body = report();
+      body.put(field, "k".repeat(length));
+
+      as(client).body(body).post("/api/v1/usage").then().statusCode(status);
+    }
+
+    @Test
+    void unknownStatusIsMalformed() {
+      Map<String, Object> body = report();
+      body.put("status", "PENDING");
+
+      as(client).body(body).post("/api/v1/usage").then()
+          .statusCode(400)
+          .body("error", equalTo("malformed_request"));
+    }
+
+    @Test
+    void clientIdOf255CharactersIsAccepted() {
+      as("c".repeat(255 - suffix.length()) + suffix).body(report())
+          .post("/api/v1/usage").then()
+          .statusCode(201);
+    }
+
+    @Test
+    @Disabled("Known bug: client_id is a 255-character column and the header is not "
+        + "length-checked, so this returns 409 'retry' instead of 400. See docs/PARTITIONS.md, "
+        + "Findings.")
+    void clientIdOver255CharactersIsRejected() {
+      as("c".repeat(256 - suffix.length()) + suffix).body(report())
+          .post("/api/v1/usage").then()
+          .statusCode(400);
+    }
+  }
+
+  /** Boundaries on budget rule fields. Partitions: docs/PARTITIONS.md, E4. */
+  @Nested
+  class BudgetBoundaries {
+
+    private Map<String, Object> rule(Object limit, List<Integer> thresholds, String period) {
+      return Map.of("scope", "CLIENT", "period", period, "limitAmount", limit,
+          "thresholds", thresholds);
+    }
+
+    @ParameterizedTest(name = "threshold {0} -> {1}")
+    @CsvSource({"0, 400", "1, 201", "1000, 201", "1001, 400"})
+    void thresholdRange(int threshold, int status) {
+      as(client).body(rule(new BigDecimal("1.00"), List.of(threshold), "MONTHLY"))
+          .post("/api/v1/budgets").then()
+          .statusCode(status);
+    }
+
+    @ParameterizedTest(name = "limitAmount {0} -> {1}")
+    @CsvSource({"-1, 400", "0, 400", "0.01, 201"})
+    void limitAmountMustBePositive(String limit, int status) {
+      as(client).body(rule(new BigDecimal(limit), List.of(50), "MONTHLY"))
+          .post("/api/v1/budgets").then()
+          .statusCode(status);
+    }
+
+    @Test
+    void emptyThresholdsAreRejectedOnTheirOwn() {
+      as(client).body(rule(new BigDecimal("1.00"), List.of(), "MONTHLY"))
+          .post("/api/v1/budgets").then()
+          .statusCode(400)
+          .body("details", contains(containsString("thresholds")));
+    }
+
+    @Test
+    void unknownPeriodIsMalformed() {
+      as(client).body(rule(new BigDecimal("1.00"), List.of(50), "YEARLY"))
+          .post("/api/v1/budgets").then()
+          .statusCode(400)
+          .body("error", equalTo("malformed_request"));
+    }
+
+    @Test
+    void thresholdsAreStoredDeduplicatedAndSorted() {
+      as(client).body(rule(new BigDecimal("1.00"), List.of(100, 50, 50), "MONTHLY"))
+          .post("/api/v1/budgets").then()
+          .statusCode(201)
+          .body("thresholds", contains(50, 100));
+    }
+
+    @Test
+    void anotherClientCannotDeleteTheRule() {
+      String ruleId = as(client).body(rule(new BigDecimal("1.00"), List.of(50), "MONTHLY"))
+          .post("/api/v1/budgets").then().statusCode(201)
+          .extract().path("ruleId");
+
+      as("someone-else").delete("/api/v1/budgets/{id}", ruleId).then().statusCode(404);
+      as(client).get("/api/v1/budgets/{id}", ruleId).then().statusCode(200);
+    }
+  }
+
+  /** Boundaries on catalog entry fields. Partitions: docs/PARTITIONS.md, E5. */
+  @Nested
+  class CatalogBoundaries {
+
+    @ParameterizedTest(name = "{0} = {1} -> {2}")
+    @CsvSource({
+        "contextWindow, 0, 400", "contextWindow, 1, 201",
+        "capabilityTier, 0, 400", "capabilityTier, 1, 201",
+        "capabilityTier, 5, 201", "capabilityTier, 6, 400",
+        "inputPricePerMillion, 0, 201", "inputPricePerMillion, -0.01, 400",
+        "outputPricePerMillion, 0, 201", "outputPricePerMillion, -0.01, 400"})
+    void numericFields(String field, String value, int status) {
+      Map<String, Object> body = new HashMap<>(Map.of("provider", "openai",
+          "modelId", "bounds-" + suffix, "inputPricePerMillion", 1, "outputPricePerMillion", 1,
+          "contextWindow", 1000, "capabilityTier", 3));
+      body.put(field, new BigDecimal(value));
+
+      as("admin").body(body).post("/api/v1/catalog").then().statusCode(status);
+    }
+  }
+
+  /** Boundaries on recommendation request fields. Partitions: docs/PARTITIONS.md, E3. */
+  @Nested
+  class RecommendationBoundaries {
+
+    @ParameterizedTest(name = "{0} = {1} -> {2}")
+    @CsvSource({
+        "minCapabilityTier, 0, 400", "minCapabilityTier, 1, 200",
+        "minCapabilityTier, 5, 200", "minCapabilityTier, 6, 400",
+        "estimatedPromptTokens, 0, 200", "estimatedPromptTokens, -1, 400",
+        "expectedOutputTokens, 0, 200", "expectedOutputTokens, -1, 400",
+        "minContextWindow, 0, 200", "minContextWindow, -1, 400",
+        "maxLatencyMs, 0, 200", "maxLatencyMs, -1, 400"})
+    void numericFields(String field, long value, int status) {
+      Map<String, Object> body = new HashMap<>(Map.of("estimatedPromptTokens", 1000));
+      body.put(field, value);
+
+      as(client).body(body).post("/api/v1/recommendations").then().statusCode(status);
+    }
+
+    @Test
+    void unknownTaskComplexityIsMalformed() {
+      as(client).body(Map.of("estimatedPromptTokens", 1000, "taskComplexity", "EXTREME"))
+          .post("/api/v1/recommendations").then()
+          .statusCode(400)
+          .body("error", equalTo("malformed_request"));
+    }
+  }
+
+  /**
+   * Time-range boundaries on metrics and savings, and the parameters they share. Partitions:
+   * docs/PARTITIONS.md, E2 and E6.
+   */
+  @Nested
+  class RangeBoundaries {
+
+    private static final String DAY = "2026-02-10T00:00:00Z";
+
+    @Test
+    void metricsRejectStartEqualToEnd() {
+      as(client).queryParam("start", DAY).queryParam("end", DAY)
+          .get("/api/v1/usage/metrics").then()
+          .statusCode(400)
+          .body("message", containsString("start must be before end"));
+    }
+
+    @Test
+    void metricsRejectNonIsoInstants() {
+      as(client).queryParam("start", "yesterday").queryParam("end", DAY)
+          .get("/api/v1/usage/metrics").then()
+          .statusCode(400)
+          .body("error", equalTo("malformed_request"));
+    }
+
+    @Test
+    void metricsRejectUnknownGroupBy() {
+      as(client).queryParam("start", DAY).queryParam("end", "2026-02-11T00:00:00Z")
+          .queryParam("groupBy", "COLOR")
+          .get("/api/v1/usage/metrics").then()
+          .statusCode(400)
+          .body("error", equalTo("malformed_request"));
+    }
+
+    @Test
+    void metricsEndIsExclusive() {
+      String model = addModel("openai", "gpt", "1.00", "1.00", 128_000, 3,
+          Instant.parse("2025-01-01T00:00:00Z"));
+      Instant at = Instant.parse("2026-02-10T12:00:00Z");
+      as(client).body(usage("openai", model, 10, 10, at, 5, "SUCCESS", null))
+          .post("/api/v1/usage").then().statusCode(201);
+
+      as(client).queryParam("start", DAY).queryParam("end", at.toString())
+          .get("/api/v1/usage/metrics").then()
+          .body("totals.requestCount", equalTo(0));
+      as(client).queryParam("start", DAY).queryParam("end", at.plusMillis(1).toString())
+          .get("/api/v1/usage/metrics").then()
+          .body("totals.requestCount", equalTo(1));
+    }
+
+    @Test
+    void savingsRejectStartEqualToEnd() {
+      as(client).body(Map.of("start", DAY, "end", DAY))
+          .post("/api/v1/savings/analysis").then()
+          .statusCode(400)
+          .body("message", containsString("start must be before end"));
+    }
+
+    @Test
+    void savingsWithoutAlternativesComparesEveryActiveModel() {
+      String model = addModel("openai", "used", "1.00", "1.00", 128_000, 3,
+          Instant.parse("2025-01-01T00:00:00Z"));
+      as(client).body(usage("openai", model, 10, 10, Instant.parse("2026-02-10T12:00:00Z"), 5,
+              "SUCCESS", null))
+          .post("/api/v1/usage").then().statusCode(201);
+
+      as(client).body(Map.of("start", DAY, "end", "2026-02-11T00:00:00Z"))
+          .post("/api/v1/savings/analysis").then()
+          .statusCode(200)
+          .body("alternatives.modelId", hasItem(model));
+    }
+  }
+
+  /**
+   * One client's stored usage never appears in another client's metrics or savings.
+   * Partitions: docs/PARTITIONS.md, "Multiple clients and persisted data".
+   */
+  @Nested
+  class ClientIsolation {
+
+    private static final String START = "2026-02-10T00:00:00Z";
+    private static final String END = "2026-02-11T00:00:00Z";
+
+    @BeforeEach
+    void recordUsageForThisClient() {
+      String model = addModel("openai", "gpt", "1.00", "1.00", 128_000, 3,
+          Instant.parse("2025-01-01T00:00:00Z"));
+      as(client).body(usage("openai", model, 10, 10, Instant.parse("2026-02-10T12:00:00Z"), 5,
+              "SUCCESS", null))
+          .post("/api/v1/usage").then().statusCode(201);
+    }
+
+    @Test
+    void metricsCountOnlyTheCallersUsage() {
+      as(client).queryParam("start", START).queryParam("end", END)
+          .get("/api/v1/usage/metrics").then()
+          .body("totals.requestCount", equalTo(1));
+      as("other-" + suffix).queryParam("start", START).queryParam("end", END)
+          .get("/api/v1/usage/metrics").then()
+          .body("totals.requestCount", equalTo(0));
+    }
+
+    @Test
+    void savingsAnalyzeOnlyTheCallersUsage() {
+      as("other-" + suffix).body(Map.of("start", START, "end", END))
+          .post("/api/v1/savings/analysis").then()
+          .statusCode(200)
+          .body("requestCount", equalTo(0));
+    }
   }
 }
