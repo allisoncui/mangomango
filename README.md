@@ -44,6 +44,9 @@ one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 All test dependencies and plugins are configured in [`pom.xml`](pom.xml). The CLI client has its
 own tests; see [`clients/usage-cli`](clients/usage-cli).
 
+The valid and invalid equivalence partitions and boundaries for every unit and endpoint, and the
+tests that target each one, are listed in [`docs/PARTITIONS.md`](docs/PARTITIONS.md).
+
 ### Style checking and static analysis
 
 - **Checkstyle** with the **Google Java Style** ruleset (`google_checks.xml`, bundled with
