@@ -27,6 +27,10 @@ docker compose up -d
 mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
+For a private Cloud Run deployment backed by Cloud SQL, see the
+[Cloud Run deployment guide](docs/cloud-run.md). The guide prepares deployment configuration but
+does not provision cloud resources.
+
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the

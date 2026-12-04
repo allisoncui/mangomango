@@ -1,0 +1,9 @@
+.git
+.gitignore
+.vscode
+target/
+**/target/
+clients/
+reports/
+*.pdf
+docker-compose.yml
