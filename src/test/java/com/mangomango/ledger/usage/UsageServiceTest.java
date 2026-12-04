@@ -185,6 +185,26 @@ class UsageServiceTest {
     }
 
     @Test
+    void timestampWithNanosecondsReplaysAtDatabasePrecision() {
+      final Instant submittedTimestamp = Instant.parse("2026-10-15T11:00:00.123456789Z");
+      final Instant storedTimestamp = Instant.parse("2026-10-15T11:00:00.123457Z");
+      original = new UsageEvent("c1", "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
+          new BigDecimal("0.040000"), 3, storedTimestamp, 850, RequestStatus.SUCCESS, "support-bot",
+          NOW.minusSeconds(60));
+      when(repository.findByClientIdAndIdempotencyKey("c1", "key-1"))
+          .thenReturn(Optional.of(original));
+      when(budgetService.statusesFor(original)).thenReturn(List.of());
+      LogUsageRequest retry = request("openai", "gpt-4o", 10_000L, 2_000L, 4_000L,
+          submittedTimestamp, "support-bot");
+
+      LogUsageResponse response = service.log("c1", retry);
+
+      assertThat(response.replayed()).isTrue();
+      assertThat(response.recordId()).isEqualTo(original.getId());
+      verify(repository, never()).save(any());
+    }
+
+    @Test
     void differentLatencyStatusOrProjectStillReplays() {
       when(budgetService.statusesFor(original)).thenReturn(List.of());
       LogUsageRequest retry = new LogUsageRequest("OpenAI", "GPT-4o", 10_000L, 2_000L, 4_000L,

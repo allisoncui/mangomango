@@ -138,6 +138,24 @@ class LedgerApiTest {
   }
 
   @Test
+  void logUsageReplaysTimestampWithNanosecondsAfterDatabaseRoundTrip() {
+    String model = addModel("openai", "gpt", "1.00", "2.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    Map<String, Object> call = usage("openai", model, 1_000, 100,
+        Instant.parse("2026-10-15T12:00:00.123456789Z"), 300, "SUCCESS", null);
+
+    String id = as(client).body(call).post("/api/v1/usage").then()
+        .statusCode(201)
+        .body("replayed", equalTo(false))
+        .extract().path("recordId");
+
+    as(client).body(call).post("/api/v1/usage").then()
+        .statusCode(200)
+        .body("recordId", equalTo(id))
+        .body("replayed", equalTo(true));
+  }
+
+  @Test
   void logUsageRejectsUnknownModelAndInvalidPayload() {
     as(client).body(usage("openai", "does-not-exist", 1, 1, recently(), 1, "SUCCESS", null))
         .post("/api/v1/usage").then()
