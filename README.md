@@ -44,6 +44,9 @@ one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 All test dependencies and plugins are configured in [`pom.xml`](pom.xml). The CLI client has its
 own tests; see [`clients/usage-cli`](clients/usage-cli).
 
+For a manual end-to-end check of the HTTP service and usage CLI together, see the
+[service/client E2E checklist](docs/e2e-checklist.md).
+
 ### Style checking and static analysis
 
 - **Checkstyle** with the **Google Java Style** ruleset (`google_checks.xml`, bundled with
