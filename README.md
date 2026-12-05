@@ -30,8 +30,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 101 unit and API tests in
-one command, and `mvn test -Dtest=<ClassName>` runs a single class.
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 252 unit, API, class and
+integration tests in one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
 |---|---|---|
@@ -39,6 +39,9 @@ one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 | Unit tests | JUnit 5 (5.12.2), AssertJ | `src/test/java/com/mangomango/ledger/<package>/*Test.java`; related cases are grouped into `@Nested` classes (e.g. `UsageServiceTest.Validation`, `.NewReport`, `.Replay`, `.BudgetFlags`) that share `@BeforeEach` setup |
 | Mocking | Mockito (`@Mock`, Spring `@MockitoBean`) | Repositories, `CatalogService`, `BudgetService` and the webhook sender are mocked; clocks are fixed with `Clock.fixed` |
 | API tests | REST Assured against the running app on a random port with H2 | [`LedgerApiTest.java`](src/test/java/com/mangomango/ledger/LedgerApiTest.java) |
+| Class tests | JUnit 5, in-memory fake repositories, a settable test clock | `src/test/java/com/mangomango/ledger/<package>/*ClassTest.java`; one per class with several non-trivial methods. See [`docs/TESTING.md`](docs/TESTING.md) |
+| Internal integration tests | `@SpringBootTest` with real services, repositories, transactions and events on H2 | [`integration/internal/`](src/test/java/com/mangomango/ledger/integration/internal); each class documents what it integrates. See [`docs/TESTING.md`](docs/TESTING.md) |
+| External integration tests | Real PostgreSQL (`io.zonky.test:embedded-postgres`, no Docker), a real local HTTP server, the real config files | [`integration/external/`](src/test/java/com/mangomango/ledger/integration/external) and [`LedgerApiPostgresTest`](src/test/java/com/mangomango/ledger/LedgerApiPostgresTest.java), which reruns the whole API suite on PostgreSQL. See [`docs/TESTING.md`](docs/TESTING.md) |
 | Coverage | JaCoCo | Report at `target/site/jacoco/index.html` after `mvn verify`; committed copy in [`reports/jacoco/`](reports/jacoco/index.html) |
 
 All test dependencies and plugins are configured in [`pom.xml`](pom.xml). The CLI client has its
