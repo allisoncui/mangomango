@@ -2,6 +2,7 @@
 
 package com.mangomango.ledger.usage;
 
+import com.mangomango.ledger.common.ClientHeader;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -24,7 +25,7 @@ public class UsageEvent {
 
   @Id private UUID id;
 
-  @Column(name = "client_id", nullable = false)
+  @Column(name = "client_id", nullable = false, length = ClientHeader.MAX_LENGTH)
   private String clientId;
 
   @Column(name = "idempotency_key", nullable = false)

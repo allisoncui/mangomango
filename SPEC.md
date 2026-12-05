@@ -12,7 +12,7 @@ Section numbers are stable so commits, tests and reviews can refer to them (e.g.
 | Item | Rule |
 |---|---|
 | Base path | `/api/v1` |
-| Client identity | Every request except catalog reads carries an `X-Client-Id` header. There is no authentication; the header is trusted. Data is always scoped to the calling client. |
+| Client identity | Every request except catalog reads carries an `X-Client-Id` header. There is no authentication; the header is trusted. Data is always scoped to the calling client. It is trimmed and must be 1–255 characters (R0.1). |
 | Administrators | Client IDs listed in `ledger.admin-clients` (default `admin`) may write to the catalog. |
 | Timestamps | ISO-8601 instants in UTC, e.g. `2026-10-15T12:00:00Z`. |
 | Time ranges | `start` is inclusive, `end` is exclusive: `start <= t < end`. `start` must be before `end`. |
@@ -39,7 +39,7 @@ Section numbers are stable so commits, tests and reviews can refer to them (e.g.
 | Field | Type | Range / rule |
 |---|---|---|
 | `recordId` | UUID | Assigned by the service. |
-| `clientId` | string | From `X-Client-Id`, trimmed; not blank. |
+| `clientId` | string | From `X-Client-Id`, trimmed; not blank; ≤ 255 chars (R0.1). |
 | `idempotencyKey` | string | 1–200 chars; unique per client. |
 | `provider`, `modelId` | string | Not blank; normalized; must be in the catalog with a price in effect at `requestTimestamp`. |
 | `inputTokens` | long | ≥ 0; includes cached input tokens. |
@@ -87,6 +87,12 @@ that period. Used only to make alerts fire once (R4.3).
 ## 3. Rules
 
 ### R1. Pricing and logging
+
+- **R0.1 Client ID.** `X-Client-Id` is trimmed and must be 1–255 characters; longer is rejected
+  (400). The limit matches the width of the `client_id` columns, so an over-long ID is refused by
+  validation rather than by the database. Before this check, the insert failure surfaced as
+  `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, telling
+  callers to retry a request that could never succeed (finding F1).
 
 - **R1.1 Cost.** `cost = (input − cached) × inputPrice + cached × cachedPrice + output × outputPrice`,
   each divided by 1,000,000, rounded to 6 decimals. `cachedPrice` falls back to `inputPrice`.
@@ -203,8 +209,8 @@ that period. Used only to make alerts fire once (R4.3).
   threshold), `alertTriggered` (any rule has a newly crossed threshold).
 - **Side effects:** stores one usage event; records alerts and sends webhooks (R4.3, R4.4). A replay
   has no side effects.
-- **Errors:** 400 (invalid field, blank client ID, R1.2, R1.4, R1.5), 409 (R1.3, concurrent
-  duplicate).
+- **Errors:** 400 (invalid field, blank or over-long client ID per R0.1, R1.2, R1.4, R1.5), 409
+  (R1.3, concurrent duplicate).
 
 ### 5.2 Usage Metrics: `GET /api/v1/usage/metrics`
 

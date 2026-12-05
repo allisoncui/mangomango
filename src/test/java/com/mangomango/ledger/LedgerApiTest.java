@@ -218,6 +218,34 @@ class LedgerApiTest {
   }
 
   @Test
+  void overLongClientIdIsRejectedRatherThanRetried() {
+    // Finding F1: the ID used to reach a 255-character column unchecked, so the insert failure
+    // surfaced as 409 "Concurrent write conflict; retry the request" and a client would retry
+    // forever. Both write paths must answer 400 instead.
+    String model = addModel("openai", "longid", "1.00", "1.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    String atLimit = "c".repeat(255);
+    String overLimit = "c".repeat(256);
+    Map<String, Object> rule = Map.of(
+        "scope", "CLIENT", "period", "MONTHLY", "limitAmount", 1.00, "thresholds", List.of(50));
+
+    as(overLimit).body(usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null))
+        .post("/api/v1/usage").then()
+        .statusCode(400)
+        .body("error", equalTo("validation_error"))
+        .body("message", containsString("X-Client-Id"));
+    as(overLimit).body(rule).post("/api/v1/budgets").then()
+        .statusCode(400)
+        .body("error", equalTo("validation_error"))
+        .body("message", containsString("X-Client-Id"));
+
+    // The boundary itself still works on both.
+    as(atLimit).body(usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(atLimit).body(rule).post("/api/v1/budgets").then().statusCode(201);
+  }
+
+  @Test
   void budgetThresholdAlertsFireOnceAndRulesAreManageable() {
     String model = addModel("anthropic", "claude", "1.00", "1.00", 200_000, 4,
         Instant.parse("2025-01-01T00:00:00Z"));
