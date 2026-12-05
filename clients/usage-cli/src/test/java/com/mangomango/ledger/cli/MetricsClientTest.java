@@ -82,6 +82,24 @@ class MetricsClientTest {
   }
 
   @Test
+  void sendsTheInstanceFilterWhenAskedFor() {
+    ledger.respondWith(200, SUMMARY_JSON);
+
+    client.fetch(options("--client-id", "acme", "--instance", "laptop-7#3120"));
+
+    assertThat(ledger.lastQuery()).contains("instance=laptop-7%233120");
+  }
+
+  @Test
+  void leavesOutTheInstanceFilterWhenNotAskedFor() {
+    ledger.respondWith(200, SUMMARY_JSON);
+
+    client.fetch(options("--client-id", "acme"));
+
+    assertThat(ledger.lastQuery()).doesNotContain("instance=");
+  }
+
+  @Test
   void parsesTheResponseAndIgnoresFieldsItDoesNotPrint() {
     ledger.respondWith(200, SUMMARY_JSON);
 

@@ -50,11 +50,17 @@ public class MetricsService {
             query.project() == null || query.project().isBlank()
                     ? null
                     : query.project().trim();
+    // Blank is "no filter" rather than "match blank", as for the project tag.
+    String instance =
+            query.instance() == null || query.instance().isBlank()
+                    ? null
+                    : query.instance().trim();
     List<UsageEvent> events =
         repository.findInRange(clientId, query.start(), query.end()).stream()
             .filter(e -> provider == null || provider.equals(e.getProvider()))
             .filter(e -> model == null || model.equals(e.getModelId()))
             .filter(e -> project == null || project.equals(e.getProjectTag()))
+            .filter(e -> instance == null || instance.equals(e.getClientInstance()))
             .toList();
 
     return new UsageSummary(

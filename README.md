@@ -106,16 +106,22 @@ returns `409`. Keys are scoped per client. An unknown model, invalid payload, bl
 `cachedInputTokens` greater than `inputTokens`, or a timestamp more than 5 minutes in the future
 returns `400`.
 
+An optional `X-Client-Instance` header (at most 100 characters) names which running copy of the
+client sent the report, so several instances of one client can be told apart — see
+[Multiple client instances](#multiple-client-instances). A longer value returns `400`.
+
 ### 2. Usage Metrics
 
 ```
 GET /api/v1/usage/metrics?start=2026-10-01T00:00:00Z&end=2026-11-01T00:00:00Z
-    &granularity=DAILY&groupBy=MODEL&provider=openai&project=support-bot
+    &granularity=DAILY&groupBy=MODEL&provider=openai&project=support-bot&instance=laptop-7%233120
 ```
 
-`granularity`: `HOURLY` | `DAILY` (default) | `MONTHLY`. `groupBy`: `PROVIDER` | `MODEL` | `PROJECT`.
-Returns totals, cost per provider/model, a time series (empty buckets included), and per-group
-request count, error rate, average and p95 latency.
+`granularity`: `HOURLY` | `DAILY` (default) | `MONTHLY`. `groupBy`: `PROVIDER` | `MODEL` |
+`PROJECT` | `INSTANCE`. Optional filters: `provider`, `model`, `project`, `instance` — a blank
+value means "no filter" rather than "match blank". Returns totals, cost per provider/model, a time
+series (empty buckets included), and per-group request count, error rate, average and p95 latency.
+Grouping by `INSTANCE` reports calls with no instance under the key `(no instance)`.
 
 ### 3. Routing Recommendation
 
@@ -284,6 +290,54 @@ Separate programs that use the service over HTTP. Each is built on its own.
 cd clients/usage-cli && mvn verify
 java -jar target/usage-cli.jar --client-id acme --month 2026-10 --project chatbot
 ```
+
+### Multiple client instances
+
+The service is a stateless HTTP API over a shared database, so any number of client instances on
+any number of machines can call it at the same time; nothing in it assumes one caller, one machine
+or one process. Two headers tell callers apart, and they answer different questions:
+
+| Header | Required | Identifies | Scopes data? |
+|---|---|---|---|
+| `X-Client-Id` | yes | **Which client program** the usage belongs to | Yes — every read, budget and idempotency key is scoped to it |
+| `X-Client-Instance` | no | **Which running copy** of that program sent this request | No — attribution only |
+
+So three teammates running the usage CLI on three laptops under `--client-id acme` all read one
+client's ledger, which is the point: it is one account. When they instead *report* usage, each
+instance sets `X-Client-Instance` to a value that is stable for its process — hostname plus PID,
+say, or a UUID kept in a dotfile — and the service stores it on every record it creates. That makes
+per-instance questions answerable after the fact:
+
+```bash
+# Everything the client recorded, from every instance
+GET /api/v1/usage/metrics?start=...&end=...
+
+# Only what one instance reported
+GET /api/v1/usage/metrics?start=...&end=...&instance=laptop-7%233120
+
+# One row per instance, with unattributed calls under "(no instance)"
+GET /api/v1/usage/metrics?start=...&end=...&groupBy=INSTANCE
+```
+
+The usage CLI exposes this as `--instance <name>`. It is a *filter*, not an identity: omitting it
+reports every instance of the client, which is the useful default for a reporting tool.
+
+Three consequences worth being explicit about, because they are deliberate:
+
+- **Idempotency is per client, not per instance.** `(clientId, idempotencyKey)` stays unique, so if
+  two instances re-send the same key for the same call, the second gets the replay rather than
+  creating a duplicate — and the record keeps the instance that reported it first. Instances must
+  therefore generate keys that do not collide by accident (a UUID per call is enough); a key
+  deliberately derived from the call's contents is also safe, since an identical call is exactly
+  what a replay should return.
+- **Budgets are per client, not per instance.** Several instances of one client draw down that
+  client's shared limit, which is what a team-wide spending cap should do. An instance that needs
+  its own cap should report under its own `clientId`, or use a `PROJECT`-scoped rule.
+- **The header is optional and unauthenticated.** An instance that sends nothing is recorded with a
+  null instance and still works. As with `X-Client-Id`, the value is trusted rather than verified,
+  so instance attribution is a reporting aid and not a security boundary — any caller can claim any
+  instance name. [`SPEC.md`](SPEC.md) §7 records that decision and why authentication is out of
+  scope.
 
 ## Project layout
 
