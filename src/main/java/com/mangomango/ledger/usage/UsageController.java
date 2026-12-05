@@ -26,13 +26,20 @@ public class UsageController {
 
   /**
    * Records a call; returns 201 for a new record and 200 for an idempotent replay. A blank
-   * {@code X-Client-Id} is rejected with 400 so usage is never stored under an empty client.
+   * {@code X-Client-Id} is rejected with 400 so usage is never stored under an empty client. The
+   * optional {@code X-Client-Instance} header names the sending instance of that client, so
+   * several copies running on different machines can be told apart in metrics.
    */
   @PostMapping
   public ResponseEntity<LogUsageResponse> log(
       @RequestHeader(ClientHeader.NAME) String clientId,
+      @RequestHeader(value = ClientHeader.INSTANCE_NAME, required = false) String clientInstance,
       @Valid @RequestBody LogUsageRequest request) {
-    LogUsageResponse response = usageService.log(ClientHeader.require(clientId), request);
+    LogUsageResponse response =
+        usageService.log(
+            ClientHeader.require(clientId),
+            ClientHeader.optionalInstance(clientInstance),
+            request);
     return ResponseEntity.status(response.replayed() ? HttpStatus.OK : HttpStatus.CREATED)
         .body(response);
   }
