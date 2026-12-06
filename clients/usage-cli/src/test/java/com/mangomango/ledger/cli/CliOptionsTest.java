@@ -27,6 +27,7 @@ class CliOptionsTest {
     assertThat(options.clientId()).isEqualTo("acme");
     assertThat(options.baseUrl()).isEqualTo("http://localhost:8080");
     assertThat(options.project()).isNull();
+    assertThat(options.instance()).isNull();
     assertThat(options.range().month()).isEqualTo(YearMonth.of(2026, 10));
   }
 
@@ -36,11 +37,13 @@ class CliOptionsTest {
         parse(
             "--client-id", "acme",
             "--project", "chatbot",
+            "--instance", "laptop-7#3120",
             "--month", "2026-09",
             "--base-url", "https://ledger.example.com");
 
     assertThat(options.clientId()).isEqualTo("acme");
     assertThat(options.project()).isEqualTo("chatbot");
+    assertThat(options.instance()).isEqualTo("laptop-7#3120");
     assertThat(options.range().month()).isEqualTo(YearMonth.of(2026, 9));
     assertThat(options.baseUrl()).isEqualTo("https://ledger.example.com");
   }
@@ -81,6 +84,9 @@ class CliOptionsTest {
 
   @Test
   void helpTextNamesTheRequiredFlag() {
-    assertThat(CliOptions.usageText()).contains("--client-id").contains("--month <YYYY-MM>");
+    assertThat(CliOptions.usageText())
+        .contains("--client-id")
+        .contains("--month <YYYY-MM>")
+        .contains("--instance <name>");
   }
 }

@@ -33,6 +33,7 @@ public class ReportFormatter {
     print("AI model usage - %s%n", options.range().month());
     print("  client   %s%n", options.clientId());
     print("  project  %s%n", options.project() == null ? "(all)" : options.project());
+    print("  instance %s%n", options.instance() == null ? "(all)" : options.instance());
     print("  period   %s .. %s (UTC)%n", options.range().start(), options.range().end());
 
     UsageSummaryDto.Stats totals = summary.totals();
