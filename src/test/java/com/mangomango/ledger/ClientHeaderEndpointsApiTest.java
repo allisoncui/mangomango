@@ -17,7 +17,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /**
- * Checks that the recommendation, savings and catalog-write endpoints apply rule R0.1 to
+ * Checks that the metrics, recommendation, savings and catalog-write endpoints apply rule R0.1 to
  * {@code X-Client-Id} like the usage and budget endpoints: trimmed, not blank, at most 255
  * characters. Uses the same application context as {@link LedgerApiTest}.
  */
@@ -31,6 +31,8 @@ class ClientHeaderEndpointsApiTest {
 
   private static final Map<String, Object> RECOMMENDATION =
       Map.of("estimatedPromptTokens", 3000, "taskComplexity", "MEDIUM");
+  private static final String METRICS =
+      "/api/v1/usage/metrics?start=2026-10-01T00:00:00Z&end=2026-11-01T00:00:00Z";
   private static final Map<String, Object> SAVINGS =
       Map.of("start", "2026-10-01T00:00:00Z", "end", "2026-11-01T00:00:00Z");
 
@@ -54,6 +56,12 @@ class ClientHeaderEndpointsApiTest {
   }
 
   @Test
+  void metricsAcceptIdAtLimitAndRejectIdOverLimit() {
+    as(AT_LIMIT).get(METRICS).then().statusCode(200);
+    as(OVER_LIMIT).get(METRICS).then().statusCode(400);
+  }
+
+  @Test
   void recommendationsAcceptIdAtLimitAndRejectIdOverLimit() {
     as(AT_LIMIT).body(RECOMMENDATION).post("/api/v1/recommendations").then().statusCode(200);
     as(OVER_LIMIT).body(RECOMMENDATION).post("/api/v1/recommendations").then().statusCode(400);
@@ -72,6 +80,7 @@ class ClientHeaderEndpointsApiTest {
 
   @Test
   void blankIdIsRejectedOnEveryEndpoint() {
+    as("   ").get(METRICS).then().statusCode(400);
     as("   ").body(RECOMMENDATION).post("/api/v1/recommendations").then().statusCode(400);
     as("   ").body(SAVINGS).post("/api/v1/savings/analysis").then().statusCode(400);
     as("   ").body(catalogEntry()).post("/api/v1/catalog").then().statusCode(400);
