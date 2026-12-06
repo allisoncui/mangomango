@@ -28,13 +28,44 @@ mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
 For a private Cloud Run deployment backed by Cloud SQL, see the
-[Cloud Run deployment guide](docs/cloud-run.md). The guide prepares deployment configuration but
-does not provision cloud resources.
+[Cloud Run deployment guide](docs/cloud-run.md).
+
+### Cloud deployment status
+
+The Cloud Run configuration is documented, but no service has been deployed yet, so there is no
+live URL to share. After deployment, record the non-secret project ID, region, service name and
+service URL here. To grant the mentor access, an administrator must grant their Google account
+`roles/run.invoker` on the service; the command is in [`docs/cloud-run.md`](docs/cloud-run.md).
+Keep the service private.
+
+On macOS/Linux, replace the uppercase placeholders with deployed values, then build the CLI and
+proxy the private service locally:
+
+```bash
+PROJECT_ID=PROJECT_ID
+REGION=REGION
+SERVICE=SERVICE_NAME
+MENTOR_EMAIL=MENTOR_EMAIL
+# A service administrator grants the mentor access:
+gcloud run services add-iam-policy-binding "$SERVICE" \
+  --project "$PROJECT_ID" --region "$REGION" \
+  --member="user:$MENTOR_EMAIL" --role=roles/run.invoker
+(cd clients/usage-cli && mvn -B verify)
+gcloud run services proxy "$SERVICE" --project "$PROJECT_ID" \
+  --region "$REGION" --port 8080
+# In another terminal:
+java -jar clients/usage-cli/target/usage-cli.jar \
+  --client-id demo --base-url http://localhost:8080
+```
+
+In PowerShell, use the same `gcloud run services proxy` command with the deployed service,
+project and region values. Cloud Run IAM controls who can invoke the service; `X-Client-Id`
+labels usage and is not authentication.
 
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 101 unit and API tests in
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 125 unit and API tests in
 one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
@@ -372,7 +403,8 @@ to the pull request that completed it. Our mentor and instructor have been invit
 
 ## AI usage
 
-For this project, we used Claude Code to assist with code generation and troubleshooting.
+Claude Code and GitHub Copilot assisted with code generation, troubleshooting and deployment
+documentation.
 
 ### How AI-generated code is marked
 
@@ -395,10 +427,16 @@ Checkstyle, JaCoCo and SpotBugs tool output rather than written code, except
 [`reports/static-analysis/README.md`](reports/static-analysis/README.md), which was drafted with AI
 help and carries the header comment.
 
+The Cloud Run Dockerfile and deployment guide were prepared with GitHub Copilot assistance; new
+files include an AI attribution comment where their formats support comments.
+
 ### Token usage
 
 On average, each person used approximately 43.3 million tokens with Claude Code (Claude Opus 5.5), including 42.2 million 
 cached input tokens and 166,921 output tokens, with an estimated total of 216 million tokens across the five-person team.
+
+Copilot token usage for the deployment work was not available, so no Copilot token total is
+reported.
 
 ### Prompts
 

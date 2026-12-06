@@ -1,7 +1,9 @@
+<!-- Generated using GitHub Copilot. -->
 # Deploy the ledger privately to Cloud Run
 
 This guide prepares a demo deployment using Cloud Run, Cloud SQL for PostgreSQL, Artifact
-Registry and Secret Manager. It does not create Google Cloud resources or deploy the service.
+Registry and Secret Manager. Follow the steps after this configuration PR has been reviewed and
+merged and you have checked the expected charges.
 
 ## Important security and cost notes
 
@@ -27,8 +29,10 @@ Registry and Secret Manager. It does not create Google Cloud resources or deploy
   user must own the database or have permission to create and update its schema because the
   application currently uses Hibernate schema update.
 - A database user and password stored as a Secret Manager secret named `ledger-db-password`.
+- A random admin client ID stored as a Secret Manager secret named `ledger-admin-client-id`.
 - A user-managed Cloud Run service account with `roles/cloudsql.client` and access to read only the
-  `ledger-db-password` secret (`roles/secretmanager.secretAccessor`).
+  `ledger-db-password` and `ledger-admin-client-id` secrets
+  (`roles/secretmanager.secretAccessor`).
 
 Use the smallest instance configuration suitable for the demo and check current pricing first.
 The [Cloud SQL Java Connector](https://cloud.google.com/sql/docs/postgres/connect-connectors)
@@ -39,13 +43,15 @@ service identity.
 
 Run these commands in PowerShell from the repository root. Replace the example project, region and
 resource names with yours. First check current prices, then create the Cloud SQL instance, its
-`ledger` database and `ledger_app` user in the Google Cloud console. Add the database user's
-password to Secret Manager as `ledger-db-password`; do not put the password in the repository or
-paste it into a command.
+`ledger` database and `ledger_app` user in the Google Cloud console. In Secret Manager, create
+`ledger-db-password` with the database password and `ledger-admin-client-id` with a randomly
+generated URL-safe value (at least 32 characters, without commas). Share the admin client ID only
+with catalog administrators; do not put either secret in the repository or paste values into
+commands.
 
 ```powershell
 $ProjectId = 'YOUR_PROJECT_ID'
-$Region = 'us-central1'
+$Region = 'us-east1'
 $Repository = 'mango-images'
 $Service = 'mangomango-ledger'
 $InstanceName = 'mango-ledger-db'
@@ -72,6 +78,8 @@ gcloud projects add-iam-policy-binding $ProjectId `
   --member $RuntimeMember --role roles/cloudsql.client
 gcloud secrets add-iam-policy-binding ledger-db-password `
   --project $ProjectId --member $RuntimeMember --role roles/secretmanager.secretAccessor
+gcloud secrets add-iam-policy-binding ledger-admin-client-id `
+  --project $ProjectId --member $RuntimeMember --role roles/secretmanager.secretAccessor
 ```
 
 Also ensure that the Cloud Build service account used by your project has
@@ -96,7 +104,7 @@ gcloud run deploy $Service `
   --image $Image `
   --service-account $ServiceAccount `
   --set-env-vars $Environment `
-  --set-secrets 'DB_PASSWORD=ledger-db-password:latest' `
+  --set-secrets 'DB_PASSWORD=ledger-db-password:latest,LEDGER_ADMIN_CLIENTS=ledger-admin-client-id:latest' `
   --min 0 `
   --max 1 `
   --memory 512Mi `
@@ -105,17 +113,20 @@ gcloud run deploy $Service `
 if ($LASTEXITCODE -ne 0) { throw 'Cloud Run deployment failed.' }
 ```
 
-After deploying, grant `roles/run.invoker` on this service only to the team members who need to
-call it:
+After deploying, grant `roles/run.invoker` on this service only to the team members and mentor who
+need to call it. Replace the example email with the mentor's Google account:
 
 ```powershell
-$Invoker = 'user:YOUR_EMAIL'
+$MentorInvoker = 'user:MENTOR_EMAIL'
 gcloud run services add-iam-policy-binding $Service `
-  --project $ProjectId --region $Region --member $Invoker --role roles/run.invoker
+  --project $ProjectId --region $Region --member $MentorInvoker --role roles/run.invoker
 ```
 
 The runtime service account also needs `roles/cloudsql.client` and secret access as described
-above. Do not grant broad project roles such as Owner or Editor to the runtime account.
+above. Do not grant broad project roles such as Owner or Editor to the runtime account. The admin
+client ID is an additional application-level gate for catalog writes, not a replacement for Cloud
+Run IAM; callers still must be trusted because `X-Client-Id` is not a general authentication
+mechanism.
 
 ## Test through the authenticated local proxy
 
@@ -131,6 +142,37 @@ gcloud run services proxy $Service --project $ProjectId --region $Region --port 
 The proxy attaches the active `gcloud` account's identity token to requests. With the proxy
 running, point the usage CLI or API requests at `http://localhost:8080`; keep the service IAM
 private. Stop the proxy with `Ctrl+C` when done.
+
+### macOS and Linux (Bash)
+
+Use the same project ID, region and service name as above:
+
+```bash
+PROJECT_ID='YOUR_PROJECT_ID'
+REGION='us-east1'
+SERVICE='mangomango-ledger'
+MENTOR_EMAIL='MENTOR_EMAIL'
+gcloud run services add-iam-policy-binding "$SERVICE" \
+  --project "$PROJECT_ID" --region "$REGION" \
+  --member="user:$MENTOR_EMAIL" --role=roles/run.invoker
+gcloud run services proxy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --port 8080
+```
+
+In another terminal, with the usage CLI built (`cd clients/usage-cli && mvn -B verify`):
+
+```bash
+java -jar clients/usage-cli/target/usage-cli.jar \
+  --client-id demo --base-url http://localhost:8080
+```
+
+The CLI has a 20-second HTTP timeout. Before a demo, make a request through the proxy to warm a
+scale-to-zero service, then retry if the first request timed out while the instance started. For a
+more predictable demo, temporarily set the service's minimum instances to `1`, then return it to
+`0` afterwards; a warm instance can incur additional charges.
+
+Once deployed, record the non-secret project ID, region, service name and service URL in the
+deployment status section of the repository README. Do not add database credentials or the admin
+client ID there.
 
 ## Configuration details
 
