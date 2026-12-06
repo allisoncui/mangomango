@@ -100,8 +100,8 @@ does, so its only outgoing network traffic is the webhook delivery tested above.
 
 ## Findings
 
-- **Timestamp precision (open bug).** Both H2 and PostgreSQL store timestamps to the microsecond
-  (`RepositoryContractTest.timestampsKeepMicrosecondsButDropNanoseconds`). `UsageService` compares
-  a retried report's timestamp with the stored one exactly, so a client that sends nanoseconds
-  (e.g. `2026-10-15T11:00:00.123456789Z`) and retries the identical report gets `409` instead of
-  a replay. Fix: truncate `requestTimestamp` to microseconds before comparing and storing.
+- **Timestamp precision (fixed in #14).** Both H2 and PostgreSQL store timestamps to the
+  microsecond (`RepositoryContractTest.timestampsKeepMicrosecondsButDropNanoseconds`). `UsageService`
+  compared a retried report's timestamp with the stored one exactly, so a client that sent
+  nanoseconds (e.g. `2026-10-15T11:00:00.123456789Z`) and retried the identical report got `409`
+  instead of a replay. #14 rounds `requestTimestamp` to microseconds before comparing and storing.

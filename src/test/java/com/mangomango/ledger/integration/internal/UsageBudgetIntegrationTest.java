@@ -124,9 +124,9 @@ class UsageBudgetIntegrationTest extends InternalIntegrationTestBase {
     UUID rule = addBudget("acme", BudgetScope.CLIENT, null, "0.50", List.of(50), HOOK).ruleId();
     LogUsageRequest crossing = new LogUsageRequest("openai", "gpt-4o", 100_000L, 20_000L, null,
         "req-1", NOW, 500L, RequestStatus.SUCCESS, null);
-    usageService.log("acme", crossing);
+    usageService.log("acme", null, crossing);
 
-    LogUsageResponse replay = usageService.log("acme", crossing);
+    LogUsageResponse replay = usageService.log("acme", null, crossing);
     budgetService.update("acme", rule, new BudgetRuleRequest(BudgetScope.CLIENT, null,
         BudgetPeriod.MONTHLY, new BigDecimal("0.50"),
         List.of(50, 150), HOOK));

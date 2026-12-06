@@ -82,11 +82,11 @@ class PostgresProfileIntegrationTest {
   @Test
   void reportIsStoredInPostgresAndReadBackByMetrics() {
     Instant at = Instant.now().minus(1, ChronoUnit.MINUTES);
-    usageService.log("acme", new LogUsageRequest("openai", "gpt-4o", 100_000L, 20_000L, null,
+    usageService.log("acme", null, new LogUsageRequest("openai", "gpt-4o", 100_000L, 20_000L, null,
         "pg-round-trip", at, 700L, RequestStatus.SUCCESS, "bot"));
 
     var summary = metricsService.summarize("acme", new MetricsQuery(at.minusSeconds(60),
-        at.plusSeconds(60), null, null, "bot", Granularity.HOURLY, null));
+        at.plusSeconds(60), null, null, "bot", null, Granularity.HOURLY, null));
 
     assertThat(summary.totals().requestCount()).isEqualTo(1);
     assertThat(summary.totals().totalCost()).isEqualByComparingTo("0.45");

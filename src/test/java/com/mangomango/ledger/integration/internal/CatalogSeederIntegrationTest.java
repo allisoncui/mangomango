@@ -62,9 +62,9 @@ class CatalogSeederIntegrationTest {
 
   @Test
   void seededPricesCanPriceReportedUsage() {
-    LogUsageResponse response = usageService.log("acme", new LogUsageRequest("openai", "gpt-4o",
-        100_000L, 20_000L, null, "seed-check", Instant.now().minus(1, ChronoUnit.MINUTES), 500L,
-        RequestStatus.SUCCESS, null));
+    LogUsageResponse response = usageService.log("acme", null, new LogUsageRequest("openai",
+        "gpt-4o", 100_000L, 20_000L, null, "seed-check",
+        Instant.now().minus(1, ChronoUnit.MINUTES), 500L, RequestStatus.SUCCESS, null));
 
     assertThat(response.cost()).isEqualByComparingTo("0.45");
   }

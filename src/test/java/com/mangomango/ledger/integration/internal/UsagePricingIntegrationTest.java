@@ -93,13 +93,13 @@ class UsagePricingIntegrationTest extends InternalIntegrationTestBase {
     LogUsageRequest report = new LogUsageRequest("openai", "gpt-4o", 10_000L, 2_000L, 4_000L,
         "req-1", NOW, 850L, RequestStatus.SUCCESS, "bot");
 
-    LogUsageResponse first = usageService.log("acme", report);
-    LogUsageResponse replay = usageService.log("acme", report);
+    LogUsageResponse first = usageService.log("acme", null, report);
+    LogUsageResponse replay = usageService.log("acme", null, report);
 
     assertThat(replay.replayed()).isTrue();
     assertThat(replay.recordId()).isEqualTo(first.recordId());
     assertThat(replay.cost()).isEqualByComparingTo(first.cost());
-    assertThatThrownBy(() -> usageService.log("acme", new LogUsageRequest("openai", "gpt-4o",
+    assertThatThrownBy(() -> usageService.log("acme", null, new LogUsageRequest("openai", "gpt-4o",
         99L, 2_000L, 0L, "req-1", NOW, 850L, RequestStatus.SUCCESS, "bot")))
         .isInstanceOf(ConflictException.class);
     assertThat(usageRepository.count()).isEqualTo(1);

@@ -24,6 +24,7 @@ Start the ledger service first (`mvn spring-boot:run` in the repository root), t
 java -jar target/usage-cli.jar --client-id acme
 java -jar target/usage-cli.jar --client-id acme --month 2026-10 --project chatbot
 java -jar target/usage-cli.jar --client-id acme --base-url https://ledger.example.com
+java -jar target/usage-cli.jar --client-id acme --instance laptop-7#3120
 java -jar target/usage-cli.jar --help
 ```
 
@@ -32,6 +33,7 @@ java -jar target/usage-cli.jar --help
 | `--client-id <id>` | **required** — client whose usage is reported, sent as `X-Client-Id` |
 | `--month <YYYY-MM>` | month to report, UTC (default: the current month) |
 | `--project <tag>` | only count calls tagged with this project |
+| `--instance <name>` | only count calls reported by this client instance (default: every instance) |
 | `--base-url <url>` | service root (default: `http://localhost:8080`) |
 | `-h`, `--help` | show the help text |
 

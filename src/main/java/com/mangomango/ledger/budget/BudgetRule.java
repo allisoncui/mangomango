@@ -2,6 +2,7 @@
 
 package com.mangomango.ledger.budget;
 
+import com.mangomango.ledger.common.ClientHeader;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -26,7 +27,7 @@ public class BudgetRule {
 
   @Id private UUID id;
 
-  @Column(name = "client_id", nullable = false)
+  @Column(name = "client_id", nullable = false, length = ClientHeader.MAX_LENGTH)
   private String clientId;
 
   @Enumerated(EnumType.STRING)

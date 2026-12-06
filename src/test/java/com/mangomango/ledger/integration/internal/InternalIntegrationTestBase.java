@@ -90,8 +90,8 @@ abstract class InternalIntegrationTestBase {
   /** Reports one call with a fresh idempotency key. */
   LogUsageResponse log(String clientId, String provider, String model, long input, long output,
       Instant at, long latencyMs, RequestStatus status, String project) {
-    return usageService.log(clientId, new LogUsageRequest(provider, model, input, output, null,
-        UUID.randomUUID().toString(), at, latencyMs, status, project));
+    return usageService.log(clientId, null, new LogUsageRequest(provider, model, input, output,
+        null, UUID.randomUUID().toString(), at, latencyMs, status, project));
   }
 
   /** Creates a monthly budget rule. */

@@ -81,23 +81,23 @@ class UsageServiceClassTest {
 
   @Test
   void reportReplayConflictAndAnotherClientsReportShareOneStore() {
-    LogUsageResponse first = service.log("acme", request("req-1", 10_000, 4_000, NOW, 850));
+    LogUsageResponse first = service.log("acme", null, request("req-1", 10_000, 4_000, NOW, 850));
 
     assertThat(first.replayed()).isFalse();
     assertThat(first.cost()).isEqualByComparingTo("0.04");
     assertThat(first.pricingVersion()).isEqualTo(2);
 
-    LogUsageResponse replay = service.log("acme", request("req-1", 10_000, 4_000, NOW, 999));
+    LogUsageResponse replay = service.log("acme", null, request("req-1", 10_000, 4_000, NOW, 999));
 
     assertThat(replay.replayed()).isTrue();
     assertThat(replay.recordId()).isEqualTo(first.recordId());
     assertThat(replay.cost()).isEqualByComparingTo(first.cost());
 
-    assertThatThrownBy(() -> service.log("acme", request("req-1", 10_001, 4_000, NOW, 850)))
+    assertThatThrownBy(() -> service.log("acme", null, request("req-1", 10_001, 4_000, NOW, 850)))
         .isInstanceOf(ConflictException.class);
 
     LogUsageResponse otherClient =
-        service.log("globex", request("req-1", 10_000, 4_000, NOW, 850));
+        service.log("globex", null, request("req-1", 10_000, 4_000, NOW, 850));
 
     assertThat(otherClient.replayed()).isFalse();
     assertThat(otherClient.recordId()).isNotEqualTo(first.recordId());
@@ -108,13 +108,13 @@ class UsageServiceClassTest {
 
   @Test
   void rejectedReportStoresNothingSoTheSameKeyCanBeRetriedCorrectly() {
-    assertThatThrownBy(() -> service.log("acme", request("req-1", 100, 101, NOW, 850)))
+    assertThatThrownBy(() -> service.log("acme", null, request("req-1", 100, 101, NOW, 850)))
         .isInstanceOf(ValidationException.class);
 
     assertThat(stored).isEmpty();
     verify(catalogService, never()).requirePriceAt(any(), any());
 
-    LogUsageResponse retry = service.log("acme", request("req-1", 100, 100, NOW, 850));
+    LogUsageResponse retry = service.log("acme", null, request("req-1", 100, 100, NOW, 850));
 
     assertThat(retry.replayed()).isFalse();
     assertThat(stored).hasSize(1);
@@ -124,12 +124,13 @@ class UsageServiceClassTest {
   void timestampTooFarAheadIsAcceptedOnceTheServerClockCatchesUp() {
     Instant tenMinutesAhead = NOW.plus(Duration.ofMinutes(10));
 
-    assertThatThrownBy(() -> service.log("acme", request("req-1", 100, 0, tenMinutesAhead, 1)))
+    assertThatThrownBy(
+            () -> service.log("acme", null, request("req-1", 100, 0, tenMinutesAhead, 1)))
         .isInstanceOf(ValidationException.class);
 
     clock.advance(Duration.ofMinutes(5));
 
-    assertThat(service.log("acme", request("req-1", 100, 0, tenMinutesAhead, 1)).replayed())
+    assertThat(service.log("acme", null, request("req-1", 100, 0, tenMinutesAhead, 1)).replayed())
         .isFalse();
   }
 
@@ -139,8 +140,8 @@ class UsageServiceClassTest {
         .thenReturn(List.of(status(List.of(50), List.of(50))));
     when(budgetService.statusesFor(any())).thenReturn(List.of(status(List.of(50), List.of())));
 
-    LogUsageResponse first = service.log("acme", request("req-1", 100, 0, NOW, 1));
-    LogUsageResponse replay = service.log("acme", request("req-1", 100, 0, NOW, 1));
+    LogUsageResponse first = service.log("acme", null, request("req-1", 100, 0, NOW, 1));
+    LogUsageResponse replay = service.log("acme", null, request("req-1", 100, 0, NOW, 1));
 
     assertThat(first.alertTriggered()).isTrue();
     assertThat(first.budgetThresholdBreached()).isTrue();

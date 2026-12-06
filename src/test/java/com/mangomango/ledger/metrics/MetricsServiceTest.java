@@ -42,17 +42,38 @@ class MetricsServiceTest {
 
   private static UsageEvent event(String provider, String model, String project, String cost,
       Instant at) {
-    return new UsageEvent("c1", "k-" + at + model, provider, model, 1_000, 500, 0,
+    return new UsageEvent("c1", null, "k-" + at + model, provider, model, 1_000, 500, 0,
         new BigDecimal(cost), 1, at, 200, RequestStatus.SUCCESS, project, at);
+  }
+
+  /** Same call, attributed to one running instance of the client. */
+  private static UsageEvent eventFrom(String instance, String model, Instant at) {
+    return new UsageEvent("c1", instance, "k-" + instance + model, "openai", model, 1_000, 500, 0,
+        new BigDecimal("1.00"), 1, at, 200, RequestStatus.SUCCESS, null, at);
   }
 
   private static MetricsQuery query(Instant start, Instant end, Granularity granularity,
       GroupBy groupBy) {
-    return new MetricsQuery(start, end, null, null, null, granularity, groupBy);
+    return new MetricsQuery(start, end, null, null, null, null, granularity, groupBy);
   }
 
   private static MetricsQuery filtered(String provider, String model, String project) {
-    return new MetricsQuery(DAY_1, DAY_4, provider, model, project, Granularity.DAILY, null);
+    return new MetricsQuery(
+        DAY_1, DAY_4, provider, model, project, null, Granularity.DAILY, null);
+  }
+
+  private static MetricsQuery forInstance(String instance) {
+    return new MetricsQuery(DAY_1, DAY_4, null, null, null, instance, Granularity.DAILY, null);
+  }
+
+  /** Two instances of one client: two calls from the laptop, one from the desktop. */
+  private void stubTwoInstances() {
+    when(repository.findInRange("c1", DAY_1, DAY_4))
+        .thenReturn(
+            List.of(
+                eventFrom("laptop-7#3120", "gpt-4o", DAY_1),
+                eventFrom("laptop-7#3120", "gpt-4o-mini", DAY_1),
+                eventFrom("desktop-2#881", "gpt-4o", DAY_1)));
   }
 
   /** Three calls over two days: two openai models and one google model, one untagged. */
@@ -166,6 +187,52 @@ class MetricsServiceTest {
 
       assertThat(summary.totals().requestCount()).isZero();
       assertThat(summary.totals().averageLatencyMs()).isNull();
+    }
+
+    @Test
+    void filtersToOneClientInstance() {
+      stubTwoInstances();
+
+      UsageSummary summary = service.summarize("c1", forInstance("laptop-7#3120"));
+
+      assertThat(summary.totals().requestCount()).isEqualTo(2);
+      assertThat(summary.totals().totalCost()).isEqualByComparingTo("2.00");
+    }
+
+    @Test
+    void omittedInstanceCoversEveryInstance() {
+      stubTwoInstances();
+
+      UsageSummary summary = service.summarize("c1", forInstance(null));
+
+      assertThat(summary.totals().requestCount()).isEqualTo(3);
+    }
+
+    @Test
+    void blankInstanceIsNoFilterRatherThanMatchBlank() {
+      stubTwoInstances();
+
+      UsageSummary summary = service.summarize("c1", forInstance("   "));
+
+      assertThat(summary.totals().requestCount()).isEqualTo(3);
+    }
+
+    @Test
+    void unknownInstanceMatchesNothing() {
+      stubTwoInstances();
+
+      UsageSummary summary = service.summarize("c1", forInstance("never-ran"));
+
+      assertThat(summary.totals().requestCount()).isZero();
+    }
+
+    @Test
+    void instanceFilterIsTrimmed() {
+      stubTwoInstances();
+
+      UsageSummary summary = service.summarize("c1", forInstance("  desktop-2#881  "));
+
+      assertThat(summary.totals().requestCount()).isEqualTo(1);
     }
   }
 
@@ -290,6 +357,41 @@ class MetricsServiceTest {
               .extracting(UsageSummary.ModelCost::modelId)
               .containsExactly("gpt-4o", "claude-haiku", "gemini-2.0-flash", "gpt-4.1-nano",
                       "gpt-4o-mini");
+    }
+  }
+
+  @Nested
+  class GroupingByInstance {
+
+    @Test
+    void splitsUsageByReportingInstance() {
+      stubTwoInstances();
+
+      UsageSummary summary =
+          service.summarize(
+              "c1",
+              new MetricsQuery(
+                  DAY_1, DAY_4, null, null, null, null, Granularity.DAILY, GroupBy.INSTANCE));
+
+      assertThat(summary.groups())
+          .extracting(UsageSummary.Group::key)
+          .containsExactlyInAnyOrder("laptop-7#3120", "desktop-2#881");
+    }
+
+    @Test
+    void callsWithoutAnInstanceGroupUnderPlaceholder() {
+      when(repository.findInRange("c1", DAY_1, DAY_4))
+          .thenReturn(List.of(event("openai", "gpt-4o", null, "1.00", DAY_1)));
+
+      UsageSummary summary =
+          service.summarize(
+              "c1",
+              new MetricsQuery(
+                  DAY_1, DAY_4, null, null, null, null, Granularity.DAILY, GroupBy.INSTANCE));
+
+      assertThat(summary.groups())
+          .extracting(UsageSummary.Group::key)
+          .containsExactly(GroupBy.UNATTRIBUTED);
     }
   }
 }

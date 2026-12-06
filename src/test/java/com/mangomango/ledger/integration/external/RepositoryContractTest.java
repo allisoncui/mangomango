@@ -64,7 +64,7 @@ abstract class RepositoryContractTest {
 
   static UsageEvent event(String clientId, String provider, String model, Instant at,
       String cost, String project) {
-    return new UsageEvent(clientId, UUID.randomUUID().toString(), provider, model, 100, 10, 0,
+    return new UsageEvent(clientId, null, UUID.randomUUID().toString(), provider, model, 100, 10, 0,
         new BigDecimal(cost), 1, at, 200, RequestStatus.SUCCESS, project, at);
   }
 
@@ -183,16 +183,16 @@ abstract class RepositoryContractTest {
 
   @Test
   void idempotencyKeyIsUniquePerClientButMayRepeatAcrossClients() {
-    UsageEvent acme = new UsageEvent("acme", "req-1", "openai", "gpt-4o", 1, 1, 0,
+    UsageEvent acme = new UsageEvent("acme", null, "req-1", "openai", "gpt-4o", 1, 1, 0,
         BigDecimal.ONE, 1, OCT_15, 1, RequestStatus.SUCCESS, null, OCT_15);
     usage.saveAndFlush(acme);
-    usage.saveAndFlush(new UsageEvent("globex", "req-1", "openai", "gpt-4o", 1, 1, 0,
+    usage.saveAndFlush(new UsageEvent("globex", null, "req-1", "openai", "gpt-4o", 1, 1, 0,
         BigDecimal.ONE, 1, OCT_15, 1, RequestStatus.SUCCESS, null, OCT_15));
     entityManager.clear();
 
     assertThat(usage.findByClientIdAndIdempotencyKey("acme", "req-1")).get()
         .extracting(UsageEvent::getId).isEqualTo(acme.getId());
-    assertThatThrownBy(() -> usage.saveAndFlush(new UsageEvent("acme", "req-1", "openai",
+    assertThatThrownBy(() -> usage.saveAndFlush(new UsageEvent("acme", null, "req-1", "openai",
         "gpt-4o", 9, 9, 0, BigDecimal.ONE, 1, OCT_15, 1, RequestStatus.SUCCESS, null, OCT_15)))
         .isInstanceOf(DataIntegrityViolationException.class);
   }

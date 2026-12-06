@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -47,17 +48,25 @@ public class UsageService {
    * Prices and records one call, or returns the original record if the idempotency key was
    * already used by this client for the same call.
    *
+   * <p>Idempotency keys are scoped to {@code clientId} alone, so a replay is recognised whichever
+   * instance of the client re-sends it. The replayed response keeps the instance that first
+   * reported the call; {@code clientInstance} is attribution for new records, never part of the
+   * key.
+   *
+   * @param clientInstance which running instance of the client reported this call, or null
    * @throws ConflictException if the idempotency key was already used for a different call
    */
   @Transactional
-  public LogUsageResponse log(String clientId, LogUsageRequest request) {
+  public LogUsageResponse log(
+      String clientId, String clientInstance, LogUsageRequest request) {
+    Instant requestTimestamp = toDatabasePrecision(request.requestTimestamp());
     Optional<UsageEvent> existing =
         repository.findByClientIdAndIdempotencyKey(clientId, request.idempotencyKey());
     if (existing.isPresent()) {
       UsageEvent original = existing.get();
       // A reused key with different billable fields is a client bug, not a retry; replaying
       // the original would silently drop the new call.
-      if (!describesSameCall(original, request)) {
+      if (!describesSameCall(original, request, requestTimestamp)) {
         throw new ConflictException("idempotencyKey '" + request.idempotencyKey()
             + "' was already used for a different call");
       }
@@ -69,11 +78,11 @@ public class UsageService {
       throw new ValidationException("cachedInputTokens cannot exceed inputTokens");
     }
     Instant now = clock.instant();
-    if (request.requestTimestamp().isAfter(now.plus(MAX_CLOCK_SKEW))) {
+    if (requestTimestamp.isAfter(now.plus(MAX_CLOCK_SKEW))) {
       throw new ValidationException("requestTimestamp is in the future");
     }
     ModelKey key = ModelKey.of(request.provider(), request.modelId());
-    ModelPrice price = catalogService.requirePriceAt(key, request.requestTimestamp());
+    ModelPrice price = catalogService.requirePriceAt(key, requestTimestamp);
     BigDecimal cost =
         CostCalculator.cost(price, request.inputTokens(), cached, request.outputTokens());
     String project = blankToNull(request.projectTag());
@@ -82,6 +91,7 @@ public class UsageService {
         repository.save(
             new UsageEvent(
                 clientId,
+                clientInstance,
                 request.idempotencyKey(),
                 key.provider(),
                 key.modelId(),
@@ -90,7 +100,7 @@ public class UsageService {
                 cached,
                 cost,
                 price.getVersion(),
-                request.requestTimestamp(),
+                requestTimestamp,
                 request.latencyMs(),
                 request.status(),
                 project,
@@ -116,14 +126,24 @@ public class UsageService {
    * determine cost are compared; latency, status and project tag may legitimately differ when a
    * client re-sends a report.
    */
-  private static boolean describesSameCall(UsageEvent event, LogUsageRequest request) {
+  private static boolean describesSameCall(
+      UsageEvent event, LogUsageRequest request, Instant requestTimestamp) {
     ModelKey key = ModelKey.of(request.provider(), request.modelId());
     return event.getProvider().equals(key.provider())
         && event.getModelId().equals(key.modelId())
         && event.getInputTokens() == request.inputTokens()
         && event.getOutputTokens() == request.outputTokens()
         && event.getCachedInputTokens() == cachedTokens(request)
-        && event.getRequestTimestamp().equals(request.requestTimestamp());
+        && event.getRequestTimestamp().equals(requestTimestamp);
+  }
+
+  private static Instant toDatabasePrecision(Instant timestamp) {
+    Instant truncated = timestamp.truncatedTo(ChronoUnit.MICROS);
+    if (timestamp.getNano() % 1_000 >= 500
+        && !truncated.equals(Instant.MAX.truncatedTo(ChronoUnit.MICROS))) {
+      return truncated.plusNanos(1_000);
+    }
+    return truncated;
   }
 
   private static long cachedTokens(LogUsageRequest request) {

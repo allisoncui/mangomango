@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class UsageStatsClassTest {
 
   private static UsageEvent event(long latencyMs, RequestStatus status, String cost) {
-    return new UsageEvent("acme", "k-" + latencyMs + status, "openai", "gpt-4o", 100, 50, 10,
+    return new UsageEvent("acme", null, "k-" + latencyMs + status, "openai", "gpt-4o", 100, 50, 10,
         new BigDecimal(cost), 1, Instant.parse("2026-10-15T12:00:00Z"), latencyMs, status, null,
         Instant.parse("2026-10-15T12:00:01Z"));
   }

@@ -2,6 +2,7 @@
 
 package com.mangomango.ledger.usage;
 
+import com.mangomango.ledger.common.ClientHeader;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -24,8 +25,15 @@ public class UsageEvent {
 
   @Id private UUID id;
 
-  @Column(name = "client_id", nullable = false)
+  @Column(name = "client_id", nullable = false, length = ClientHeader.MAX_LENGTH)
   private String clientId;
+
+  /**
+   * Which running instance of the client reported this call, or null when the client did not say.
+   * Attribution only: idempotency and budgets are scoped to {@link #clientId}, not to the instance.
+   */
+  @Column(name = "client_instance")
+  private String clientInstance;
 
   @Column(name = "idempotency_key", nullable = false)
   private String idempotencyKey;
@@ -72,6 +80,7 @@ public class UsageEvent {
   /** Creates a new event with a random ID. */
   public UsageEvent(
       String clientId,
+      String clientInstance,
       String idempotencyKey,
       String provider,
       String modelId,
@@ -87,6 +96,7 @@ public class UsageEvent {
       Instant recordedAt) {
     this.id = UUID.randomUUID();
     this.clientId = clientId;
+    this.clientInstance = clientInstance;
     this.idempotencyKey = idempotencyKey;
     this.provider = provider;
     this.modelId = modelId;
@@ -108,6 +118,10 @@ public class UsageEvent {
 
   public String getClientId() {
     return clientId;
+  }
+
+  public String getClientInstance() {
+    return clientInstance;
   }
 
   public String getIdempotencyKey() {

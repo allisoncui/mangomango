@@ -39,7 +39,7 @@ class MetricsIntegrationTest extends InternalIntegrationTestBase {
   private UsageSummary summarize(String clientId, Instant start, Instant end, String provider,
       String model, String project, Granularity granularity, GroupBy groupBy) {
     return metricsService.summarize(clientId,
-        new MetricsQuery(start, end, provider, model, project, granularity, groupBy));
+        new MetricsQuery(start, end, provider, model, project, null, granularity, groupBy));
   }
 
   @Test

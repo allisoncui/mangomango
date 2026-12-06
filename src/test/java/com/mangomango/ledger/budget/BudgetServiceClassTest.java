@@ -110,7 +110,7 @@ class BudgetServiceClassTest {
   }
 
   private static UsageEvent event(String clientId, String provider, String project) {
-    return new UsageEvent(clientId, UUID.randomUUID().toString(), provider, "model", 1, 1, 0,
+    return new UsageEvent(clientId, null, UUID.randomUUID().toString(), provider, "model", 1, 1, 0,
         BigDecimal.ONE, 1, OCTOBER, 100, RequestStatus.SUCCESS, project, OCTOBER);
   }
 

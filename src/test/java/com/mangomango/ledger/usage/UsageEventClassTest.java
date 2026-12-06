@@ -18,7 +18,7 @@ class UsageEventClassTest {
   private static final Instant RECORDED = AT.plusSeconds(1);
 
   private static UsageEvent event(RequestStatus status) {
-    return new UsageEvent("acme", "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
+    return new UsageEvent("acme", null, "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
         new BigDecimal("0.040000"), 2, AT, 850, status, "bot", RECORDED);
   }
 

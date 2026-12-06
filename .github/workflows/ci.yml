@@ -18,6 +18,8 @@ jobs:
           cache: maven
       # Runs Checkstyle (validate), unit + API tests, JaCoCo report, PMD and SpotBugs (verify).
       - run: mvn -B verify
+      # Build the same image used by Cloud Run so Dockerfile/context errors fail every PR.
+      - run: docker build --tag mangomango-ledger:test .
       - uses: actions/upload-artifact@v4
         if: always()
         with:

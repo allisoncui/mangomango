@@ -133,7 +133,7 @@ class WebhookDeliveryIntegrationTest {
   private UUID crossThresholdWithCallback() {
     UUID rule = budgetService.create("acme", new BudgetRuleRequest(BudgetScope.CLIENT, null,
         BudgetPeriod.MONTHLY, new BigDecimal("0.50"), List.of(50), hookUrl())).ruleId();
-    usageService.log("acme", new LogUsageRequest("openai", "gpt-4o", 100_000L, 20_000L, null,
+    usageService.log("acme", null, new LogUsageRequest("openai", "gpt-4o", 100_000L, 20_000L, null,
         UUID.randomUUID().toString(), TestClockConfig.START, 500L, RequestStatus.SUCCESS, null));
     return rule;
   }

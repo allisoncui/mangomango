@@ -105,7 +105,7 @@ class SavingsIntegrationTest extends InternalIntegrationTestBase {
 
   @Test
   void storedCallsOnModelsMissingFromTheCatalogAreLeftOutAndListed() {
-    usageRepository.save(new UsageEvent("acme", UUID.randomUUID().toString(), "legacy",
+    usageRepository.save(new UsageEvent("acme", null, UUID.randomUUID().toString(), "legacy",
         "old-model", 5_000_000, 0, 0, new BigDecimal("50.00"), 1, OCTOBER_CALL, 100,
         RequestStatus.SUCCESS, null, NOW));
 

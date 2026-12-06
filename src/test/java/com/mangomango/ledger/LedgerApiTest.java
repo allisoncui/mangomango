@@ -4,6 +4,7 @@ package com.mangomango.ledger;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
@@ -54,6 +55,11 @@ class LedgerApiTest {
 
   private static RequestSpecification as(String clientId) {
     return given().header("X-Client-Id", clientId).contentType(ContentType.JSON);
+  }
+
+  /** One running instance of a client, as two laptops reporting under one client ID would be. */
+  private static RequestSpecification as(String clientId, String instance) {
+    return as(clientId).header("X-Client-Instance", instance);
   }
 
   private String addModel(String provider, String name, String in, String out, int ctx, int tier,
@@ -138,6 +144,24 @@ class LedgerApiTest {
   }
 
   @Test
+  void logUsageReplaysTimestampWithNanosecondsAfterDatabaseRoundTrip() {
+    String model = addModel("openai", "gpt", "1.00", "2.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    Map<String, Object> call = usage("openai", model, 1_000, 100,
+        Instant.parse("2026-10-15T12:00:00.123456789Z"), 300, "SUCCESS", null);
+
+    String id = as(client).body(call).post("/api/v1/usage").then()
+        .statusCode(201)
+        .body("replayed", equalTo(false))
+        .extract().path("recordId");
+
+    as(client).body(call).post("/api/v1/usage").then()
+        .statusCode(200)
+        .body("recordId", equalTo(id))
+        .body("replayed", equalTo(true));
+  }
+
+  @Test
   void logUsageRejectsUnknownModelAndInvalidPayload() {
     as(client).body(usage("openai", "does-not-exist", 1, 1, recently(), 1, "SUCCESS", null))
         .post("/api/v1/usage").then()
@@ -197,6 +221,34 @@ class LedgerApiTest {
         .post("/api/v1/usage").then()
         .statusCode(400)
         .body("message", containsString("future"));
+  }
+
+  @Test
+  void overLongClientIdIsRejectedRatherThanRetried() {
+    // Finding F1: the ID used to reach a 255-character column unchecked, so the insert failure
+    // surfaced as 409 "Concurrent write conflict; retry the request" and a client would retry
+    // forever. Both write paths must answer 400 instead.
+    String model = addModel("openai", "longid", "1.00", "1.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    String atLimit = "c".repeat(255);
+    String overLimit = "c".repeat(256);
+    Map<String, Object> rule = Map.of(
+        "scope", "CLIENT", "period", "MONTHLY", "limitAmount", 1.00, "thresholds", List.of(50));
+
+    as(overLimit).body(usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null))
+        .post("/api/v1/usage").then()
+        .statusCode(400)
+        .body("error", equalTo("validation_error"))
+        .body("message", containsString("X-Client-Id"));
+    as(overLimit).body(rule).post("/api/v1/budgets").then()
+        .statusCode(400)
+        .body("error", equalTo("validation_error"))
+        .body("message", containsString("X-Client-Id"));
+
+    // The boundary itself still works on both.
+    as(atLimit).body(usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(atLimit).body(rule).post("/api/v1/budgets").then().statusCode(201);
   }
 
   @Test
@@ -280,6 +332,72 @@ class LedgerApiTest {
         .queryParam("project", "p2")
         .get("/api/v1/usage/metrics").then()
         .body("totals.requestCount", equalTo(1));
+  }
+
+  @Test
+  void metricsTellApartSimultaneousInstancesOfTheSameClient() {
+    String model = addModel("openai", "multi", "1.00", "1.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    Instant at = Instant.parse("2026-03-10T10:00:00Z");
+
+    // Two instances of one client, as they would run on two team members' laptops, plus one
+    // call from a client that reports no instance at all.
+    as(client, "laptop-7#3120")
+        .body(usage("openai", model, 1_000, 0, at, 100, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(client, "laptop-7#3120")
+        .body(usage("openai", model, 2_000, 0, at, 100, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(client, "desktop-2#881")
+        .body(usage("openai", model, 4_000, 0, at, 100, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(client)
+        .body(usage("openai", model, 8_000, 0, at, 100, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+
+    // Unfiltered: every instance's usage rolls up under the one client.
+    as(client)
+        .queryParam("start", "2026-03-10T00:00:00Z")
+        .queryParam("end", "2026-03-11T00:00:00Z")
+        .get("/api/v1/usage/metrics").then()
+        .statusCode(200)
+        .body("totals.requestCount", equalTo(4))
+        .body("totals.totalTokens", equalTo(15_000));
+
+    // Filtered to one instance: only that instance's calls.
+    as(client)
+        .queryParam("start", "2026-03-10T00:00:00Z")
+        .queryParam("end", "2026-03-11T00:00:00Z")
+        .queryParam("instance", "laptop-7#3120")
+        .get("/api/v1/usage/metrics").then()
+        .statusCode(200)
+        .body("totals.requestCount", equalTo(2))
+        .body("totals.totalTokens", equalTo(3_000));
+
+    // Grouped: one row per instance, with unattributed calls under a placeholder.
+    as(client)
+        .queryParam("start", "2026-03-10T00:00:00Z")
+        .queryParam("end", "2026-03-11T00:00:00Z")
+        .queryParam("groupBy", "INSTANCE")
+        .get("/api/v1/usage/metrics").then()
+        .statusCode(200)
+        .body("groups.key",
+            containsInAnyOrder("laptop-7#3120", "desktop-2#881", "(no instance)"));
+  }
+
+  @Test
+  void usageRejectsAnInstanceNameOverTheLengthLimit() {
+    String model = addModel("openai", "longinst", "1.00", "1.00", 128_000, 3,
+        Instant.parse("2025-01-01T00:00:00Z"));
+    Map<String, Object> call = usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null);
+
+    as(client, "i".repeat(100))
+        .body(call).post("/api/v1/usage").then().statusCode(201);
+    as(client, "i".repeat(101))
+        .body(usage("openai", model, 1, 1, recently(), 10, "SUCCESS", null))
+        .post("/api/v1/usage").then()
+        .statusCode(400)
+        .body("message", containsString("X-Client-Instance"));
   }
 
   @Test
