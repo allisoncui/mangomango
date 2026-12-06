@@ -32,6 +32,33 @@ class ClientHeaderTest {
           .isInstanceOf(ValidationException.class)
           .hasMessageContaining(ClientHeader.NAME);
     }
+
+    @Test
+    void acceptsIdBelowTheLengthLimit() {
+      String belowLimit = "c".repeat(ClientHeader.MAX_LENGTH - 1);
+      assertThat(ClientHeader.require(belowLimit)).isEqualTo(belowLimit);
+    }
+
+    @Test
+    void acceptsIdAtTheLengthLimit() {
+      String atLimit = "c".repeat(ClientHeader.MAX_LENGTH);
+      assertThat(ClientHeader.require(atLimit)).isEqualTo(atLimit);
+    }
+
+    @Test
+    void rejectsIdAboveTheLengthLimit() {
+      String aboveLimit = "c".repeat(ClientHeader.MAX_LENGTH + 1);
+      assertThatThrownBy(() -> ClientHeader.require(aboveLimit))
+          .isInstanceOf(ValidationException.class)
+          .hasMessageContaining(ClientHeader.NAME);
+    }
+
+    @Test
+    void lengthLimitAppliesAfterTrimming() {
+      // Padding must not push an otherwise valid ID over the limit.
+      String atLimitPadded = "  " + "c".repeat(ClientHeader.MAX_LENGTH) + "  ";
+      assertThat(ClientHeader.require(atLimitPadded)).hasSize(ClientHeader.MAX_LENGTH);
+    }
   }
 
   @Nested
