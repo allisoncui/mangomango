@@ -27,6 +27,6 @@ public class SavingsController {
   public SavingsResponse analyze(
       @RequestHeader(ClientHeader.NAME) String clientId,
       @Valid @RequestBody SavingsRequest request) {
-    return savingsService.analyze(clientId, request);
+    return savingsService.analyze(ClientHeader.require(clientId), request);
   }
 }
