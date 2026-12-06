@@ -28,10 +28,10 @@ merged and you have checked the expected charges.
   authenticates its database user with the password stored in Secret Manager. The `ledger_app`
   user must own the database or have permission to create and update its schema because the
   application currently uses Hibernate schema update.
-- A database user and password stored as a Secret Manager secret named `ledger-db-password`.
+- A database user and password stored as a Secret Manager secret named `ledger_db_password`.
 - A random admin client ID stored as a Secret Manager secret named `ledger-admin-client-id`.
 - A user-managed Cloud Run service account with `roles/cloudsql.client` and access to read only the
-  `ledger-db-password` and `ledger-admin-client-id` secrets
+  `ledger_db_password` and `ledger-admin-client-id` secrets
   (`roles/secretmanager.secretAccessor`).
 
 Use the smallest instance configuration suitable for the demo and check current pricing first.
@@ -44,7 +44,7 @@ service identity.
 Run these commands in PowerShell from the repository root. Replace the example project, region and
 resource names with yours. First check current prices, then create the Cloud SQL instance, its
 `ledger` database and `ledger_app` user in the Google Cloud console. In Secret Manager, create
-`ledger-db-password` with the database password and `ledger-admin-client-id` with a randomly
+`ledger_db_password` with the database password and `ledger-admin-client-id` with a randomly
 generated URL-safe value (at least 32 characters, without commas). Share the admin client ID only
 with catalog administrators; do not put either secret in the repository or paste values into
 commands.
@@ -76,7 +76,7 @@ Grant the runtime service account only the permissions it needs:
 $RuntimeMember = "serviceAccount:$ServiceAccount"
 gcloud projects add-iam-policy-binding $ProjectId `
   --member $RuntimeMember --role roles/cloudsql.client
-gcloud secrets add-iam-policy-binding ledger-db-password `
+gcloud secrets add-iam-policy-binding ledger_db_password `
   --project $ProjectId --member $RuntimeMember --role roles/secretmanager.secretAccessor
 gcloud secrets add-iam-policy-binding ledger-admin-client-id `
   --project $ProjectId --member $RuntimeMember --role roles/secretmanager.secretAccessor
@@ -104,7 +104,7 @@ gcloud run deploy $Service `
   --image $Image `
   --service-account $ServiceAccount `
   --set-env-vars $Environment `
-  --set-secrets 'DB_PASSWORD=ledger-db-password:latest,LEDGER_ADMIN_CLIENTS=ledger-admin-client-id:latest' `
+  --set-secrets 'DB_PASSWORD=ledger_db_password:latest,LEDGER_ADMIN_CLIENTS=ledger-admin-client-id:latest' `
   --min 0 `
   --max 1 `
   --memory 512Mi `
