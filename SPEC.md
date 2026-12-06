@@ -13,6 +13,7 @@ Section numbers are stable so commits, tests and reviews can refer to them (e.g.
 |---|---|
 | Base path | `/api/v1` |
 | Client identity | Every request except catalog reads carries an `X-Client-Id` header. There is no authentication; the header is trusted. Data is always scoped to the calling client. |
+| Client instance | A client program may also send an optional `X-Client-Instance` header naming which of its running copies sent the request, so several instances of one client on different machines can be told apart. It is attribution only: it never changes scoping, idempotency or budgets, all of which remain per `clientId`. |
 | Administrators | Client IDs listed in `ledger.admin-clients` (default `admin`) may write to the catalog. |
 | Timestamps | ISO-8601 instants in UTC, e.g. `2026-10-15T12:00:00Z`. |
 | Time ranges | `start` is inclusive, `end` is exclusive: `start <= t < end`. `start` must be before `end`. |
@@ -40,6 +41,7 @@ Section numbers are stable so commits, tests and reviews can refer to them (e.g.
 |---|---|---|
 | `recordId` | UUID | Assigned by the service. |
 | `clientId` | string | From `X-Client-Id`, trimmed; not blank. |
+| `clientInstance` | string | Optional, from `X-Client-Instance`; ≤ 100 chars; trimmed; blank stored as null (R1.7). |
 | `idempotencyKey` | string | 1–200 chars; unique per client. |
 | `provider`, `modelId` | string | Not blank; normalized; must be in the catalog with a price in effect at `requestTimestamp`. |
 | `inputTokens` | long | ≥ 0; includes cached input tokens. |
@@ -100,6 +102,13 @@ that period. Used only to make alerts fire once (R4.3).
   - otherwise the request fails with 409. Latency, status and project tag are not compared.
 - **R1.4 Clock skew.** `requestTimestamp` more than 5 minutes after the server clock is rejected (400).
 - **R1.5 Cached tokens.** `cachedInputTokens > inputTokens` is rejected (400).
+- **R1.7 Client instance.** `X-Client-Instance` is optional. A blank or absent header stores a null
+  `clientInstance`; a value longer than 100 characters after trimming is rejected (400). The
+  instance is recorded on new events for attribution only — it is **not** part of the idempotency
+  key (R1.3), so a replay is recognised whichever instance re-sends it, and the stored event keeps
+  the instance that first reported the call. Budget scoping (section 3, R4) is likewise per
+  `clientId`: several instances of one client share that client's budgets rather than each getting
+  their own.
 - **R1.6 Order.** Validation and pricing happen before anything is stored; a rejected call stores
   nothing and fires no alerts.
 
@@ -194,7 +203,8 @@ that period. Used only to make alerts fire once (R4.3).
 
 ### 5.1 Log Token Usage: `POST /api/v1/usage`
 
-- **Headers:** `X-Client-Id` (required, not blank).
+- **Headers:** `X-Client-Id` (required, not blank); `X-Client-Instance` (optional, ≤ 100 chars,
+  R1.7).
 - **Body:** fields of 2.1 that the client supplies.
 - **Success:** `201` for a new record, `200` for a replay (R1.3). Body: `recordId`, `replayed`,
   `cost`, `pricingVersion`, `budgets` (one status per applicable rule: `ruleId`, `scope`,
@@ -203,15 +213,16 @@ that period. Used only to make alerts fire once (R4.3).
   threshold), `alertTriggered` (any rule has a newly crossed threshold).
 - **Side effects:** stores one usage event; records alerts and sends webhooks (R4.3, R4.4). A replay
   has no side effects.
-- **Errors:** 400 (invalid field, blank client ID, R1.2, R1.4, R1.5), 409 (R1.3, concurrent
+- **Errors:** 400 (invalid field, blank client ID, R1.2, R1.4, R1.5, R1.7), 409 (R1.3, concurrent
   duplicate).
 
 ### 5.2 Usage Metrics: `GET /api/v1/usage/metrics`
 
 - **Headers:** `X-Client-Id`.
-- **Query:** `start`, `end` (required); `provider`, `model`, `project` (optional filters);
-  `granularity` (`HOURLY` | `DAILY` | `MONTHLY`, default `DAILY`); `groupBy` (`PROVIDER` | `MODEL` |
-  `PROJECT`, optional).
+- **Query:** `start`, `end` (required); `provider`, `model`, `project`, `instance` (optional
+  filters; a blank value means no filter, not "match blank"); `granularity` (`HOURLY` | `DAILY` |
+  `MONTHLY`, default `DAILY`); `groupBy` (`PROVIDER` | `MODEL` | `PROJECT` | `INSTANCE`, optional).
+  Grouping by `INSTANCE` puts calls with no reported instance under the key `(no instance)`.
 - **Success:** `200` with `start`, `end`, `granularity`, `groupBy`, `totals` (R2.2),
   `costBreakdown` (R2.5), `timeSeries` (R2.3), `groups` (R2.4, empty without `groupBy`).
 - **Side effects:** none.
@@ -359,4 +370,5 @@ Each case maps to the test that verifies it. "—" means not yet covered by an a
 | Op 4 "evaluates existing usage to set warning status" | Create/update report current spend and crossed thresholds; alerts fire only when usage is logged | Avoids sending a webhook for spending that happened before the rule existed. |
 | Op 5 "any client can read" | Catalog reads need no `X-Client-Id` | The catalog is not client-specific. |
 | Client ID | Trusted `X-Client-Id` header, no authentication | Authentication was out of scope for Iteration 1. |
+| Proposal did not distinguish client instances | Optional `X-Client-Instance` header, stored per event, filterable and groupable in Op 2 (R1.7) | Several copies of one client run at once on different machines; attribution needs to tell them apart without splitting the client's budgets or idempotency scope. |
 | Webhook notification | Asynchronous, after commit, not retried | Keeps logging fast and never notifies for a call that was rolled back. |

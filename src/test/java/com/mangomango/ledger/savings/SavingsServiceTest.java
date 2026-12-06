@@ -64,7 +64,7 @@ class SavingsServiceTest {
 
   /** One call on {@link #USED}: 250k input + 250k output tokens at $4/M, so $2.00. */
   private static UsageEvent usedCall(String project) {
-    return new UsageEvent("c1", "k-" + project, "openai", "used", 250_000, 250_000, 0,
+    return new UsageEvent("c1", null, "k-" + project, "openai", "used", 250_000, 250_000, 0,
         new BigDecimal("2.000000"), 1, CALL_TIME, 300, RequestStatus.SUCCESS, project, CALL_TIME);
   }
 
@@ -150,9 +150,9 @@ class SavingsServiceTest {
     @Test
     void repricingChargesCachedInputAtTheAlternativesCachedRate() {
       // 200k input (100k of it cached) + 50k output, so any mixed-up argument changes the cost.
-      UsageEvent cachedCall = new UsageEvent("c1", "k-cached", "openai", "used", 200_000, 50_000,
-              100_000, new BigDecimal("1.000000"), 1, CALL_TIME, 300, RequestStatus.SUCCESS, null,
-              CALL_TIME);
+      UsageEvent cachedCall = new UsageEvent("c1", null, "k-cached", "openai", "used", 200_000,
+              50_000, 100_000, new BigDecimal("1.000000"), 1, CALL_TIME, 300,
+              RequestStatus.SUCCESS, null, CALL_TIME);
       when(usageRepository.findInRange("c1", START, END)).thenReturn(List.of(cachedCall));
       // $3/M input, $15/M output, $0.30/M cached input.
       ModelPrice tiered = new ModelPrice("google", "tiered", 1, new BigDecimal("3.00"),
@@ -253,7 +253,7 @@ class SavingsServiceTest {
 
     @Test
     void callsOnModelsMissingFromTheCatalogAreLeftOut() {
-      UsageEvent legacyCall = new UsageEvent("c1", "k-legacy", "openai", "legacy",
+      UsageEvent legacyCall = new UsageEvent("c1", null, "k-legacy", "openai", "legacy",
               100_000, 100_000, 0, new BigDecimal("5.000000"), 1,
               CALL_TIME, 300, RequestStatus.SUCCESS, null, CALL_TIME);
       when(usageRepository.findInRange("c1", START, END))
