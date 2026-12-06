@@ -56,7 +56,7 @@ class BudgetServiceTest {
   }
 
   private static UsageEvent event(String provider, String project) {
-    return new UsageEvent("c1", "k", provider, "m", 1, 1, 0, BigDecimal.ONE, 1, NOW, 10,
+    return new UsageEvent("c1", null, "k", provider, "m", 1, 1, 0, BigDecimal.ONE, 1, NOW, 10,
         RequestStatus.SUCCESS, project, NOW);
   }
 

@@ -48,10 +48,17 @@ public class UsageService {
    * Prices and records one call, or returns the original record if the idempotency key was
    * already used by this client for the same call.
    *
+   * <p>Idempotency keys are scoped to {@code clientId} alone, so a replay is recognised whichever
+   * instance of the client re-sends it. The replayed response keeps the instance that first
+   * reported the call; {@code clientInstance} is attribution for new records, never part of the
+   * key.
+   *
+   * @param clientInstance which running instance of the client reported this call, or null
    * @throws ConflictException if the idempotency key was already used for a different call
    */
   @Transactional
-  public LogUsageResponse log(String clientId, LogUsageRequest request) {
+  public LogUsageResponse log(
+      String clientId, String clientInstance, LogUsageRequest request) {
     Instant requestTimestamp = toDatabasePrecision(request.requestTimestamp());
     Optional<UsageEvent> existing =
         repository.findByClientIdAndIdempotencyKey(clientId, request.idempotencyKey());
@@ -84,6 +91,7 @@ public class UsageService {
         repository.save(
             new UsageEvent(
                 clientId,
+                clientInstance,
                 request.idempotencyKey(),
                 key.provider(),
                 key.modelId(),

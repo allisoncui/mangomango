@@ -27,10 +27,45 @@ docker compose up -d
 mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
+For a private Cloud Run deployment backed by Cloud SQL, see the
+[Cloud Run deployment guide](docs/cloud-run.md).
+
+### Cloud deployment status
+
+The Cloud Run configuration is documented, but no service has been deployed yet, so there is no
+live URL to share. After deployment, record the non-secret project ID, region, service name and
+service URL here. To grant the mentor access, an administrator must grant their Google account
+`roles/run.invoker` on the service; the command is in [`docs/cloud-run.md`](docs/cloud-run.md).
+Keep the service private.
+
+On macOS/Linux, replace the uppercase placeholders with deployed values, then build the CLI and
+proxy the private service locally:
+
+```bash
+PROJECT_ID=PROJECT_ID
+REGION=REGION
+SERVICE=SERVICE_NAME
+MENTOR_EMAIL=MENTOR_EMAIL
+# A service administrator grants the mentor access:
+gcloud run services add-iam-policy-binding "$SERVICE" \
+  --project "$PROJECT_ID" --region "$REGION" \
+  --member="user:$MENTOR_EMAIL" --role=roles/run.invoker
+(cd clients/usage-cli && mvn -B verify)
+gcloud run services proxy "$SERVICE" --project "$PROJECT_ID" \
+  --region "$REGION" --port 8080
+# In another terminal:
+java -jar clients/usage-cli/target/usage-cli.jar \
+  --client-id demo --base-url http://localhost:8080
+```
+
+In PowerShell, use the same `gcloud run services proxy` command with the deployed service,
+project and region values. Cloud Run IAM controls who can invoke the service; `X-Client-Id`
+labels usage and is not authentication.
+
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 101 unit and API tests in
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 125 unit and API tests in
 one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
@@ -106,16 +141,22 @@ returns `409`. Keys are scoped per client. An unknown model, invalid payload, bl
 `cachedInputTokens` greater than `inputTokens`, or a timestamp more than 5 minutes in the future
 returns `400`.
 
+An optional `X-Client-Instance` header (at most 100 characters) names which running copy of the
+client sent the report, so several instances of one client can be told apart — see
+[Multiple client instances](#multiple-client-instances). A longer value returns `400`.
+
 ### 2. Usage Metrics
 
 ```
 GET /api/v1/usage/metrics?start=2026-10-01T00:00:00Z&end=2026-11-01T00:00:00Z
-    &granularity=DAILY&groupBy=MODEL&provider=openai&project=support-bot
+    &granularity=DAILY&groupBy=MODEL&provider=openai&project=support-bot&instance=laptop-7%233120
 ```
 
-`granularity`: `HOURLY` | `DAILY` (default) | `MONTHLY`. `groupBy`: `PROVIDER` | `MODEL` | `PROJECT`.
-Returns totals, cost per provider/model, a time series (empty buckets included), and per-group
-request count, error rate, average and p95 latency.
+`granularity`: `HOURLY` | `DAILY` (default) | `MONTHLY`. `groupBy`: `PROVIDER` | `MODEL` |
+`PROJECT` | `INSTANCE`. Optional filters: `provider`, `model`, `project`, `instance` — a blank
+value means "no filter" rather than "match blank". Returns totals, cost per provider/model, a time
+series (empty buckets included), and per-group request count, error rate, average and p95 latency.
+Grouping by `INSTANCE` reports calls with no instance under the key `(no instance)`.
 
 ### 3. Routing Recommendation
 
@@ -285,6 +326,54 @@ cd clients/usage-cli && mvn verify
 java -jar target/usage-cli.jar --client-id acme --month 2026-10 --project chatbot
 ```
 
+### Multiple client instances
+
+The service is a stateless HTTP API over a shared database, so any number of client instances on
+any number of machines can call it at the same time; nothing in it assumes one caller, one machine
+or one process. Two headers tell callers apart, and they answer different questions:
+
+| Header | Required | Identifies | Scopes data? |
+|---|---|---|---|
+| `X-Client-Id` | yes | **Which client program** the usage belongs to | Yes — every read, budget and idempotency key is scoped to it |
+| `X-Client-Instance` | no | **Which running copy** of that program sent this request | No — attribution only |
+
+So three teammates running the usage CLI on three laptops under `--client-id acme` all read one
+client's ledger, which is the point: it is one account. When they instead *report* usage, each
+instance sets `X-Client-Instance` to a value that is stable for its process — hostname plus PID,
+say, or a UUID kept in a dotfile — and the service stores it on every record it creates. That makes
+per-instance questions answerable after the fact:
+
+```bash
+# Everything the client recorded, from every instance
+GET /api/v1/usage/metrics?start=...&end=...
+
+# Only what one instance reported
+GET /api/v1/usage/metrics?start=...&end=...&instance=laptop-7%233120
+
+# One row per instance, with unattributed calls under "(no instance)"
+GET /api/v1/usage/metrics?start=...&end=...&groupBy=INSTANCE
+```
+
+The usage CLI exposes this as `--instance <name>`. It is a *filter*, not an identity: omitting it
+reports every instance of the client, which is the useful default for a reporting tool.
+
+Three consequences worth being explicit about, because they are deliberate:
+
+- **Idempotency is per client, not per instance.** `(clientId, idempotencyKey)` stays unique, so if
+  two instances re-send the same key for the same call, the second gets the replay rather than
+  creating a duplicate — and the record keeps the instance that reported it first. Instances must
+  therefore generate keys that do not collide by accident (a UUID per call is enough); a key
+  deliberately derived from the call's contents is also safe, since an identical call is exactly
+  what a replay should return.
+- **Budgets are per client, not per instance.** Several instances of one client draw down that
+  client's shared limit, which is what a team-wide spending cap should do. An instance that needs
+  its own cap should report under its own `clientId`, or use a `PROJECT`-scoped rule.
+- **The header is optional and unauthenticated.** An instance that sends nothing is recorded with a
+  null instance and still works. As with `X-Client-Id`, the value is trusted rather than verified,
+  so instance attribution is a reporting aid and not a security boundary — any caller can claim any
+  instance name. [`SPEC.md`](SPEC.md) §7 records that decision and why authentication is out of
+  scope.
+
 ## Project layout
 
 ```
@@ -314,7 +403,8 @@ to the pull request that completed it. Our mentor and instructor have been invit
 
 ## AI usage
 
-For this project, we used Claude Code to assist with code generation and troubleshooting.
+Claude Code and GitHub Copilot assisted with code generation, troubleshooting and deployment
+documentation.
 
 ### How AI-generated code is marked
 
@@ -337,10 +427,16 @@ Checkstyle, JaCoCo and SpotBugs tool output rather than written code, except
 [`reports/static-analysis/README.md`](reports/static-analysis/README.md), which was drafted with AI
 help and carries the header comment.
 
+The Cloud Run Dockerfile and deployment guide were prepared with GitHub Copilot assistance; new
+files include an AI attribution comment where their formats support comments.
+
 ### Token usage
 
 On average, each person used approximately 43.3 million tokens with Claude Code (Claude Opus 5.5), including 42.2 million 
 cached input tokens and 166,921 output tokens, with an estimated total of 216 million tokens across the five-person team.
+
+Copilot token usage for the deployment work was not available, so no Copilot token total is
+reported.
 
 ### Prompts
 
