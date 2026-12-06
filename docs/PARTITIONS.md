@@ -60,6 +60,7 @@ running app for every endpoint that takes the header: whitespace-only gets `400`
 | | I1 | Seen key, different token counts | `ConflictException` (409) | `UsageServiceTest.Replay#differentTokenCountsConflict` |
 | | I2 | Seen key, different model | 409 | `UsageServiceTest.Replay#differentModelConflicts` |
 | | I3 | Seen key, timestamp differs by 1 s | 409 | `UsageServiceTest.Replay#differentTimestampConflicts` |
+| | V16 | Seen key, timestamp differs only below a microsecond (`.123456789` against stored `.123457`) | Still a replay: timestamps are rounded half-up to microseconds, the database's precision, before comparing, pricing and storing (finding F2) | `UsageServiceTest.Replay#timestampWithNanosecondsReplaysAtDatabasePrecision` |
 | `cachedInputTokens` vs `inputTokens` | V5 | Absent | Treated as 0 | `UsageServiceTest.NewReport#missingCachedTokensAreTreatedAsZero` |
 | | V6 | Below input (4,000 of 10,000) | Cached price applied | `UsageServiceTest.NewReport#pricesWithVersionInEffectAtRequestTimestamp` |
 | | B1 | Equal to input | Accepted, all input at cached price | `UsageServiceTest.Validation#acceptsCachedTokensEqualToInputTokens` |
@@ -293,6 +294,7 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | | B7 | `0` / `-1` | `201` / `400` | `API.UsageBoundaries#numericFields` (`cachedInputTokens = 0`, `= -1`) |
 | `idempotencyKey` (1–200 chars) | V3 | New key | `201` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
 | | V4 | Same key, same call | `200`, `replayed=true`, same `recordId` | `API#logUsagePricesAtRequestTimeAndIsIdempotent` |
+| | V9 | Same key, same call, `requestTimestamp` with nanoseconds | `200` replay after the database round trip, not `409` | `API#logUsageReplaysTimestampWithNanosecondsAfterDatabaseRoundTrip` |
 | | V5 | Same key, other client | `201` | `API#logUsageRejectsReusedKeyForDifferentCallButScopesKeysPerClient` |
 | | I3 | Same key, different call | `409 conflict` naming the key | `API#logUsageRejectsReusedKeyForDifferentCallButScopesKeysPerClient` |
 | | B8 | 0 / 1 / 200 characters | `400` / `201` / `201` | `API.UsageBoundaries#stringLengths` (`idempotencyKey` 0, 1, 200) |
@@ -423,8 +425,9 @@ what one request stores is what later requests read:
 
 ## Findings
 
-Bugs found by the boundary tests above.
+Bugs found by the boundary tests above, or by other tests that target a partition listed here.
 
 | ID | Found by | Bug | Status |
 |---|---|---|---|
-| F1 | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (U1 B2) | An `X-Client-Id` over 255 characters is stored in a 255-character `client_id` column without a length check. The database rejects the insert and the service answers `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, so the client retries forever instead of getting `400`. | Open. The test is `@Disabled` with this reason and will be enabled by the fix, in a separate PR. |
+| F1 | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (U1 B2) | An `X-Client-Id` over 255 characters is stored in a 255-character `client_id` column without a length check. The database rejects the insert and the service answers `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, so the client retries forever instead of getting `400`. | Fix in review in #17, which caps the header at 255 characters and returns `400` on every endpoint that takes it. This test stays `@Disabled` until #17 merges, then is enabled. |
+| F2 | The repository contract tests in #12, which run on H2 and PostgreSQL (U2 V16) | Both databases keep only microseconds, so an identical retry whose `requestTimestamp` had nanoseconds no longer matched the stored record and got `409` instead of a replay. | Fixed in #14. Regression tests: U2 V16, E1 V9. |

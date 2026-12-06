@@ -581,9 +581,9 @@ class LedgerApiTest {
     }
 
     @Test
-    @Disabled("Known bug: client_id is a 255-character column and the header is not "
-        + "length-checked, so this returns 409 'retry' instead of 400. See docs/PARTITIONS.md, "
-        + "Findings.")
+    @Disabled("Known bug F1, fixed in #17: client_id is a 255-character column and the header "
+        + "is not length-checked, so this returns 409 'retry' instead of 400. Enable once #17 "
+        + "merges. See docs/PARTITIONS.md, Findings.")
     void clientIdOver255CharactersIsRejected() {
       as("c".repeat(256 - suffix.length()) + suffix).body(report())
           .post("/api/v1/usage").then()

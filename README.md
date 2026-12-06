@@ -30,7 +30,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 101 unit and API tests in
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 193 unit and API tests in
 one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
