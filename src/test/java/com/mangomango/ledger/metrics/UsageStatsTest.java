@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 class UsageStatsTest {
 
   private static UsageEvent event(long latency, RequestStatus status) {
-    return new UsageEvent("c", "k" + latency, "p", "m", 100, 50, 0, new BigDecimal("0.01"), 1,
+    return new UsageEvent("c", null, "k" + latency, "p", "m", 100, 50, 0, new BigDecimal("0.01"), 1,
         Instant.EPOCH, latency, status, null, Instant.EPOCH);
   }
 

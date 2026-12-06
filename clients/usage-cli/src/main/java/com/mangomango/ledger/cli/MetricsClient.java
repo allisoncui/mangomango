@@ -75,6 +75,9 @@ public class MetricsClient {
     if (options.project() != null) {
       query.append("&project=").append(encode(options.project()));
     }
+    if (options.instance() != null) {
+      query.append("&instance=").append(encode(options.instance()));
+    }
     try {
       URI uri = new URI(options.baseUrl() + PATH + query);
       if (uri.getScheme() == null || uri.getHost() == null) {

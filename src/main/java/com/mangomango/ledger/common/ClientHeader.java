@@ -8,6 +8,15 @@ public final class ClientHeader {
   /** Header every request carries to identify the calling client. */
   public static final String NAME = "X-Client-Id";
 
+  /**
+   * Optional header naming which running instance of a client sent the request, so several copies
+   * of one client program on different machines can be told apart.
+   */
+  public static final String INSTANCE_NAME = "X-Client-Instance";
+
+  /** Longest accepted instance name, matching the limit on {@code projectTag}. */
+  public static final int MAX_INSTANCE_LENGTH = 100;
+
   private ClientHeader() {}
 
   /**
@@ -21,5 +30,24 @@ public final class ClientHeader {
       throw new ValidationException(NAME + " header must not be blank");
     }
     return clientId.trim();
+  }
+
+  /**
+   * Returns the trimmed instance name, or null when the header is absent or blank. The header is
+   * optional: a client that does not report an instance still has its usage recorded, just without
+   * instance attribution.
+   *
+   * @throws ValidationException if the trimmed value is longer than {@link #MAX_INSTANCE_LENGTH}
+   */
+  public static String optionalInstance(String clientInstance) {
+    if (clientInstance == null || clientInstance.isBlank()) {
+      return null;
+    }
+    String trimmed = clientInstance.trim();
+    if (trimmed.length() > MAX_INSTANCE_LENGTH) {
+      throw new ValidationException(
+          INSTANCE_NAME + " header must be at most " + MAX_INSTANCE_LENGTH + " characters");
+    }
+    return trimmed;
   }
 }
