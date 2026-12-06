@@ -47,6 +47,9 @@ own tests; see [`clients/usage-cli`](clients/usage-cli).
 The valid and invalid equivalence partitions and boundaries for every unit and endpoint, and the
 tests that target each one, are listed in [`docs/PARTITIONS.md`](docs/PARTITIONS.md).
 
+For a manual end-to-end check of the HTTP service and usage CLI together, see the
+[service/client E2E checklist](docs/e2e-checklist.md).
+
 ### Style checking and static analysis
 
 - **Checkstyle** with the **Google Java Style** ruleset (`google_checks.xml`, bundled with
