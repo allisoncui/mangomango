@@ -38,14 +38,18 @@ The service is deployed privately on **Google Cloud Run** backed by Cloud SQL fo
 - **Region:** `us-east1`
 - **Service name:** `mangomango-ledger`
 - **Service URL:** `https://mangomango-ledger-421064442050.us-east1.run.app` (regional alias `https://mangomango-ledger-4ragrkp4tq-ue.a.run.app`)
-- **Access:** Private (`Require authentication` via Cloud Run IAM; `allUsers` and `allAuthenticatedUsers` are disabled). `roles/run.invoker` is granted to the team and mentor. No secrets or database credentials are stored in the repository.
+- **Access:** Private (`Require authentication` via Cloud Run IAM; `allUsers` and `allAuthenticatedUsers` are disabled). Both `roles/run.invoker` (to call the URL) and `roles/run.viewer` (so `gcloud run services proxy` can read `run.services.get`) are granted on the service to the team and mentor. No secrets or database credentials are stored in the repository.
 
-To grant access to another Google account, a service administrator adds `roles/run.invoker`:
+To grant access to another Google account, a service administrator grants both `roles/run.invoker`
+and `roles/run.viewer`:
 
 ```bash
 gcloud run services add-iam-policy-binding mangomango-ledger \
   --project mangomango-516720 --region us-east1 \
   --member="user:GOOGLE_ACCOUNT_EMAIL" --role=roles/run.invoker
+gcloud run services add-iam-policy-binding mangomango-ledger \
+  --project mangomango-516720 --region us-east1 \
+  --member="user:GOOGLE_ACCOUNT_EMAIL" --role=roles/run.viewer
 ```
 
 #### Connect to the deployed service (macOS, Linux, or PowerShell)
@@ -71,7 +75,7 @@ Or call the HTTPS URL directly with a bearer identity token:
 
 ```bash
 TOKEN=$(gcloud auth print-identity-token)
-curl -H "Authorization: Bearer $TOKEN" -H "X-Client-Id: demo" \
+curl -H "Authorization: Bearer $TOKEN" \
   https://mangomango-ledger-421064442050.us-east1.run.app/api/v1/catalog
 ```
 
