@@ -46,7 +46,7 @@ class CatalogSeederIntegrationTest {
   void emptyCatalogIsSeededWhenTheApplicationStarts() {
     assertThat(catalogService.activeModels()).extracting(p -> p.key().toString())
         .containsExactly("anthropic/claude-haiku-3.5", "anthropic/claude-sonnet-4",
-            "google/gemini-1.5-pro", "google/gemini-2.0-flash", "openai/gpt-4o",
+            "google/gemini-2.0-flash", "google/gemini-2.5-pro", "openai/gpt-4o",
             "openai/gpt-4o-mini");
     ModelPrice gpt = catalogService.activeModel(ModelKey.of("openai", "gpt-4o"));
     assertThat(gpt.getInputPricePerMillion()).isEqualByComparingTo("2.50");
