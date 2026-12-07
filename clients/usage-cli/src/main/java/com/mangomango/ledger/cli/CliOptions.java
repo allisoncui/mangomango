@@ -11,9 +11,11 @@ import java.util.List;
  * @param baseUrl root URL of the ledger service, without a trailing slash
  * @param clientId value sent in the {@code X-Client-Id} header
  * @param project optional project tag filter
+ * @param instance optional filter to one reporting instance of the client
  * @param range the UTC month to report on
  */
-public record CliOptions(String baseUrl, String clientId, String project, MonthRange range) {
+public record CliOptions(
+    String baseUrl, String clientId, String project, String instance, MonthRange range) {
 
   private static final String DEFAULT_BASE_URL = "http://localhost:8080";
 
@@ -39,6 +41,7 @@ public record CliOptions(String baseUrl, String clientId, String project, MonthR
     String baseUrl = DEFAULT_BASE_URL;
     String clientId = null;
     String project = null;
+    String instance = null;
     String month = null;
 
     for (int i = 0; i < args.length; i++) {
@@ -46,6 +49,7 @@ public record CliOptions(String baseUrl, String clientId, String project, MonthR
         case "--base-url" -> baseUrl = value(args, i);
         case "--client-id" -> clientId = value(args, i);
         case "--project" -> project = value(args, i);
+        case "--instance" -> instance = value(args, i);
         case "--month" -> month = value(args, i);
         default -> throw new CliException("Unknown argument: " + args[i]);
       }
@@ -59,6 +63,7 @@ public record CliOptions(String baseUrl, String clientId, String project, MonthR
         baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl,
         clientId,
         project,
+        instance,
         month == null ? MonthRange.current(clock) : MonthRange.parse(month));
   }
 
@@ -68,7 +73,9 @@ public record CliOptions(String baseUrl, String clientId, String project, MonthR
         Usage: usage-cli --client-id <id> [options]
 
         Prints one month of AI model usage recorded for a client by the
-        mangomango ledger service: tokens, cost, and cost per model.
+        mangomango ledger service: tokens, cost, cost per model, the
+        client's budget rules, and cheaper models that could have
+        handled the same calls.
 
         Required:
           --client-id <id>     client whose usage is reported
@@ -76,6 +83,8 @@ public record CliOptions(String baseUrl, String clientId, String project, MonthR
         Options:
           --month <YYYY-MM>    month to report, UTC (default: current month)
           --project <tag>      only count calls tagged with this project
+          --instance <name>    only count calls reported by this client instance
+                               (omit to cover every instance of the client)
           --base-url <url>     service root (default: http://localhost:8080)
           -h, --help           show this message
 

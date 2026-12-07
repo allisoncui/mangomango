@@ -31,9 +31,12 @@ public class MetricsController {
       @RequestParam(required = false) String provider,
       @RequestParam(required = false) String model,
       @RequestParam(required = false) String project,
+      @RequestParam(required = false) String instance,
       @RequestParam(defaultValue = "DAILY") Granularity granularity,
       @RequestParam(required = false) GroupBy groupBy) {
     return metricsService.summarize(
-        clientId, new MetricsQuery(start, end, provider, model, project, granularity, groupBy));
+        ClientHeader.require(clientId),
+        new MetricsQuery(
+            start, end, provider, model, project, instance, granularity, groupBy));
   }
 }

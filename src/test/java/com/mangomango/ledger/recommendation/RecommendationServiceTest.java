@@ -102,8 +102,8 @@ class RecommendationServiceTest {
     when(catalogService.activeModels()).thenReturn(List.of(
         model("openai", "slow", "0.1", "0.4", 128_000, 3),
         model("google", "fast", "1", "4", 128_000, 3)));
-    UsageEvent slowCall = new UsageEvent("c1", "k", "openai", "slow", 10, 10, 0, BigDecimal.ONE,
-        1, NOW, 5000, RequestStatus.SUCCESS, null, NOW);
+    UsageEvent slowCall = new UsageEvent("c1", null, "k", "openai", "slow", 10, 10, 0,
+        BigDecimal.ONE, 1, NOW, 5000, RequestStatus.SUCCESS, null, NOW);
     when(usageRepository.findInRange(eq("c1"), any(), any())).thenReturn(List.of(slowCall));
     when(budgetService.statusesForClient("c1")).thenReturn(List.of());
 
@@ -196,8 +196,8 @@ class RecommendationServiceTest {
   void keepsModelWhoseRecordedLatencyEqualsTheTolerance() {
     when(catalogService.activeModels()).thenReturn(List.of(
         model("openai", "steady", "0.1", "0.4", 128_000, 3)));
-    UsageEvent call = new UsageEvent("c1", "k", "openai", "steady", 10, 10, 0, BigDecimal.ONE,
-        1, NOW, 2000, RequestStatus.SUCCESS, null, NOW);
+    UsageEvent call = new UsageEvent("c1", null, "k", "openai", "steady", 10, 10, 0,
+        BigDecimal.ONE, 1, NOW, 2000, RequestStatus.SUCCESS, null, NOW);
     when(usageRepository.findInRange(eq("c1"), any(), any())).thenReturn(List.of(call));
     when(budgetService.statusesForClient("c1")).thenReturn(List.of());
 

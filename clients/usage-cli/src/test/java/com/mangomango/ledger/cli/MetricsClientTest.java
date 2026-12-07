@@ -10,6 +10,7 @@ import java.net.ServerSocket;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,6 +34,32 @@ class MetricsClientTest {
         ],
         "timeSeries": [{"bucketStart": "2026-10-01T00:00:00Z", "requestCount": 3}],
         "fieldAddedLater": "ignored"
+      }
+      """;
+
+  private static final String BUDGETS_JSON =
+      """
+      [
+        {"status": "ok", "ruleId": "6f1c2a8e-0000-4000-8000-000000000001", "scope": "PROJECT",
+         "scopeValue": "chatbot", "period": "MONTHLY", "limitAmount": 50.00,
+         "thresholds": [50, 80, 100], "callbackUrl": null, "currentSpend": 42.10,
+         "percentConsumed": 84.2, "crossedThresholds": [50, 80]}
+      ]
+      """;
+
+  private static final String SAVINGS_JSON =
+      """
+      {
+        "start": "2026-10-01T00:00:00Z", "end": "2026-11-01T00:00:00Z", "projectTag": null,
+        "requestCount": 3, "actualCost": 0.045, "largestRequestTokens": 1200,
+        "highestCapabilityTierUsed": 2,
+        "alternatives": [
+          {"provider": "google", "modelId": "gemini-2.0-flash", "projectedCost": 0.005,
+           "savings": 0.040, "savingsPercent": 88.9, "averageLatencyMs": null,
+           "currentlyUsed": false, "requestsPricedAtCurrentRate": 0}
+        ],
+        "excluded": [],
+        "unknownModelsUsed": ["acme/in-house-1"]
       }
       """;
 
@@ -79,6 +106,24 @@ class MetricsClientTest {
     client.fetch(options("--client-id", "acme"));
 
     assertThat(ledger.lastQuery()).doesNotContain("project=");
+  }
+
+  @Test
+  void sendsTheInstanceFilterWhenAskedFor() {
+    ledger.respondWith(200, SUMMARY_JSON);
+
+    client.fetch(options("--client-id", "acme", "--instance", "laptop-7#3120"));
+
+    assertThat(ledger.lastQuery()).contains("instance=laptop-7%233120");
+  }
+
+  @Test
+  void leavesOutTheInstanceFilterWhenNotAskedFor() {
+    ledger.respondWith(200, SUMMARY_JSON);
+
+    client.fetch(options("--client-id", "acme"));
+
+    assertThat(ledger.lastQuery()).doesNotContain("instance=");
   }
 
   @Test
@@ -160,5 +205,70 @@ class MetricsClientTest {
                         CLOCK)))
         .isInstanceOf(CliException.class)
         .hasMessageContaining("--base-url must be an absolute http(s) URL");
+  }
+
+  @Test
+  void fetchesBudgetsWithTheClientHeader() {
+    ledger.respondWith(200, BUDGETS_JSON);
+
+    List<BudgetDto> rules = client.fetchBudgets(options("--client-id", "acme"));
+
+    assertThat(ledger.lastMethod()).isEqualTo("GET");
+    assertThat(ledger.lastPath()).isEqualTo(MetricsClient.BUDGETS_PATH);
+    assertThat(ledger.lastClientId()).isEqualTo("acme");
+    assertThat(rules).hasSize(1);
+    assertThat(rules.get(0).label()).isEqualTo("project:chatbot");
+    assertThat(rules.get(0).currentSpend()).isEqualByComparingTo("42.10");
+    assertThat(rules.get(0).crossedThresholds()).containsExactly(50, 80);
+  }
+
+  @Test
+  void readsAnEmptyBudgetList() {
+    ledger.respondWith(200, "[]");
+
+    assertThat(client.fetchBudgets(options("--client-id", "acme"))).isEmpty();
+  }
+
+  @Test
+  void postsTheMonthAndProjectToTheSavingsAnalysis() {
+    ledger.respondWith(200, SAVINGS_JSON);
+
+    SavingsDto analysis =
+        client.fetchSavings(
+            options("--client-id", "acme", "--month", "2026-10", "--project", "chatbot"));
+
+    assertThat(ledger.lastMethod()).isEqualTo("POST");
+    assertThat(ledger.lastPath()).isEqualTo(MetricsClient.SAVINGS_PATH);
+    assertThat(ledger.lastClientId()).isEqualTo("acme");
+    assertThat(ledger.lastBody())
+        .contains("\"start\":\"2026-10-01T00:00:00Z\"")
+        .contains("\"end\":\"2026-11-01T00:00:00Z\"")
+        .contains("\"projectTag\":\"chatbot\"");
+    assertThat(analysis.requestCount()).isEqualTo(3);
+    assertThat(analysis.alternatives()).hasSize(1);
+    assertThat(analysis.alternatives().get(0).savings()).isEqualByComparingTo("0.040");
+    assertThat(analysis.unknownModelsUsed()).containsExactly("acme/in-house-1");
+  }
+
+  @Test
+  void leavesOutTheProjectTagAndInstanceFromSavingsWhenNotApplicable() {
+    ledger.respondWith(200, SAVINGS_JSON);
+
+    client.fetchSavings(options("--client-id", "acme", "--instance", "laptop-7"));
+
+    assertThat(ledger.lastBody()).doesNotContain("projectTag").doesNotContain("laptop-7");
+  }
+
+  @Test
+  void surfacesBudgetAndSavingsErrorsLikeMetricsErrors() {
+    ledger.respondWith(404, "{\"message\":\"No such endpoint\"}");
+
+    assertThatThrownBy(() -> client.fetchBudgets(options("--client-id", "acme")))
+        .isInstanceOf(CliException.class)
+        .hasMessageContaining("HTTP 404")
+        .hasMessageContaining("No such endpoint");
+    assertThatThrownBy(() -> client.fetchSavings(options("--client-id", "acme")))
+        .isInstanceOf(CliException.class)
+        .hasMessageContaining("HTTP 404");
   }
 }

@@ -19,6 +19,8 @@ final class StubLedger {
   private String lastPath;
   private String lastQuery;
   private String lastClientId;
+  private String lastMethod;
+  private String lastBody;
 
   StubLedger() throws IOException {
     server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
@@ -28,6 +30,9 @@ final class StubLedger {
           lastPath = exchange.getRequestURI().getPath();
           lastQuery = exchange.getRequestURI().getRawQuery();
           lastClientId = exchange.getRequestHeaders().getFirst("X-Client-Id");
+          lastMethod = exchange.getRequestMethod();
+          lastBody =
+              new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
           byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
           exchange.sendResponseHeaders(status, bytes.length);
           try (OutputStream out = exchange.getResponseBody()) {
@@ -59,6 +64,14 @@ final class StubLedger {
 
   String lastClientId() {
     return lastClientId;
+  }
+
+  String lastMethod() {
+    return lastMethod;
+  }
+
+  String lastBody() {
+    return lastBody;
   }
 
   void stop() {

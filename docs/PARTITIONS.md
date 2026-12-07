@@ -43,19 +43,37 @@ ordering. Its boundary tests are grouped by endpoint in `@Nested` classes (`Usag
 | I1 | Whitespace-only, e.g. `"   "` | `400` | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` |
 | I2 | Header absent | `400 malformed_request` | `API#logUsageRejectsUnknownModelAndInvalidPayload` (third request), `API#metricsRejectInvalidRangesAndParameters` (last request) |
 | B1 | 255 characters (the `client_id` column size) | Accepted | `API.UsageBoundaries#clientIdOf255CharactersIsAccepted` |
-| B2 | 256 characters | `400` expected; currently `409` (finding F1) | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (`@Disabled` until F1 is fixed) |
+| B2 | 256 characters | `400` (was `409` before finding F1 was fixed) | `API.UsageBoundaries#clientIdOver255CharactersIsRejected`; every other endpoint: `ClientHeaderEndpointsApiTest` |
 
 HTTP strips whitespace around header values before the service sees them, so a whitespace-only
 header arrives as absent (I2) and a padded `" demo "` arrives as `demo`. We confirmed this on the
 running app for every endpoint that takes the header: whitespace-only gets `400` on all of them.
 
-### U2 `UsageService.log(clientId, request)` (Op 1)
+Unit tests for U1 at the method level: `ClientHeaderTest.RequiredClientId` covers null (I2),
+blank (I1), trimming (V1), 254 / 255 / 256 characters (B1, B2) and that the limit applies after
+trimming. Since #19 the same check runs on every endpoint that takes the header (metrics,
+recommendations, savings, catalog writes): `ClientHeaderEndpointsApiTest`.
+
+### U1b `ClientHeader.optionalInstance(clientInstance)` and the `X-Client-Instance` header
+
+| ID | Partition | Expected | Tests |
+|---|---|---|---|
+| V1 | Header absent | `null` (call recorded without an instance) | `ClientHeaderTest.OptionalInstance#absentHeaderIsNotAnInstance`, `UsageServiceTest.NewReport#storesNoInstanceWhenTheClientDoesNotReportOne` |
+| V2 | Blank | Treated as absent | `ClientHeaderTest.OptionalInstance#blankHeaderIsTreatedAsAbsent` |
+| V3 | Padded name | Returned trimmed | `ClientHeaderTest.OptionalInstance#trimsSurroundingWhitespace` |
+| B1 | 99 / 100 characters | Accepted | `ClientHeaderTest.OptionalInstance#acceptsNameBelowTheLengthLimit`, `#acceptsNameAtTheLengthLimit` |
+| B2 | 101 characters | `ValidationException` (400) | `ClientHeaderTest.OptionalInstance#rejectsNameAboveTheLengthLimit`, `API#usageRejectsAnInstanceNameOverTheLengthLimit` |
+| B3 | 100 characters plus surrounding spaces | Accepted (limit applies after trimming) | `ClientHeaderTest.OptionalInstance#lengthLimitAppliesAfterTrimming` |
+
+### U2 `UsageService.log(clientId, clientInstance, request)` (Op 1)
 
 | Input | ID | Partition | Expected | Tests |
 |---|---|---|---|---|
 | Idempotency key | V1 | New key for this client | Priced and stored, `replayed=false` | `UsageServiceTest.NewReport#pricesWithVersionInEffectAtRequestTimestamp` |
 | | V2 | Seen key, identical call | Original returned, nothing stored, no new alert | `UsageServiceTest.Replay#identicalReportReturnsOriginalWithoutSaving` |
 | | V3 | Seen key, only latency/status/project differ | Still a replay | `UsageServiceTest.Replay#differentLatencyStatusOrProjectStillReplays` |
+| | V3b | Seen key, sent by another instance of the same client | Still a replay; the original instance is kept | `UsageServiceTest.Replay#anotherInstanceOfTheSameClientStillReplaysAndKeepsTheOriginalInstance` |
+| `clientInstance` | V3c | Set / null | Stored on the event / stored as null | `UsageServiceTest.NewReport#storesTheReportingClientInstance` / `#storesNoInstanceWhenTheClientDoesNotReportOne` |
 | | V4 | Key seen only for another client | New record | `API#logUsageRejectsReusedKeyForDifferentCallButScopesKeysPerClient` |
 | | I1 | Seen key, different token counts | `ConflictException` (409) | `UsageServiceTest.Replay#differentTokenCountsConflict` |
 | | I2 | Seen key, different model | 409 | `UsageServiceTest.Replay#differentModelConflicts` |
@@ -195,11 +213,18 @@ under endpoint E4.
 | `project` filter | V9 | Exact tag | Only that project | `MetricsServiceTest.Filtering#projectFilterMatchesExactTag` |
 | | V10 | Padded tag | Trimmed, then matched | `MetricsServiceTest.Filtering#projectFilterIsTrimmed` |
 | | V11 | Empty string | No filtering | `MetricsServiceTest.Filtering#blankProjectFilterMeansNoFilter` |
+| `instance` filter | V11a | One instance | Only that instance's calls | `MetricsServiceTest.Filtering#filtersToOneClientInstance` |
+| | V11b | Absent | Every instance | `MetricsServiceTest.Filtering#omittedInstanceCoversEveryInstance` |
+| | V11c | Blank | No filtering (not "match blank") | `MetricsServiceTest.Filtering#blankInstanceIsNoFilterRatherThanMatchBlank` |
+| | V11d | Padded name | Trimmed, then matched | `MetricsServiceTest.Filtering#instanceFilterIsTrimmed` |
+| | V11e | Unknown instance | Zero totals | `MetricsServiceTest.Filtering#unknownInstanceMatchesNothing` |
 | Filters combined | V12 | Combination matching nothing | Zero totals, null latency | `MetricsServiceTest.Filtering#filtersCombine` |
 | `groupBy` | V13 | Absent | `groups = []` | `MetricsServiceTest.GroupingAndBreakdown#noGroupByReturnsNoGroups` |
 | | V14 | `PROVIDER` | Sorted by key | `MetricsServiceTest.GroupingAndBreakdown#groupsByProviderSortedByKey` |
 | | V15 | `MODEL` | `provider/model` keys | `MetricsServiceTest.GroupingAndBreakdown#groupsByModelUseProviderSlashModelKeys` |
 | | V16 | `PROJECT` with untagged calls | `(untagged)` group | `MetricsServiceTest.GroupingAndBreakdown#groupsByProjectPutUntaggedCallsInTheirOwnGroup` |
+| | V16a | `INSTANCE` | One group per reporting instance | `MetricsServiceTest.GroupingByInstance#splitsUsageByReportingInstance` |
+| | V16b | `INSTANCE` with calls that reported no instance | `(no instance)` group | `MetricsServiceTest.GroupingByInstance#callsWithoutAnInstanceGroupUnderPlaceholder` |
 | Cost breakdown | V17 | Different costs | Most expensive first | `MetricsServiceTest.GroupingAndBreakdown#costBreakdownListsEachModelMostExpensiveFirst` |
 | | V18 | Equal costs | Ties by provider, then model | `MetricsServiceTest.GroupingAndBreakdown#costBreakdownBreaksTiesByProviderThenModel` |
 
@@ -308,7 +333,9 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | | B11 | 100 characters | `201` | `API.UsageBoundaries#stringLengths` (`projectTag` 100) |
 | | B12 | 101 characters | `400` | `API.UsageBoundaries#stringLengths` (`projectTag` 101) |
 | Header | I6 | Whitespace-only / absent | `400` | `API#logUsageRejectsBlankClientAndInconsistentTokenCounts` / `API#logUsageRejectsUnknownModelAndInvalidPayload` |
-| | B13 | 255 / 256 characters | `201` / `400` expected (F1) | See U1 B1, B2 |
+| | B13 | 255 / 256 characters | `201` / `400` | See U1 B1, B2 |
+| `X-Client-Instance` header | V10 | Absent / set | `201`, call stored without / with the instance | `API#metricsTellApartSimultaneousInstancesOfTheSameClient` |
+| | B14 | 101 characters | `400` | `API#usageRejectsAnInstanceNameOverTheLengthLimit` (see U1b) |
 
 ### E2 `GET /api/v1/usage/metrics` (Usage Metrics)
 
@@ -327,6 +354,10 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | | I5 | Unknown value | `400 malformed_request` | `API.RangeBoundaries#metricsRejectUnknownGroupBy` |
 | `project` | V5 | Set | Only that project | `API#metricsAggregateAndGroupUsage` |
 | Header | I6 | Absent | `400` | `API#metricsRejectInvalidRangesAndParameters` |
+| | I7 | Whitespace-only | `400` | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
+| | B3 | 255 / 256 characters | `200` / `400` | `ClientHeaderEndpointsApiTest#metricsAcceptIdAtLimitAndRejectIdOverLimit` |
+| `instance` | V7 | Absent / one instance | All instances / only that instance | `API#metricsTellApartSimultaneousInstancesOfTheSameClient` |
+| `groupBy` | V8 | `INSTANCE` | One row per instance plus `(no instance)` | `API#metricsTellApartSimultaneousInstancesOfTheSameClient` |
 | Client isolation | V6 | Another client's calls in range | Not counted | `API.ClientIsolation#metricsCountOnlyTheCallersUsage` |
 
 ### E3 `POST /api/v1/recommendations` (Routing Recommendation)
@@ -345,6 +376,8 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `expectedOutputTokens`, `minContextWindow`, `maxLatencyMs` (`>= 0`) | B7 | `0` / `-1` | `200` / `400` | `API.RecommendationBoundaries#numericFields` (one row per field and value) |
 | `optimizeFor` | I2 | Unknown value | `400 malformed_request` | `API#recommendationRejectsInvalidRequests` |
 | `taskComplexity` | I3 | Unknown value | `400 malformed_request` | `API.RecommendationBoundaries#unknownTaskComplexityIsMalformed` |
+| `X-Client-Id` | I4 | Whitespace-only | `400` | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
+| | B8 | 255 / 256 characters | `200` / `400` | `ClientHeaderEndpointsApiTest#recommendationsAcceptIdAtLimitAndRejectIdOverLimit` |
 
 ### E4 `/api/v1/budgets` (Budget Rules)
 
@@ -392,6 +425,8 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `GET` | V3 | — | Active version of each model | `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET /{provider}/{modelId}` | V4 / I3 | Known / unknown | `200` active version / `404` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET …/history` | V5 / I4 | Known / unknown | `200` every version, oldest first / `404` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
+| `X-Client-Id` on writes | I5 | Whitespace-only | `400` (not `403`) | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
+| | B7 | 256 characters | `400` (not `403`) | `ClientHeaderEndpointsApiTest#catalogWriteRejectsIdOverLimitInsteadOfForbidding` |
 
 ### E6 `POST /api/v1/savings/analysis` (Cost Savings)
 
@@ -404,6 +439,8 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `alternatives[]` | I3 | Entry missing `modelId` | `400 validation_error` | `API#savingsRejectInvalidRanges` |
 | | V2 | Lower tier / too-small window | Listed in `excluded` | `API#savingsRepricesUsageUnderAlternatives` |
 | | V3 | Absent | Every active model compared | `API.RangeBoundaries#savingsWithoutAlternativesComparesEveryActiveModel` |
+| `X-Client-Id` | I4 | Whitespace-only | `400` | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
+| | B2 | 255 / 256 characters | `200` / `400` | `ClientHeaderEndpointsApiTest#savingsAcceptIdAtLimitAndRejectIdOverLimit` |
 
 ---
 
@@ -429,5 +466,5 @@ Bugs found by the boundary tests above, or by other tests that target a partitio
 
 | ID | Found by | Bug | Status |
 |---|---|---|---|
-| F1 | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (U1 B2) | An `X-Client-Id` over 255 characters is stored in a 255-character `client_id` column without a length check. The database rejects the insert and the service answers `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, so the client retries forever instead of getting `400`. | Fix in review in #17, which caps the header at 255 characters and returns `400` on every endpoint that takes it. This test stays `@Disabled` until #17 merges, then is enabled. |
+| F1 | `API.UsageBoundaries#clientIdOver255CharactersIsRejected` (U1 B2) | An `X-Client-Id` over 255 characters is stored in a 255-character `client_id` column without a length check. The database rejects the insert and the service answers `409 Concurrent write conflict; retry the request` on `POST /usage` and `POST /budgets`, so the client retries forever instead of getting `400`. | Fixed in #17, which caps the header at 255 characters and returns `400` on every endpoint that takes it (extended to all endpoints in #19). The test is now enabled as the regression test. |
 | F2 | The repository contract tests in #12, which run on H2 and PostgreSQL (U2 V16) | Both databases keep only microseconds, so an identical retry whose `requestTimestamp` had nanoseconds no longer matched the stored record and got `409` instead of a replay. | Fixed in #14. Regression tests: U2 V16, E1 V9. |

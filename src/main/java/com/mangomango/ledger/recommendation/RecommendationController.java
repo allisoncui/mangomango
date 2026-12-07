@@ -27,6 +27,6 @@ public class RecommendationController {
   public RecommendationResponse recommend(
       @RequestHeader(ClientHeader.NAME) String clientId,
       @Valid @RequestBody RecommendationRequest request) {
-    return recommendationService.recommend(clientId, request);
+    return recommendationService.recommend(ClientHeader.require(clientId), request);
   }
 }

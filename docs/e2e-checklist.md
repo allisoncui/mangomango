@@ -94,7 +94,46 @@ provider or require credentials.
    total tokens, `$0.0400` total cost, and `openai/gpt-4o` in the cost-by-model section. The retry
    must not increase the request count.
 
-6. Stop the service in terminal 1 with `Ctrl+C`. H2 data is in memory and is discarded when the
+   After cost by model, expect a `Budgets` section (`no budget rules set for this client` unless
+   you created one) and a `Savings opportunities` section with `requests     1` and
+   `actual cost  $0.0400`. Neither section may say `unavailable`.
+
+6. **Two simultaneous instances of one client.** Still under the same `$clientId`, report one
+   call from each of two instances, then a third with no instance header. Use a fresh
+   `idempotencyKey` for each and the same `$month`:
+
+   ```powershell
+   # Instance A
+   Invoke-WebRequest -Uri "http://localhost:8080/api/v1/usage" -Method POST `
+     -Headers @{ "X-Client-Id" = $clientId; "X-Client-Instance" = "laptop-A#101" } `
+     -ContentType "application/json" -Body $bodyA
+   # Instance B
+   Invoke-WebRequest -Uri "http://localhost:8080/api/v1/usage" -Method POST `
+     -Headers @{ "X-Client-Id" = $clientId; "X-Client-Instance" = "laptop-B#202" } `
+     -ContentType "application/json" -Body $bodyB
+   # No instance header
+   Invoke-WebRequest -Uri "http://localhost:8080/api/v1/usage" -Method POST `
+     -Headers @{ "X-Client-Id" = $clientId } `
+     -ContentType "application/json" -Body $bodyC
+   ```
+
+   Then check each view. Expected outcomes:
+
+   | Command | Expect |
+   |---|---|
+   | `--client-id $clientId --month $month` | all three calls counted, `instance (all)` in the header |
+   | `--client-id $clientId --month $month --instance laptop-A#101` | only instance A's call, `instance laptop-A#101` in the header |
+   | `--client-id $clientId --month $month --instance never-ran` | zero requests, no error |
+   | `GET /api/v1/usage/metrics?...&groupBy=INSTANCE` | three groups: `laptop-A#101`, `laptop-B#202`, `(no instance)` |
+
+   To run this from two real machines, give each `--base-url` the cloud service URL instead of
+   `localhost` and run the two reports at the same time; the totals must match the single-machine
+   run above.
+
+7. **Instance name length.** Repeat step 6's first request with a 101-character instance name.
+   Expect `400` and a message naming `X-Client-Instance`. A 100-character name must be accepted.
+
+8. Stop the service in terminal 1 with `Ctrl+C`. H2 data is in memory and is discarded when the
    service stops.
 
 ## Troubleshooting

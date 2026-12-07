@@ -18,7 +18,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Operation 4: Manage Budget &amp; Alert Rules. */
+/**
+ * Operation 4: Manage Budget &amp; Alert Rules.
+ *
+ * <p>Every endpoint puts {@code X-Client-Id} through {@link ClientHeader#require} so the ID is
+ * trimmed and length-checked before it reaches the service. Without the length check an over-long
+ * ID reached a 255-character column, and the insert failure surfaced as a misleading 409 telling
+ * the caller to retry a request that could never succeed.
+ */
 @RestController
 @RequestMapping("/api/v1/budgets")
 public class BudgetController {
@@ -36,7 +43,7 @@ public class BudgetController {
   public BudgetRuleResponse create(
       @RequestHeader(ClientHeader.NAME) String clientId,
       @Valid @RequestBody BudgetRuleRequest request) {
-    return budgetService.create(clientId, request);
+    return budgetService.create(ClientHeader.require(clientId), request);
   }
 
   /** Replaces a rule. */
@@ -45,20 +52,20 @@ public class BudgetController {
       @RequestHeader(ClientHeader.NAME) String clientId,
       @PathVariable UUID ruleId,
       @Valid @RequestBody BudgetRuleRequest request) {
-    return budgetService.update(clientId, ruleId, request);
+    return budgetService.update(ClientHeader.require(clientId), ruleId, request);
   }
 
   /** Lists the client's rules. */
   @GetMapping
   public List<BudgetRuleResponse> list(@RequestHeader(ClientHeader.NAME) String clientId) {
-    return budgetService.list(clientId);
+    return budgetService.list(ClientHeader.require(clientId));
   }
 
   /** Returns one rule. */
   @GetMapping("/{ruleId}")
   public BudgetRuleResponse get(
       @RequestHeader(ClientHeader.NAME) String clientId, @PathVariable UUID ruleId) {
-    return budgetService.get(clientId, ruleId);
+    return budgetService.get(ClientHeader.require(clientId), ruleId);
   }
 
   /** Deletes one rule. */
@@ -66,6 +73,6 @@ public class BudgetController {
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void delete(
       @RequestHeader(ClientHeader.NAME) String clientId, @PathVariable UUID ruleId) {
-    budgetService.delete(clientId, ruleId);
+    budgetService.delete(ClientHeader.require(clientId), ruleId);
   }
 }

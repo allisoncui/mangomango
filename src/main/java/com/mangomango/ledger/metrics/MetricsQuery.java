@@ -12,6 +12,7 @@ import java.time.Instant;
  * @param provider optional provider filter
  * @param model optional model identifier filter
  * @param project optional project tag filter
+ * @param instance optional client-instance filter
  * @param granularity time-series bucket size
  * @param groupBy optional grouping dimension
  */
@@ -21,5 +22,6 @@ public record MetricsQuery(
     String provider,
     String model,
     String project,
+    String instance,
     Granularity granularity,
     GroupBy groupBy) {}

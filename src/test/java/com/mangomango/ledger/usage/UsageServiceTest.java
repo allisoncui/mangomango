@@ -72,7 +72,7 @@ class UsageServiceTest {
 
   /** The record a previous call to {@link #standardRequest()} would have stored. */
   private static UsageEvent storedStandardEvent() {
-    return new UsageEvent("c1", "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
+    return new UsageEvent("c1", null, "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
         new BigDecimal("0.040000"), 3, CALL_TIME, 850, RequestStatus.SUCCESS, "support-bot",
         NOW.minusSeconds(60));
   }
@@ -108,7 +108,7 @@ class UsageServiceTest {
 
     @Test
     void pricesWithVersionInEffectAtRequestTimestamp() {
-      LogUsageResponse response = service.log("c1", standardRequest());
+      LogUsageResponse response = service.log("c1", null, standardRequest());
 
       // 6,000 uncached x $2.50 + 4,000 cached x $1.25 + 2,000 output x $10.00, per million.
       assertThat(response.cost()).isEqualByComparingTo("0.04");
@@ -119,7 +119,7 @@ class UsageServiceTest {
 
     @Test
     void storesNormalizedModelAndTrimmedProject() {
-      service.log("c1",
+      service.log("c1", null,
           request(" OpenAI ", "GPT-4o", 10_000L, 2_000L, 4_000L, CALL_TIME, "  support-bot "));
 
       UsageEvent saved = savedEvent();
@@ -133,7 +133,8 @@ class UsageServiceTest {
 
     @Test
     void blankProjectTagIsStoredAsNull() {
-      service.log("c1", request("openai", "gpt-4o", 10_000L, 2_000L, 4_000L, CALL_TIME, "   "));
+      service.log(
+          "c1", null, request("openai", "gpt-4o", 10_000L, 2_000L, 4_000L, CALL_TIME, "   "));
 
       assertThat(savedEvent().getProjectTag()).isNull();
     }
@@ -141,7 +142,8 @@ class UsageServiceTest {
     @Test
     void missingCachedTokensAreTreatedAsZero() {
       LogUsageResponse response =
-          service.log("c1", request("openai", "gpt-4o", 10_000L, 2_000L, null, CALL_TIME, null));
+          service.log(
+              "c1", null, request("openai", "gpt-4o", 10_000L, 2_000L, null, CALL_TIME, null));
 
       // 10,000 uncached x $2.50 + 2,000 output x $10.00, per million.
       assertThat(response.cost()).isEqualByComparingTo("0.045");
@@ -150,11 +152,25 @@ class UsageServiceTest {
 
     @Test
     void evaluatesBudgetsAgainstTheSavedRecord() {
-      service.log("c1", standardRequest());
+      service.log("c1", null, standardRequest());
 
       UsageEvent saved = savedEvent();
       verify(budgetService).evaluateAfterUsage(saved);
       verify(budgetService, never()).statusesFor(any());
+    }
+
+    @Test
+    void storesTheReportingClientInstance() {
+      service.log("c1", "laptop-7#3120", standardRequest());
+
+      assertThat(savedEvent().getClientInstance()).isEqualTo("laptop-7#3120");
+    }
+
+    @Test
+    void storesNoInstanceWhenTheClientDoesNotReportOne() {
+      service.log("c1", null, standardRequest());
+
+      assertThat(savedEvent().getClientInstance()).isNull();
     }
   }
 
@@ -174,7 +190,7 @@ class UsageServiceTest {
     void identicalReportReturnsOriginalWithoutSaving() {
       when(budgetService.statusesFor(original)).thenReturn(List.of());
 
-      LogUsageResponse response = service.log("c1", standardRequest());
+      LogUsageResponse response = service.log("c1", null, standardRequest());
 
       assertThat(response.replayed()).isTrue();
       assertThat(response.recordId()).isEqualTo(original.getId());
@@ -188,7 +204,7 @@ class UsageServiceTest {
     void timestampWithNanosecondsReplaysAtDatabasePrecision() {
       final Instant submittedTimestamp = Instant.parse("2026-10-15T11:00:00.123456789Z");
       final Instant storedTimestamp = Instant.parse("2026-10-15T11:00:00.123457Z");
-      original = new UsageEvent("c1", "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
+      original = new UsageEvent("c1", null, "key-1", "openai", "gpt-4o", 10_000, 2_000, 4_000,
           new BigDecimal("0.040000"), 3, storedTimestamp, 850, RequestStatus.SUCCESS, "support-bot",
           NOW.minusSeconds(60));
       when(repository.findByClientIdAndIdempotencyKey("c1", "key-1"))
@@ -197,10 +213,29 @@ class UsageServiceTest {
       LogUsageRequest retry = request("openai", "gpt-4o", 10_000L, 2_000L, 4_000L,
           submittedTimestamp, "support-bot");
 
-      LogUsageResponse response = service.log("c1", retry);
+      LogUsageResponse response = service.log("c1", null, retry);
 
       assertThat(response.replayed()).isTrue();
       assertThat(response.recordId()).isEqualTo(original.getId());
+      verify(repository, never()).save(any());
+    }
+
+    @Test
+    void anotherInstanceOfTheSameClientStillReplaysAndKeepsTheOriginalInstance() {
+      // Idempotency keys are scoped to the client, not the instance: a retry from a second
+      // machine must not create a duplicate record, and must not reattribute the original.
+      UsageEvent firstReport = new UsageEvent("c1", "laptop-7#3120", "key-1", "openai", "gpt-4o",
+          10_000, 2_000, 4_000, new BigDecimal("0.040000"), 3, CALL_TIME, 850,
+          RequestStatus.SUCCESS, "support-bot", NOW.minusSeconds(60));
+      when(repository.findByClientIdAndIdempotencyKey("c1", "key-1"))
+          .thenReturn(Optional.of(firstReport));
+      when(budgetService.statusesFor(firstReport)).thenReturn(List.of());
+
+      LogUsageResponse response = service.log("c1", "desktop-2#881", standardRequest());
+
+      assertThat(response.replayed()).isTrue();
+      assertThat(response.recordId()).isEqualTo(firstReport.getId());
+      assertThat(firstReport.getClientInstance()).isEqualTo("laptop-7#3120");
       verify(repository, never()).save(any());
     }
 
@@ -210,7 +245,7 @@ class UsageServiceTest {
       LogUsageRequest retry = new LogUsageRequest("OpenAI", "GPT-4o", 10_000L, 2_000L, 4_000L,
           "key-1", CALL_TIME, 1_200L, RequestStatus.ERROR, "other-project");
 
-      assertThat(service.log("c1", retry).replayed()).isTrue();
+      assertThat(service.log("c1", null, retry).replayed()).isTrue();
     }
 
     @Test
@@ -218,7 +253,7 @@ class UsageServiceTest {
       LogUsageRequest changed =
           request("openai", "gpt-4o", 99_999L, 2_000L, 4_000L, CALL_TIME, "support-bot");
 
-      assertThatThrownBy(() -> service.log("c1", changed))
+      assertThatThrownBy(() -> service.log("c1", null, changed))
           .isInstanceOf(ConflictException.class)
           .hasMessageContaining("key-1");
       verify(repository, never()).save(any());
@@ -229,7 +264,8 @@ class UsageServiceTest {
       LogUsageRequest changed =
           request("openai", "gpt-4o-mini", 10_000L, 2_000L, 4_000L, CALL_TIME, "support-bot");
 
-      assertThatThrownBy(() -> service.log("c1", changed)).isInstanceOf(ConflictException.class);
+      assertThatThrownBy(() -> service.log("c1", null, changed))
+          .isInstanceOf(ConflictException.class);
     }
 
     @Test
@@ -237,7 +273,8 @@ class UsageServiceTest {
       LogUsageRequest changed = request("openai", "gpt-4o", 10_000L, 2_000L, 4_000L,
           CALL_TIME.plusSeconds(1), "support-bot");
 
-      assertThatThrownBy(() -> service.log("c1", changed)).isInstanceOf(ConflictException.class);
+      assertThatThrownBy(() -> service.log("c1", null, changed))
+          .isInstanceOf(ConflictException.class);
     }
   }
 
@@ -254,7 +291,7 @@ class UsageServiceTest {
       LogUsageRequest invalid =
           request("openai", "gpt-4o", 1_000L, 2_000L, 1_001L, CALL_TIME, null);
 
-      assertThatThrownBy(() -> service.log("c1", invalid))
+      assertThatThrownBy(() -> service.log("c1", null, invalid))
           .isInstanceOf(ValidationException.class)
           .hasMessageContaining("cachedInputTokens");
       verifyNoInteractions(catalogService);
@@ -267,7 +304,7 @@ class UsageServiceTest {
       LogUsageRequest invalid =
           request("openai", "gpt-4o", 1_000L, 2_000L, 0L, tooLate, null);
 
-      assertThatThrownBy(() -> service.log("c1", invalid))
+      assertThatThrownBy(() -> service.log("c1", null, invalid))
           .isInstanceOf(ValidationException.class)
           .hasMessageContaining("future");
       verifyNoInteractions(catalogService);
@@ -280,7 +317,7 @@ class UsageServiceTest {
       when(repository.save(any(UsageEvent.class))).thenAnswer(inv -> inv.getArgument(0));
       when(budgetService.evaluateAfterUsage(any())).thenReturn(List.of());
 
-      LogUsageResponse response = service.log("c1",
+      LogUsageResponse response = service.log("c1", null,
           request("openai", "gpt-4o", 1_000L, 2_000L, 0L, slightlyAhead, null));
 
       assertThat(response.replayed()).isFalse();
@@ -292,7 +329,7 @@ class UsageServiceTest {
       when(catalogService.requirePriceAt(unknown, CALL_TIME))
           .thenThrow(new ValidationException("Model openai/no-such-model is not in the catalog"));
 
-      assertThatThrownBy(() -> service.log("c1",
+      assertThatThrownBy(() -> service.log("c1", null,
           request("openai", "no-such-model", 1_000L, 2_000L, 0L, CALL_TIME, null)))
           .isInstanceOf(ValidationException.class)
           .hasMessageContaining("not in the catalog");
@@ -306,7 +343,7 @@ class UsageServiceTest {
       when(repository.save(any(UsageEvent.class))).thenAnswer(inv -> inv.getArgument(0));
       when(budgetService.evaluateAfterUsage(any())).thenReturn(List.of());
 
-      LogUsageResponse response = service.log("c1",
+      LogUsageResponse response = service.log("c1", null,
           request("openai", "gpt-4o", 1_000L, 0L, 1_000L, CALL_TIME, null));
 
       // Every input token at the $1.25 cached rate, per million.
@@ -326,7 +363,7 @@ class UsageServiceTest {
     void noApplicableBudgetsRaiseNoFlags() {
       when(budgetService.evaluateAfterUsage(any())).thenReturn(List.of());
 
-      LogUsageResponse response = service.log("c1", standardRequest());
+      LogUsageResponse response = service.log("c1", null, standardRequest());
 
       assertThat(response.budgets()).isEmpty();
       assertThat(response.budgetThresholdBreached()).isFalse();
@@ -338,7 +375,7 @@ class UsageServiceTest {
       when(budgetService.evaluateAfterUsage(any()))
           .thenReturn(List.of(budget(List.of(50), List.of())));
 
-      LogUsageResponse response = service.log("c1", standardRequest());
+      LogUsageResponse response = service.log("c1", null, standardRequest());
 
       assertThat(response.budgetThresholdBreached()).isTrue();
       assertThat(response.alertTriggered()).isFalse();
@@ -350,7 +387,7 @@ class UsageServiceTest {
       BudgetStatus justCrossed = budget(List.of(50, 80), List.of(80));
       when(budgetService.evaluateAfterUsage(any())).thenReturn(List.of(untouched, justCrossed));
 
-      LogUsageResponse response = service.log("c1", standardRequest());
+      LogUsageResponse response = service.log("c1", null, standardRequest());
 
       assertThat(response.budgetThresholdBreached()).isTrue();
       assertThat(response.alertTriggered()).isTrue();

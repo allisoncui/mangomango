@@ -33,7 +33,7 @@ public class CatalogController {
   public CatalogWriteResponse addVersion(
       @RequestHeader(ClientHeader.NAME) String clientId,
       @Valid @RequestBody CatalogEntryRequest request) {
-    return catalogService.addVersion(clientId, request);
+    return catalogService.addVersion(ClientHeader.require(clientId), request);
   }
 
   /** Lists the currently active version of every model. */

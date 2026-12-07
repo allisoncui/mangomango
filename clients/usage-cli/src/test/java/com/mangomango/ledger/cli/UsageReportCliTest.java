@@ -29,7 +29,10 @@ class UsageReportCliTest {
   private static final class FakeMetricsClient extends MetricsClient {
 
     private final CliException failure;
+    private CliException extrasFailure;
+    private long requestCount = 3;
     private CliOptions received;
+    private boolean savingsCalled;
 
     private FakeMetricsClient(CliException failure) {
       this.failure = failure;
@@ -43,8 +46,28 @@ class UsageReportCliTest {
       }
       return new UsageSummaryDto(
           new UsageSummaryDto.Stats(
-              3, 3000, 600, 500, 3600, new BigDecimal("0.045000"), 0.25, 812.5, 1900L),
+              requestCount, 3000, 600, 500, 3600, new BigDecimal("0.045000"), 0.25, 812.5,
+              1900L),
           List.of());
+    }
+
+    @Override
+    public List<BudgetDto> fetchBudgets(CliOptions options) {
+      if (extrasFailure != null) {
+        throw extrasFailure;
+      }
+      return List.of(
+          new BudgetDto("CLIENT", null, "MONTHLY", BigDecimal.TEN, BigDecimal.ONE,
+              BigDecimal.TEN, List.of()));
+    }
+
+    @Override
+    public SavingsDto fetchSavings(CliOptions options) {
+      savingsCalled = true;
+      if (extrasFailure != null) {
+        throw extrasFailure;
+      }
+      return new SavingsDto(3, new BigDecimal("0.045"), List.of(), List.of());
     }
   }
 
@@ -110,5 +133,43 @@ class UsageReportCliTest {
 
     assertThat(status).isEqualTo(1);
     assertThat(stderr()).contains("error: Could not reach the ledger service");
+  }
+
+  @Test
+  void addsBudgetAndSavingsSections() {
+    FakeMetricsClient client = new FakeMetricsClient(null);
+
+    int status = run(client, "--client-id", "acme");
+
+    assertThat(status).isZero();
+    assertThat(stdout())
+        .contains("Budgets (current period of each rule)")
+        .contains("Savings opportunities");
+  }
+
+  @Test
+  void skipsSavingsWhenThereIsNoUsage() {
+    FakeMetricsClient client = new FakeMetricsClient(null);
+    client.requestCount = 0;
+
+    run(client, "--client-id", "acme");
+
+    assertThat(client.savingsCalled).isFalse();
+    assertThat(stdout()).contains("Budgets").doesNotContain("Savings opportunities");
+  }
+
+  @Test
+  void stillPrintsTheReportWhenBudgetsAndSavingsFail() {
+    FakeMetricsClient client = new FakeMetricsClient(null);
+    client.extrasFailure = new CliException("The ledger service returned HTTP 500: boom");
+
+    int status = run(client, "--client-id", "acme");
+
+    assertThat(status).isZero();
+    assertThat(stdout())
+        .contains("Totals")
+        .contains("Budgets")
+        .contains("Savings opportunities")
+        .contains("unavailable: The ledger service returned HTTP 500: boom");
   }
 }
