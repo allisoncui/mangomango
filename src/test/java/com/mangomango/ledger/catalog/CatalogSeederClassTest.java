@@ -53,7 +53,7 @@ class CatalogSeederClassTest {
     List<ModelPrice> prices = saved.getAllValues();
     assertThat(prices).extracting(p -> p.key().toString()).containsExactly(
         "openai/gpt-4o", "openai/gpt-4o-mini", "anthropic/claude-sonnet-4",
-        "anthropic/claude-haiku-3.5", "google/gemini-2.0-flash", "google/gemini-1.5-pro");
+        "anthropic/claude-haiku-3.5", "google/gemini-2.0-flash", "google/gemini-2.5-pro");
     assertThat(prices).allSatisfy(p -> {
       assertThat(p.getVersion()).isEqualTo(1);
       assertThat(p.getEffectiveFrom()).isEqualTo(Instant.parse("2025-01-01T00:00:00Z"));

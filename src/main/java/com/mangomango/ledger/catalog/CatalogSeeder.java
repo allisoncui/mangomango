@@ -16,6 +16,10 @@ import org.springframework.stereotype.Component;
  * Loads a small sample catalog into an empty database so the service is usable for demos. The
  * prices are illustrative, not authoritative; administrators should maintain real prices through
  * the catalog API.
+ *
+ * <p>Models here should be ones a client could actually call today. There is no way to remove a
+ * model once it is seeded — the catalog API only adds versions — so a retired model would stay in
+ * recommendations and savings analyses until the database is rebuilt.
  */
 @Component
 public class CatalogSeeder implements ApplicationRunner {
@@ -45,7 +49,7 @@ public class CatalogSeeder implements ApplicationRunner {
     seed("anthropic", "claude-sonnet-4", "3.00", "15.00", "0.30", 200_000, 4);
     seed("anthropic", "claude-haiku-3.5", "0.80", "4.00", "0.08", 200_000, 2);
     seed("google", "gemini-2.0-flash", "0.10", "0.40", "0.025", 1_000_000, 2);
-    seed("google", "gemini-1.5-pro", "1.25", "5.00", "0.3125", 2_000_000, 4);
+    seed("google", "gemini-2.5-pro", "1.25", "10.00", "0.3125", 1_000_000, 4);
     LOG.info("Seeded sample model catalog with {} entries", repository.count());
   }
 
