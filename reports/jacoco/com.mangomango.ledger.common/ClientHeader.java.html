@@ -8,19 +8,59 @@ public final class ClientHeader {
   /** Header every request carries to identify the calling client. */
   public static final String NAME = &quot;X-Client-Id&quot;;
 
+  /**
+   * Longest accepted client ID. It matches the width of the {@code client_id} columns, so an
+   * over-long ID is refused here rather than by the database.
+   */
+  public static final int MAX_LENGTH = 255;
+
+  /**
+   * Optional header naming which running instance of a client sent the request, so several copies
+   * of one client program on different machines can be told apart.
+   */
+  public static final String INSTANCE_NAME = &quot;X-Client-Instance&quot;;
+
+  /** Longest accepted instance name, matching the limit on {@code projectTag}. */
+  public static final int MAX_INSTANCE_LENGTH = 100;
+
   private ClientHeader() {}
 
   /**
    * Returns the client ID with surrounding whitespace removed, so {@code &quot; demo &quot;} and
    * {@code &quot;demo&quot;} are the same client.
    *
-   * @throws ValidationException if the header value is null or blank
+   * @throws ValidationException if the header value is null, blank, or longer than
+   *     {@link #MAX_LENGTH} characters
    */
   public static String require(String clientId) {
-<span class="pc bpc" id="L20" title="1 of 4 branches missed.">    if (clientId == null || clientId.isBlank()) {</span>
-<span class="fc" id="L21">      throw new ValidationException(NAME + &quot; header must not be blank&quot;);</span>
+<span class="fc bfc" id="L36" title="All 4 branches covered.">    if (clientId == null || clientId.isBlank()) {</span>
+<span class="fc" id="L37">      throw new ValidationException(NAME + &quot; header must not be blank&quot;);</span>
     }
-<span class="fc" id="L23">    return clientId.trim();</span>
+<span class="fc" id="L39">    String trimmed = clientId.trim();</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">    if (trimmed.length() &gt; MAX_LENGTH) {</span>
+<span class="fc" id="L41">      throw new ValidationException(</span>
+          NAME + &quot; header must be at most &quot; + MAX_LENGTH + &quot; characters&quot;);
+    }
+<span class="fc" id="L44">    return trimmed;</span>
+  }
+
+  /**
+   * Returns the trimmed instance name, or null when the header is absent or blank. The header is
+   * optional: a client that does not report an instance still has its usage recorded, just without
+   * instance attribution.
+   *
+   * @throws ValidationException if the trimmed value is longer than {@link #MAX_INSTANCE_LENGTH}
+   */
+  public static String optionalInstance(String clientInstance) {
+<span class="fc bfc" id="L55" title="All 4 branches covered.">    if (clientInstance == null || clientInstance.isBlank()) {</span>
+<span class="fc" id="L56">      return null;</span>
+    }
+<span class="fc" id="L58">    String trimmed = clientInstance.trim();</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">    if (trimmed.length() &gt; MAX_INSTANCE_LENGTH) {</span>
+<span class="fc" id="L60">      throw new ValidationException(</span>
+          INSTANCE_NAME + &quot; header must be at most &quot; + MAX_INSTANCE_LENGTH + &quot; characters&quot;);
+    }
+<span class="fc" id="L63">    return trimmed;</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

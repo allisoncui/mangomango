@@ -57,7 +57,7 @@ public class SavingsService {
 <span class="fc" id="L57">    Map&lt;ModelKey, Integer&gt; tierByModel = new HashMap&lt;&gt;();</span>
 <span class="fc bfc" id="L58" title="All 2 branches covered.">    for (UsageEvent e : inRange) {</span>
 <span class="fc" id="L59">      ModelKey key = new ModelKey(e.getProvider(), e.getModelId());</span>
-<span class="pc bpc" id="L60" title="1 of 2 branches missed.">      if (!tierByModel.containsKey(key)) {</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">      if (!tierByModel.containsKey(key)) {</span>
 <span class="fc" id="L61">        catalogService.currentOrLatest(key)</span>
 <span class="fc" id="L62">                .ifPresent(p -&gt; tierByModel.put(key, p.getCapabilityTier()));</span>
       }
@@ -136,7 +136,7 @@ public class SavingsService {
 <span class="fc" id="L136">                  e.getInputTokens(),</span>
 <span class="fc" id="L137">                  e.getCachedInputTokens(),</span>
 <span class="fc" id="L138">                  e.getOutputTokens()));</span>
-<span class="pc bpc" id="L139" title="1 of 4 branches missed.">      if (alt.provider().equals(e.getProvider()) &amp;&amp; alt.modelId().equals(e.getModelId())) {</span>
+<span class="fc bfc" id="L139" title="All 4 branches covered.">      if (alt.provider().equals(e.getProvider()) &amp;&amp; alt.modelId().equals(e.getModelId())) {</span>
 <span class="fc" id="L140">        ownHistory.add(e);</span>
       }
 <span class="fc" id="L142">    }</span>
@@ -164,4 +164,4 @@ public class SavingsService {
 <span class="fc" id="L164">        .collect(Collectors.toCollection(LinkedHashSet::new));</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

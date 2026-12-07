@@ -18,12 +18,18 @@ import java.util.UUID;
  * @param budgetThresholdBreached true when any applicable rule is past an alert threshold
  * @param alertTriggered true when this call crossed a threshold for the first time this period
  */
-<span class="fc" id="L21">public record LogUsageResponse(</span>
+public record LogUsageResponse(
     UUID recordId,
     boolean replayed,
     BigDecimal cost,
     int pricingVersion,
     List&lt;BudgetStatus&gt; budgets,
     boolean budgetThresholdBreached,
-    boolean alertTriggered) {}
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+    boolean alertTriggered) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L31">  public LogUsageResponse {</span>
+<span class="fc" id="L32">    budgets = List.copyOf(budgets);</span>
+<span class="fc" id="L33">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

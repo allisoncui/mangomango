@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -16,11 +18,18 @@ import java.util.List;
  * @param projectTag optional project to restrict the analysis to
  * @param alternatives models to compare; when empty, every catalog model is compared
  */
-<span class="fc" id="L19">public record SavingsRequest(</span>
+public record SavingsRequest(
     @NotNull Instant start,
     @NotNull Instant end,
     String projectTag,
     List&lt;@Valid ModelRef&gt; alternatives) {
+
+  /** Copies {@code alternatives}, keeping nulls so validation can report them. */
+<span class="fc" id="L28">  public SavingsRequest {</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">    alternatives = alternatives == null</span>
+<span class="fc" id="L30">        ? null</span>
+<span class="fc" id="L31">        : Collections.unmodifiableList(new ArrayList&lt;&gt;(alternatives));</span>
+<span class="fc" id="L32">  }</span>
 
   /**
    * Reference to a catalog model.
@@ -28,6 +37,6 @@ import java.util.List;
    * @param provider provider name
    * @param modelId model identifier
    */
-<span class="fc" id="L31">  public record ModelRef(@NotBlank String provider, @NotBlank String modelId) {}</span>
+<span class="fc" id="L40">  public record ModelRef(@NotBlank String provider, @NotBlank String modelId) {}</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

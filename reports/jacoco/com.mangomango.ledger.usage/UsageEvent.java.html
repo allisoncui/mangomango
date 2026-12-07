@@ -2,6 +2,7 @@
 
 package com.mangomango.ledger.usage;
 
+import com.mangomango.ledger.common.ClientHeader;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -24,8 +25,15 @@ public class UsageEvent {
 
   @Id private UUID id;
 
-  @Column(name = &quot;client_id&quot;, nullable = false)
+  @Column(name = &quot;client_id&quot;, nullable = false, length = ClientHeader.MAX_LENGTH)
   private String clientId;
+
+  /**
+   * Which running instance of the client reported this call, or null when the client did not say.
+   * Attribution only: idempotency and budgets are scoped to {@link #clientId}, not to the instance.
+   */
+  @Column(name = &quot;client_instance&quot;)
+  private String clientInstance;
 
   @Column(name = &quot;idempotency_key&quot;, nullable = false)
   private String idempotencyKey;
@@ -67,11 +75,12 @@ public class UsageEvent {
   private Instant recordedAt;
 
   /** Required by JPA. */
-<span class="fc" id="L70">  protected UsageEvent() {}</span>
+<span class="fc" id="L78">  protected UsageEvent() {}</span>
 
   /** Creates a new event with a random ID. */
   public UsageEvent(
       String clientId,
+      String clientInstance,
       String idempotencyKey,
       String provider,
       String modelId,
@@ -84,91 +93,96 @@ public class UsageEvent {
       long latencyMs,
       RequestStatus status,
       String projectTag,
-<span class="fc" id="L87">      Instant recordedAt) {</span>
-<span class="fc" id="L88">    this.id = UUID.randomUUID();</span>
-<span class="fc" id="L89">    this.clientId = clientId;</span>
-<span class="fc" id="L90">    this.idempotencyKey = idempotencyKey;</span>
-<span class="fc" id="L91">    this.provider = provider;</span>
-<span class="fc" id="L92">    this.modelId = modelId;</span>
-<span class="fc" id="L93">    this.inputTokens = inputTokens;</span>
-<span class="fc" id="L94">    this.outputTokens = outputTokens;</span>
-<span class="fc" id="L95">    this.cachedInputTokens = cachedInputTokens;</span>
-<span class="fc" id="L96">    this.cost = cost;</span>
-<span class="fc" id="L97">    this.pricingVersion = pricingVersion;</span>
-<span class="fc" id="L98">    this.requestTimestamp = requestTimestamp;</span>
-<span class="fc" id="L99">    this.latencyMs = latencyMs;</span>
-<span class="fc" id="L100">    this.status = status;</span>
-<span class="fc" id="L101">    this.projectTag = projectTag;</span>
-<span class="fc" id="L102">    this.recordedAt = recordedAt;</span>
-<span class="fc" id="L103">  }</span>
+<span class="fc" id="L96">      Instant recordedAt) {</span>
+<span class="fc" id="L97">    this.id = UUID.randomUUID();</span>
+<span class="fc" id="L98">    this.clientId = clientId;</span>
+<span class="fc" id="L99">    this.clientInstance = clientInstance;</span>
+<span class="fc" id="L100">    this.idempotencyKey = idempotencyKey;</span>
+<span class="fc" id="L101">    this.provider = provider;</span>
+<span class="fc" id="L102">    this.modelId = modelId;</span>
+<span class="fc" id="L103">    this.inputTokens = inputTokens;</span>
+<span class="fc" id="L104">    this.outputTokens = outputTokens;</span>
+<span class="fc" id="L105">    this.cachedInputTokens = cachedInputTokens;</span>
+<span class="fc" id="L106">    this.cost = cost;</span>
+<span class="fc" id="L107">    this.pricingVersion = pricingVersion;</span>
+<span class="fc" id="L108">    this.requestTimestamp = requestTimestamp;</span>
+<span class="fc" id="L109">    this.latencyMs = latencyMs;</span>
+<span class="fc" id="L110">    this.status = status;</span>
+<span class="fc" id="L111">    this.projectTag = projectTag;</span>
+<span class="fc" id="L112">    this.recordedAt = recordedAt;</span>
+<span class="fc" id="L113">  }</span>
 
   public UUID getId() {
-<span class="fc" id="L106">    return id;</span>
+<span class="fc" id="L116">    return id;</span>
   }
 
   public String getClientId() {
-<span class="fc" id="L110">    return clientId;</span>
+<span class="fc" id="L120">    return clientId;</span>
+  }
+
+  public String getClientInstance() {
+<span class="fc" id="L124">    return clientInstance;</span>
   }
 
   public String getIdempotencyKey() {
-<span class="nc" id="L114">    return idempotencyKey;</span>
+<span class="fc" id="L128">    return idempotencyKey;</span>
   }
 
   public String getProvider() {
-<span class="fc" id="L118">    return provider;</span>
+<span class="fc" id="L132">    return provider;</span>
   }
 
   public String getModelId() {
-<span class="fc" id="L122">    return modelId;</span>
+<span class="fc" id="L136">    return modelId;</span>
   }
 
   public long getInputTokens() {
-<span class="fc" id="L126">    return inputTokens;</span>
+<span class="fc" id="L140">    return inputTokens;</span>
   }
 
   public long getOutputTokens() {
-<span class="fc" id="L130">    return outputTokens;</span>
+<span class="fc" id="L144">    return outputTokens;</span>
   }
 
   public long getCachedInputTokens() {
-<span class="fc" id="L134">    return cachedInputTokens;</span>
+<span class="fc" id="L148">    return cachedInputTokens;</span>
   }
 
   /** Returns input plus output tokens. */
   public long totalTokens() {
-<span class="fc" id="L139">    return inputTokens + outputTokens;</span>
+<span class="fc" id="L153">    return inputTokens + outputTokens;</span>
   }
 
   public BigDecimal getCost() {
-<span class="fc" id="L143">    return cost;</span>
+<span class="fc" id="L157">    return cost;</span>
   }
 
   public int getPricingVersion() {
-<span class="fc" id="L147">    return pricingVersion;</span>
+<span class="fc" id="L161">    return pricingVersion;</span>
   }
 
   public Instant getRequestTimestamp() {
-<span class="fc" id="L151">    return requestTimestamp;</span>
+<span class="fc" id="L165">    return requestTimestamp;</span>
   }
 
   public long getLatencyMs() {
-<span class="fc" id="L155">    return latencyMs;</span>
+<span class="fc" id="L169">    return latencyMs;</span>
   }
 
   public RequestStatus getStatus() {
-<span class="nc" id="L159">    return status;</span>
+<span class="fc" id="L173">    return status;</span>
   }
 
   public boolean isError() {
-<span class="fc bfc" id="L163" title="All 2 branches covered.">    return status == RequestStatus.ERROR;</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">    return status == RequestStatus.ERROR;</span>
   }
 
   public String getProjectTag() {
-<span class="fc" id="L167">    return projectTag;</span>
+<span class="fc" id="L181">    return projectTag;</span>
   }
 
   public Instant getRecordedAt() {
-<span class="fc" id="L171">    return recordedAt;</span>
+<span class="fc" id="L185">    return recordedAt;</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

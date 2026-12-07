@@ -22,7 +22,7 @@ import java.util.List;
  *                          their calls are left out of the analysis
  *                          because their capability tier is unknown
  */
-<span class="fc" id="L25">public record SavingsResponse(</span>
+public record SavingsResponse(
     Instant start,
     Instant end,
     String projectTag,
@@ -33,6 +33,13 @@ import java.util.List;
     List&lt;Alternative&gt; alternatives,
     List&lt;Excluded&gt; excluded,
     List&lt;String&gt; unknownModelsUsed) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L38">  public SavingsResponse {</span>
+<span class="fc" id="L39">    alternatives = List.copyOf(alternatives);</span>
+<span class="fc" id="L40">    excluded = List.copyOf(excluded);</span>
+<span class="fc" id="L41">    unknownModelsUsed = List.copyOf(unknownModelsUsed);</span>
+<span class="fc" id="L42">  }</span>
 
   /**
    * One alternative model's projected cost.
@@ -48,7 +55,7 @@ import java.util.List;
    * @param requestsPricedAtCurrentRate calls that predate this model's first price and were
    *     priced at its current price instead
    */
-<span class="fc" id="L51">  public record Alternative(</span>
+<span class="fc" id="L58">  public record Alternative(</span>
       String provider,
       String modelId,
       BigDecimal projectedCost,
@@ -65,6 +72,6 @@ import java.util.List;
    * @param modelId model identifier
    * @param reason why it was excluded
    */
-<span class="fc" id="L68">  public record Excluded(String provider, String modelId, String reason) {}</span>
+<span class="fc" id="L75">  public record Excluded(String provider, String modelId, String reason) {}</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

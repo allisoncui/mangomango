@@ -8,18 +8,24 @@ import com.mangomango.ledger.usage.UsageEvent;
 <span class="fc" id="L8">public enum GroupBy {</span>
 <span class="fc" id="L9">  PROVIDER,</span>
 <span class="fc" id="L10">  MODEL,</span>
-<span class="fc" id="L11">  PROJECT;</span>
+<span class="fc" id="L11">  PROJECT,</span>
+<span class="fc" id="L12">  INSTANCE;</span>
 
   /** Placeholder group key for events without a project tag. */
   public static final String UNTAGGED = &quot;(untagged)&quot;;
 
+  /** Placeholder group key for events whose client did not report an instance. */
+  public static final String UNATTRIBUTED = &quot;(no instance)&quot;;
+
   /** Returns the group key of an event under this dimension. */
   public String keyOf(UsageEvent e) {
-<span class="fc bfc" id="L18" title="All 3 branches covered.">    return switch (this) {</span>
-<span class="fc" id="L19">      case PROVIDER -&gt; e.getProvider();</span>
-<span class="fc" id="L20">      case MODEL -&gt; e.getProvider() + &quot;/&quot; + e.getModelId();</span>
-<span class="fc bfc" id="L21" title="All 2 branches covered.">      case PROJECT -&gt; e.getProjectTag() == null ? UNTAGGED : e.getProjectTag();</span>
+<span class="fc bfc" id="L22" title="All 4 branches covered.">    return switch (this) {</span>
+<span class="fc" id="L23">      case PROVIDER -&gt; e.getProvider();</span>
+<span class="fc" id="L24">      case MODEL -&gt; e.getProvider() + &quot;/&quot; + e.getModelId();</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">      case PROJECT -&gt; e.getProjectTag() == null ? UNTAGGED : e.getProjectTag();</span>
+      case INSTANCE -&gt;
+<span class="fc bfc" id="L27" title="All 2 branches covered.">          e.getClientInstance() == null ? UNATTRIBUTED : e.getClientInstance();</span>
     };
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

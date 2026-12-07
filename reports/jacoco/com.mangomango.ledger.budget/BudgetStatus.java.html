@@ -22,7 +22,7 @@ import java.util.UUID;
  * @param crossedThresholds every configured threshold at or below percentUsed
  * @param newlyCrossedThresholds thresholds crossed for the first time by this request
  */
-<span class="fc" id="L25">public record BudgetStatus(</span>
+public record BudgetStatus(
     UUID ruleId,
     BudgetScope scope,
     String scopeValue,
@@ -35,9 +35,15 @@ import java.util.UUID;
     List&lt;Integer&gt; crossedThresholds,
     List&lt;Integer&gt; newlyCrossedThresholds) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L39">  public BudgetStatus {</span>
+<span class="fc" id="L40">    crossedThresholds = List.copyOf(crossedThresholds);</span>
+<span class="fc" id="L41">    newlyCrossedThresholds = List.copyOf(newlyCrossedThresholds);</span>
+<span class="fc" id="L42">  }</span>
+
   /** Returns true when at least one alert threshold is crossed. */
   public boolean anyThresholdCrossed() {
-<span class="fc bfc" id="L40" title="All 2 branches covered.">    return !crossedThresholds.isEmpty();</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">    return !crossedThresholds.isEmpty();</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -57,15 +57,15 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
   /** Two concurrent reports with the same idempotency key: the loser should simply retry. */
   @ExceptionHandler(DataIntegrityViolationException.class)
   public ResponseEntity&lt;ErrorResponse&gt; handleConflict(DataIntegrityViolationException ex) {
-<span class="nc" id="L60">    return build(HttpStatus.CONFLICT, &quot;conflict&quot;,</span>
-<span class="nc" id="L61">        &quot;Concurrent write conflict; retry the request&quot;, List.of());</span>
+<span class="fc" id="L60">    return build(HttpStatus.CONFLICT, &quot;conflict&quot;,</span>
+<span class="fc" id="L61">        &quot;Concurrent write conflict; retry the request&quot;, List.of());</span>
   }
 
   /** Invalid path or query parameters. */
   @ExceptionHandler(HandlerMethodValidationException.class)
   public ResponseEntity&lt;ErrorResponse&gt; handleInvalidParams(HandlerMethodValidationException ex) {
-<span class="nc" id="L67">    return build(HttpStatus.BAD_REQUEST, &quot;validation_error&quot;, &quot;Invalid request parameters&quot;,</span>
-<span class="nc" id="L68">        List.of());</span>
+<span class="fc" id="L67">    return build(HttpStatus.BAD_REQUEST, &quot;validation_error&quot;, &quot;Invalid request parameters&quot;,</span>
+<span class="fc" id="L68">        List.of());</span>
   }
 
   /** Unparseable bodies, missing headers and badly typed parameters. */
@@ -84,4 +84,4 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 <span class="fc" id="L84">    return ResponseEntity.status(status).body(new ErrorResponse(code, message, details));</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CliOptions.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">CliOptions.java</span></div><h1>CliOptions.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import java.time.Clock;
+import java.util.List;
+
+/**
+ * Parsed command line for the usage reporter.
+ *
+ * @param baseUrl root URL of the ledger service, without a trailing slash
+ * @param clientId value sent in the {@code X-Client-Id} header
+ * @param project optional project tag filter
+ * @param range the UTC month to report on
+ */
+<span class="fc" id="L16">public record CliOptions(String baseUrl, String clientId, String project, MonthRange range) {</span>
+
+  private static final String DEFAULT_BASE_URL = &quot;http://localhost:8080&quot;;
+
+  /**
+   * Returns true when {@code args} asks for the help text.
+   *
+   * @param args raw command-line arguments
+   * @return true when help was requested
+   */
+  public static boolean wantsHelp(String[] args) {
+<span class="fc bfc" id="L27" title="All 4 branches covered.">    return List.of(args).contains(&quot;--help&quot;) || List.of(args).contains(&quot;-h&quot;);</span>
+  }
+
+  /**
+   * Parses the command line.
+   *
+   * @param args raw command-line arguments
+   * @param clock source of the current time, used when {@code --month} is omitted
+   * @return the parsed options
+   * @throws CliException when an argument is missing, unknown or malformed
+   */
+  public static CliOptions parse(String[] args, Clock clock) {
+<span class="fc" id="L39">    String baseUrl = DEFAULT_BASE_URL;</span>
+<span class="fc" id="L40">    String clientId = null;</span>
+<span class="fc" id="L41">    String project = null;</span>
+<span class="fc" id="L42">    String month = null;</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">    for (int i = 0; i &lt; args.length; i++) {</span>
+<span class="fc bfc" id="L45" title="All 5 branches covered.">      switch (args[i]) {</span>
+<span class="fc" id="L46">        case &quot;--base-url&quot; -&gt; baseUrl = value(args, i);</span>
+<span class="fc" id="L47">        case &quot;--client-id&quot; -&gt; clientId = value(args, i);</span>
+<span class="fc" id="L48">        case &quot;--project&quot; -&gt; project = value(args, i);</span>
+<span class="fc" id="L49">        case &quot;--month&quot; -&gt; month = value(args, i);</span>
+<span class="fc" id="L50">        default -&gt; throw new CliException(&quot;Unknown argument: &quot; + args[i]);</span>
+      }
+<span class="fc" id="L52">      i++;</span>
+    }
+
+<span class="pc bpc" id="L55" title="1 of 4 branches missed.">    if (clientId == null || clientId.isBlank()) {</span>
+<span class="fc" id="L56">      throw new CliException(&quot;--client-id is required&quot;);</span>
+    }
+<span class="fc" id="L58">    return new CliOptions(</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        baseUrl.endsWith(&quot;/&quot;) ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl,</span>
+        clientId,
+        project,
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        month == null ? MonthRange.current(clock) : MonthRange.parse(month));</span>
+  }
+
+  /** Returns the help text, without a trailing newline. */
+  public static String usageText() {
+<span class="fc" id="L67">    return &quot;&quot;&quot;</span>
+        Usage: usage-cli --client-id &lt;id&gt; [options]
+
+        Prints one month of AI model usage recorded for a client by the
+        mangomango ledger service: tokens, cost, and cost per model.
+
+        Required:
+          --client-id &lt;id&gt;     client whose usage is reported
+
+        Options:
+          --month &lt;YYYY-MM&gt;    month to report, UTC (default: current month)
+          --project &lt;tag&gt;      only count calls tagged with this project
+          --base-url &lt;url&gt;     service root (default: http://localhost:8080)
+          -h, --help           show this message
+
+        Exits 0 on success, 1 on any error.&quot;&quot;&quot;;
+  }
+
+  private static String value(String[] args, int index) {
+<span class="pc bpc" id="L86" title="1 of 4 branches missed.">    if (index + 1 &gt;= args.length || args[index + 1].isBlank()) {</span>
+<span class="fc" id="L87">      throw new CliException(args[index] + &quot; needs a value&quot;);</span>
+    }
+<span class="fc" id="L89">    return args[index + 1];</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

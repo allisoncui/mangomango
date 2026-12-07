@@ -11,5 +11,11 @@ import java.util.List;
  * @param message human-readable summary
  * @param details per-field problems, empty when not applicable
  */
-<span class="fc" id="L14">public record ErrorResponse(String error, String message, List&lt;String&gt; details) {}</span>
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+public record ErrorResponse(String error, String message, List&lt;String&gt; details) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L17">  public ErrorResponse {</span>
+<span class="fc" id="L18">    details = List.copyOf(details);</span>
+<span class="fc" id="L19">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsageReportCli.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">UsageReportCli.java</span></div><h1>UsageReportCli.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import java.io.PrintStream;
+import java.time.Clock;
+
+/**
+ * Client application 1: a terminal usage reporter.
+ *
+ * &lt;p&gt;Fetches one month of recorded usage for a client from the ledger service and prints a
+ * plain-text summary. Read-only: one GET, nothing written back.
+ */
+public final class UsageReportCli {
+
+  private final PrintStream out;
+  private final PrintStream err;
+  private final MetricsClient client;
+  private final Clock clock;
+
+  /**
+   * Creates the application.
+   *
+   * @param out stream the report is written to
+   * @param err stream errors are written to
+   * @param client source of usage metrics
+   * @param clock source of the current time, used when {@code --month} is omitted
+   */
+<span class="fc" id="L29">  public UsageReportCli(PrintStream out, PrintStream err, MetricsClient client, Clock clock) {</span>
+<span class="fc" id="L30">    this.out = out;</span>
+<span class="fc" id="L31">    this.err = err;</span>
+<span class="fc" id="L32">    this.client = client;</span>
+<span class="fc" id="L33">    this.clock = clock;</span>
+<span class="fc" id="L34">  }</span>
+
+  /**
+   * Runs the reporter.
+   *
+   * @param args raw command-line arguments
+   * @return 0 when the report was printed, 1 on any error
+   */
+  public int run(String[] args) {
+<span class="fc bfc" id="L43" title="All 2 branches covered.">    if (CliOptions.wantsHelp(args)) {</span>
+<span class="fc" id="L44">      out.println(CliOptions.usageText());</span>
+<span class="fc" id="L45">      return 0;</span>
+    }
+    try {
+<span class="fc" id="L48">      CliOptions options = CliOptions.parse(args, clock);</span>
+<span class="fc" id="L49">      new ReportFormatter(out).print(options, client.fetch(options));</span>
+<span class="fc" id="L50">      return 0;</span>
+<span class="fc" id="L51">    } catch (CliException e) {</span>
+<span class="fc" id="L52">      err.println(&quot;error: &quot; + e.getMessage());</span>
+<span class="fc" id="L53">      return 1;</span>
+    }
+  }
+
+  /**
+   * Command-line entry point.
+   *
+   * @param args raw command-line arguments
+   */
+  public static void main(String[] args) {
+<span class="nc" id="L63">    UsageReportCli cli =</span>
+<span class="nc" id="L64">        new UsageReportCli(System.out, System.err, new MetricsClient(), Clock.systemUTC());</span>
+<span class="nc" id="L65">    System.exit(cli.run(args));</span>
+<span class="nc" id="L66">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

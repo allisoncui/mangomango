@@ -21,7 +21,7 @@ import java.util.UUID;
  * @param percentConsumed current spending as a percentage of the limit
  * @param crossedThresholds thresholds already crossed in the current period
  */
-<span class="fc" id="L24">public record BudgetRuleResponse(</span>
+public record BudgetRuleResponse(
     String status,
     UUID ruleId,
     BudgetScope scope,
@@ -34,20 +34,26 @@ import java.util.UUID;
     BigDecimal percentConsumed,
     List&lt;Integer&gt; crossedThresholds) {
 
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L38">  public BudgetRuleResponse {</span>
+<span class="fc" id="L39">    thresholds = List.copyOf(thresholds);</span>
+<span class="fc" id="L40">    crossedThresholds = List.copyOf(crossedThresholds);</span>
+<span class="fc" id="L41">  }</span>
+
   /** Combines a rule with its current status. */
   public static BudgetRuleResponse of(String status, BudgetRule rule, BudgetStatus current) {
-<span class="fc" id="L39">    return new BudgetRuleResponse(</span>
+<span class="fc" id="L45">    return new BudgetRuleResponse(</span>
         status,
-<span class="fc" id="L41">        rule.getId(),</span>
-<span class="fc" id="L42">        rule.getScope(),</span>
-<span class="fc" id="L43">        rule.getScopeValue(),</span>
-<span class="fc" id="L44">        rule.getPeriod(),</span>
-<span class="fc" id="L45">        rule.getLimitAmount(),</span>
-<span class="fc" id="L46">        rule.getThresholds(),</span>
-<span class="fc" id="L47">        rule.getCallbackUrl(),</span>
-<span class="fc" id="L48">        current.spent(),</span>
-<span class="fc" id="L49">        current.percentUsed(),</span>
-<span class="fc" id="L50">        current.crossedThresholds());</span>
+<span class="fc" id="L47">        rule.getId(),</span>
+<span class="fc" id="L48">        rule.getScope(),</span>
+<span class="fc" id="L49">        rule.getScopeValue(),</span>
+<span class="fc" id="L50">        rule.getPeriod(),</span>
+<span class="fc" id="L51">        rule.getLimitAmount(),</span>
+<span class="fc" id="L52">        rule.getThresholds(),</span>
+<span class="fc" id="L53">        rule.getCallbackUrl(),</span>
+<span class="fc" id="L54">        current.spent(),</span>
+<span class="fc" id="L55">        current.percentUsed(),</span>
+<span class="fc" id="L56">        current.crossedThresholds());</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
