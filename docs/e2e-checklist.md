@@ -126,9 +126,13 @@ provider or require credentials.
    | `--client-id $clientId --month $month --instance never-ran` | zero requests, no error |
    | `GET /api/v1/usage/metrics?...&groupBy=INSTANCE` | three groups: `laptop-A#101`, `laptop-B#202`, `(no instance)` |
 
-   To run this from two real machines, give each `--base-url` the cloud service URL instead of
-   `localhost` and run the two reports at the same time; the totals must match the single-machine
-   run above.
+   To run this from two real machines against the private Cloud Run deployment
+   (`https://mangomango-ledger-421064442050.us-east1.run.app`), start
+   `gcloud run services proxy mangomango-ledger --project mangomango-516720 --region us-east1 --port 8080`
+   on each machine and keep `--base-url http://localhost:8080` (or pass
+   `Authorization: Bearer $(gcloud auth print-identity-token)` when calling the `.run.app` URL
+   directly). Run the two reports at the same time; the totals must match the single-machine run
+   above.
 
 7. **Instance name length.** Repeat step 6's first request with a 101-character instance name.
    Expect `400` and a message naming `X-Client-Instance`. A 100-character name must be accepted.

@@ -134,7 +134,7 @@ In a separate PowerShell terminal, proxy the private service to localhost:
 
 ```powershell
 $ProjectId = 'YOUR_PROJECT_ID'
-$Region = 'us-central1'
+$Region = 'us-east1'
 $Service = 'mangomango-ledger'
 gcloud run services proxy $Service --project $ProjectId --region $Region --port 8080
 ```
