@@ -65,7 +65,7 @@ labels usage and is not authentication.
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 285 unit, API, class and
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 441 unit, API, class and
 integration tests in one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
@@ -81,6 +81,9 @@ integration tests in one command, and `mvn test -Dtest=<ClassName>` runs a singl
 
 All test dependencies and plugins are configured in [`pom.xml`](pom.xml). The CLI client has its
 own tests; see [`clients/usage-cli`](clients/usage-cli).
+
+The valid and invalid equivalence partitions and boundaries for every unit and endpoint, and the
+tests that target each one, are listed in [`docs/PARTITIONS.md`](docs/PARTITIONS.md).
 
 For a manual end-to-end check of the HTTP service and usage CLI together, see the
 [service/client E2E checklist](docs/e2e-checklist.md).
@@ -457,3 +460,4 @@ throughout the development process, as well as the files affected by the changes
 | Updating README | "Update the project layout section of README.md to match the actual directory tree and briefly explain each part's role. Don't list proposed components as if they already exist." | Updates the documented directory structure to reflect the actual repository. | `README.md` |
 | Add client README setup guide | "Write a setup and testing guide for the client we've actually built, based on its real code: prerequisites, starting the service and client, supported commands, how to verify output and common errors. Make clear that the client, not the ledger, calls AI providers. Include curl examples and use placeholders instead of real credentials." | Produces a setup and testing guide for the implemented demo client, consistent with its actual API usage. | `clients/usage-cli/README.md` |
 | Static analysis with SpotBugs | "Add SpotBugs with the FindSecBugs plugin to the service build at the strictest default settings and save the first report. Fix the real bugs it finds without changing API behavior; exclude only false positives, with a written reason for each. Re-run and save the after report, add tests for the fixes, and run it in CI." | Adds SpotBugs + FindSecBugs to `mvn verify`; makes record collections defensive copies; strips CR/LF from webhook failure logs; excludes Spring-injection and endpoint-marker findings with reasons; saves before (59) / after (0) reports. | `pom.xml`; `spotbugs-exclude.xml`; `.github/workflows/ci.yml`; ten record classes; `HttpWebhookNotifier.java`; `HttpWebhookNotifierTest.java`; `RecordCopiesTest.java`; `reports/static-analysis/` |
+| Equivalence partitions and boundary tests | "For every service unit and API endpoint, list the valid and invalid equivalence partitions and the boundaries at, below and above each limit, and map each to the tests that target it, marking untested partitions as gaps. Then add unit and API tests for the gaps, grouped with the existing fixtures, and record any bugs they find without fixing service code." | Writes the partition catalog; adds boundary unit tests and `@Nested` parameterized API tests; finds that a 256-character client ID returns `409` instead of `400` (test disabled until #17 fixed it, then enabled). | `docs/PARTITIONS.md`; `README.md`; `LedgerApiTest.java`; `UsageServiceTest`, `BudgetServiceTest`, `BudgetPeriodTest`, `CatalogServiceTest`, `CostCalculatorTest`, `RecommendationServiceTest`, `SavingsServiceTest`, `MoneyTest` |

@@ -23,6 +23,8 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -132,5 +134,93 @@ class BudgetServiceTest {
     assertThatThrownBy(() -> service.create("c1", request))
         .isInstanceOf(ValidationException.class)
         .hasMessageContaining("callbackUrl");
+  }
+
+  private static BudgetRuleRequest clientRule(String scopeValue, List<Integer> thresholds,
+      String callbackUrl) {
+    return new BudgetRuleRequest(BudgetScope.CLIENT, scopeValue, BudgetPeriod.MONTHLY,
+        BigDecimal.TEN, thresholds, callbackUrl);
+  }
+
+  @Test
+  void normalizesProviderScopeValueToLowerCase() {
+    when(usageRepository.sumCostForProvider(eq("c1"), eq("openai"), any(), any()))
+        .thenReturn(BigDecimal.ZERO);
+
+    BudgetRuleResponse response = service.create("c1", new BudgetRuleRequest(
+        BudgetScope.PROVIDER, " OpenAI ", BudgetPeriod.MONTHLY, BigDecimal.TEN, List.of(80), null));
+
+    assertThat(response.scopeValue()).isEqualTo("openai");
+  }
+
+  @Test
+  void treatsWhitespaceOnlyScopeValueAsAbsentForClientScope() {
+    when(usageRepository.sumCost(eq("c1"), any(), any())).thenReturn(BigDecimal.ZERO);
+
+    BudgetRuleResponse response = service.create("c1", clientRule("   ", List.of(80), null));
+
+    assertThat(response.scopeValue()).isNull();
+  }
+
+  @Test
+  void storesThresholdsDeduplicatedInAscendingOrder() {
+    when(usageRepository.sumCost(eq("c1"), any(), any())).thenReturn(BigDecimal.ZERO);
+
+    BudgetRuleResponse response =
+        service.create("c1", clientRule(null, List.of(100, 50, 80, 50), null));
+
+    assertThat(response.thresholds()).containsExactly(50, 80, 100);
+  }
+
+  @ParameterizedTest(name = "rejects callbackUrl \"{0}\"")
+  @ValueSource(strings = {"/hooks/budget", "example.com/hook", "http://", "http://exa mple.com"})
+  void rejectsRelativeHostlessOrUnparseableCallbackUrls(String url) {
+    assertThatThrownBy(() -> service.create("c1", clientRule(null, List.of(80), url)))
+        .isInstanceOf(ValidationException.class)
+        .hasMessageContaining("callbackUrl");
+  }
+
+  @Test
+  void providerRuleIgnoresEventsFromOtherProviders() {
+    BudgetRule rule = rule(BudgetScope.PROVIDER, "anthropic", null);
+    when(ruleRepository.findByClientIdOrderByCreatedAtAsc("c1")).thenReturn(List.of(rule));
+
+    assertThat(service.evaluateAfterUsage(event("openai", null))).isEmpty();
+    verify(usageRepository, never()).sumCostForProvider(any(), any(), any(), any());
+  }
+
+  @Test
+  void spendExactlyAtThresholdCrossesIt() {
+    BudgetRule rule = rule(BudgetScope.CLIENT, null, null);
+    when(usageRepository.sumCost("c1", MONTH_START, MONTH_END)).thenReturn(new BigDecimal("5"));
+
+    BudgetStatus status = service.status(rule, NOW, List.of());
+
+    assertThat(status.percentUsed()).isEqualByComparingTo("50");
+    assertThat(status.crossedThresholds()).containsExactly(50);
+  }
+
+  @Test
+  void spendJustBelowThresholdDoesNotCrossIt() {
+    BudgetRule rule = rule(BudgetScope.CLIENT, null, null);
+    when(usageRepository.sumCost("c1", MONTH_START, MONTH_END))
+        .thenReturn(new BigDecimal("4.999"));
+
+    BudgetStatus status = service.status(rule, NOW, List.of());
+
+    assertThat(status.percentUsed()).isEqualByComparingTo("49.99");
+    assertThat(status.crossedThresholds()).isEmpty();
+  }
+
+  @Test
+  void spendOverTheLimitLeavesZeroRemaining() {
+    BudgetRule rule = rule(BudgetScope.CLIENT, null, null);
+    when(usageRepository.sumCost("c1", MONTH_START, MONTH_END)).thenReturn(new BigDecimal("12"));
+
+    BudgetStatus status = service.status(rule, NOW, List.of());
+
+    assertThat(status.remaining()).isEqualByComparingTo("0");
+    assertThat(status.percentUsed()).isEqualByComparingTo("120");
+    assertThat(status.crossedThresholds()).containsExactly(50, 80, 100);
   }
 }

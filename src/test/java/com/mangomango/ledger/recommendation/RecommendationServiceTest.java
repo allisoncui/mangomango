@@ -140,4 +140,93 @@ class RecommendationServiceTest {
     assertThat(service.recommend("c1", request(null, null, null, null)).budgetPressure())
         .isTrue();
   }
+
+  /** Stubs the catalog with {@code models}, no recorded history and no budget pressure. */
+  private void stubCatalogWithoutHistory(ModelPrice... models) {
+    when(catalogService.activeModels()).thenReturn(List.of(models));
+    when(usageRepository.findInRange(eq("c1"), any(), any())).thenReturn(List.of());
+    when(budgetService.statusesForClient("c1")).thenReturn(List.of());
+  }
+
+  @Test
+  void keepsModelWhoseContextWindowEqualsTheRequiredTokens() {
+    // 1,000 prompt + 500 output tokens need a 1,500-token window.
+    stubCatalogWithoutHistory(
+        model("openai", "exact", "1", "1", 1_500, 3),
+        model("openai", "short", "1", "1", 1_499, 3));
+
+    RecommendationResponse response =
+        service.recommend("c1", request(null, null, null, null));
+
+    assertThat(response.recommended().modelId()).isEqualTo("exact");
+    assertThat(response.excluded()).extracting(RecommendationResponse.Exclusion::modelId)
+        .containsExactly("short");
+  }
+
+  @Test
+  void assumesFiveHundredOutputTokensWhenNotGiven() {
+    stubCatalogWithoutHistory(model("openai", "short", "1", "1", 1_499, 3));
+
+    RecommendationResponse response = service.recommend("c1",
+        new RecommendationRequest(1000L, null, null, null, null, null, null));
+
+    assertThat(response.excluded()).singleElement()
+        .satisfies(e -> assertThat(e.reason()).contains("required 1500"));
+  }
+
+  @Test
+  void usesTheHigherOfTaskComplexityAndExplicitMinimumTier() {
+    stubCatalogWithoutHistory(
+        model("openai", "tier3", "1", "1", 128_000, 3),
+        model("google", "tier4", "1", "1", 128_000, 4));
+
+    RecommendationResponse explicitHigher = service.recommend("c1", new RecommendationRequest(
+        1000L, 500L, null, TaskComplexity.MEDIUM, 4, null, null));
+    RecommendationResponse complexityHigher = service.recommend("c1", new RecommendationRequest(
+        1000L, 500L, null, TaskComplexity.HIGH, 2, null, null));
+
+    assertThat(explicitHigher.rankedOptions()).extracting(RecommendationResponse.Option::modelId)
+        .containsExactly("tier4");
+    assertThat(complexityHigher.rankedOptions())
+        .extracting(RecommendationResponse.Option::modelId)
+        .containsExactly("tier4");
+  }
+
+  @Test
+  void keepsModelWhoseRecordedLatencyEqualsTheTolerance() {
+    when(catalogService.activeModels()).thenReturn(List.of(
+        model("openai", "steady", "0.1", "0.4", 128_000, 3)));
+    UsageEvent call = new UsageEvent("c1", null, "k", "openai", "steady", 10, 10, 0,
+        BigDecimal.ONE, 1, NOW, 2000, RequestStatus.SUCCESS, null, NOW);
+    when(usageRepository.findInRange(eq("c1"), any(), any())).thenReturn(List.of(call));
+    when(budgetService.statusesForClient("c1")).thenReturn(List.of());
+
+    RecommendationResponse response =
+        service.recommend("c1", request(null, null, 2000L, null));
+
+    assertThat(response.recommended().modelId()).isEqualTo("steady");
+    assertThat(response.excluded()).isEmpty();
+  }
+
+  @Test
+  void lowestLatencyWeightsLatencyMost() {
+    Map<String, Double> weights = RecommendationService.weights(Optimization.LOWEST_LATENCY,
+        false);
+
+    assertThat(weights.get("latency")).isEqualTo(0.6);
+    assertThat(weights.get("cost")).isEqualTo(0.15);
+  }
+
+  @Test
+  void recommendsNothingWhenNoModelQualifies() {
+    stubCatalogWithoutHistory(model("openai", "small", "1", "1", 4_000, 3));
+
+    RecommendationResponse response =
+        service.recommend("c1", request(1_000_000, null, null, null));
+
+    assertThat(response.recommended()).isNull();
+    assertThat(response.fallback()).isNull();
+    assertThat(response.rankedOptions()).isEmpty();
+    assertThat(response.excluded()).hasSize(1);
+  }
 }

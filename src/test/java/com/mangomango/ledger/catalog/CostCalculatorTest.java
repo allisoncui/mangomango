@@ -41,4 +41,13 @@ class CostCalculatorTest {
   void zeroTokensCostNothing() {
     assertThat(CostCalculator.cost(price("2.00", "8.00", null), 0, 0, 0)).isZero();
   }
+
+  @Test
+  void everyInputTokenCachedUsesOnlyTheCachedAndOutputPrices() {
+    BigDecimal cost =
+        CostCalculator.cost(price("2.00", "8.00", "0.50"), 1_000_000, 1_000_000, 100_000);
+
+    // 1M cached at $0.50 + 100k output at $8.00, nothing at the $2.00 input price.
+    assertThat(cost).isEqualByComparingTo("1.30");
+  }
 }
