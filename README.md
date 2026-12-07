@@ -321,7 +321,7 @@ Separate programs that use the service over HTTP. Each is built on its own.
 
 | Client | Directory | What it does |
 |---|---|---|
-| Usage reporter (CLI) | [`clients/usage-cli`](clients/usage-cli) | Read-only. Prints a month of recorded tokens, cost and cost per model for a client, from operation 2. |
+| Usage reporter (CLI) | [`clients/usage-cli`](clients/usage-cli) | Read-only. Prints a month of recorded tokens, cost and cost per model (operation 2), the client's budget rules and spending (operation 4), and cheaper models for the same calls (operation 6). |
 | Cost-controlled agent | *not built yet* | Calls operation 3 before each LLM call and operation 1 after, and downgrades or falls back when a budget is breached. |
 
 ```bash

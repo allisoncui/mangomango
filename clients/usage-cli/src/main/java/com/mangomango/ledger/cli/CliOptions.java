@@ -73,7 +73,9 @@ public record CliOptions(
         Usage: usage-cli --client-id <id> [options]
 
         Prints one month of AI model usage recorded for a client by the
-        mangomango ledger service: tokens, cost, and cost per model.
+        mangomango ledger service: tokens, cost, cost per model, the
+        client's budget rules, and cheaper models that could have
+        handled the same calls.
 
         Required:
           --client-id <id>     client whose usage is reported

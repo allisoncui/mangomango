@@ -9,7 +9,11 @@ import java.time.Clock;
  * Client application 1: a terminal usage reporter.
  *
  * <p>Fetches one month of recorded usage for a client from the ledger service and prints a
- * plain-text summary. Read-only: one GET, nothing written back.
+ * plain-text report built from three operations: usage metrics, the client's budget rules, and a
+ * savings analysis of the same month. Read-only: nothing is written back.
+ *
+ * <p>Only the metrics call is essential. If budgets or savings fail, that section says why and
+ * the rest of the report still prints.
  */
 public final class UsageReportCli {
 
@@ -23,7 +27,7 @@ public final class UsageReportCli {
    *
    * @param out stream the report is written to
    * @param err stream errors are written to
-   * @param client source of usage metrics
+   * @param client source of usage metrics, budgets and savings
    * @param clock source of the current time, used when {@code --month} is omitted
    */
   public UsageReportCli(PrintStream out, PrintStream err, MetricsClient client, Clock clock) {
@@ -46,11 +50,33 @@ public final class UsageReportCli {
     }
     try {
       CliOptions options = CliOptions.parse(args, clock);
-      new ReportFormatter(out).print(options, client.fetch(options));
+      UsageSummaryDto summary = client.fetch(options);
+      ReportFormatter report = new ReportFormatter(out);
+      report.print(options, summary);
+      printBudgets(report, options);
+      if (summary.totals() != null && summary.totals().requestCount() > 0) {
+        printSavings(report, options);
+      }
       return 0;
     } catch (CliException e) {
       err.println("error: " + e.getMessage());
       return 1;
+    }
+  }
+
+  private void printBudgets(ReportFormatter report, CliOptions options) {
+    try {
+      report.printBudgets(client.fetchBudgets(options));
+    } catch (CliException e) {
+      report.printUnavailable("Budgets", e.getMessage());
+    }
+  }
+
+  private void printSavings(ReportFormatter report, CliOptions options) {
+    try {
+      report.printSavings(options, client.fetchSavings(options));
+    } catch (CliException e) {
+      report.printUnavailable("Savings opportunities", e.getMessage());
     }
   }
 

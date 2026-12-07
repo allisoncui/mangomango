@@ -94,6 +94,10 @@ provider or require credentials.
    total tokens, `$0.0400` total cost, and `openai/gpt-4o` in the cost-by-model section. The retry
    must not increase the request count.
 
+   After cost by model, expect a `Budgets` section (`no budget rules set for this client` unless
+   you created one) and a `Savings opportunities` section with `requests     1` and
+   `actual cost  $0.0400`. Neither section may say `unavailable`.
+
 6. **Two simultaneous instances of one client.** Still under the same `$clientId`, report one
    call from each of two instances, then a third with no instance header. Use a fresh
    `idempotencyKey` for each and the same `$month`:
