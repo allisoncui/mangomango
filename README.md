@@ -32,35 +32,57 @@ For a private Cloud Run deployment backed by Cloud SQL, see the
 
 ### Cloud deployment status
 
-The Cloud Run configuration is documented, but no service has been deployed yet, so there is no
-live URL to share. After deployment, record the non-secret project ID, region, service name and
-service URL here. To grant the mentor access, an administrator must grant their Google account
-`roles/run.invoker` on the service; the command is in [`docs/cloud-run.md`](docs/cloud-run.md).
-Keep the service private.
+The service is deployed privately on **Google Cloud Run** backed by Cloud SQL for PostgreSQL:
 
-On macOS/Linux, replace the uppercase placeholders with deployed values, then build the CLI and
-proxy the private service locally:
+- **Project ID:** `mangomango-516720`
+- **Region:** `us-east1`
+- **Service name:** `mangomango-ledger`
+- **Service URL:** `https://mangomango-ledger-421064442050.us-east1.run.app` (regional alias `https://mangomango-ledger-4ragrkp4tq-ue.a.run.app`)
+- **Access:** Private (`Require authentication` via Cloud Run IAM; `allUsers` and `allAuthenticatedUsers` are disabled). Both `roles/run.invoker` (to call the URL) and `roles/run.viewer` (so `gcloud run services proxy` can read `run.services.get`) are granted on the service to the team and mentor. No secrets or database credentials are stored in the repository.
+
+To grant access to another Google account, a service administrator grants both `roles/run.invoker`
+and `roles/run.viewer`:
 
 ```bash
-PROJECT_ID=PROJECT_ID
-REGION=REGION
-SERVICE=SERVICE_NAME
-MENTOR_EMAIL=MENTOR_EMAIL
-# A service administrator grants the mentor access:
-gcloud run services add-iam-policy-binding "$SERVICE" \
-  --project "$PROJECT_ID" --region "$REGION" \
-  --member="user:$MENTOR_EMAIL" --role=roles/run.invoker
+gcloud run services add-iam-policy-binding mangomango-ledger \
+  --project mangomango-516720 --region us-east1 \
+  --member="user:GOOGLE_ACCOUNT_EMAIL" --role=roles/run.invoker
+gcloud run services add-iam-policy-binding mangomango-ledger \
+  --project mangomango-516720 --region us-east1 \
+  --member="user:GOOGLE_ACCOUNT_EMAIL" --role=roles/run.viewer
+```
+
+#### Connect to the deployed service (macOS, Linux, or PowerShell)
+
+In Terminal 1, sign in with an authorized Google account (`gcloud auth login`) and start the
+authenticated local proxy:
+
+```bash
+gcloud run services proxy mangomango-ledger \
+  --project mangomango-516720 --region us-east1 --port 8080
+```
+
+In Terminal 2, build and run the usage CLI against the local proxy (which attaches your Google ID
+token automatically):
+
+```bash
 (cd clients/usage-cli && mvn -B verify)
-gcloud run services proxy "$SERVICE" --project "$PROJECT_ID" \
-  --region "$REGION" --port 8080
-# In another terminal:
 java -jar clients/usage-cli/target/usage-cli.jar \
   --client-id demo --base-url http://localhost:8080
 ```
 
-In PowerShell, use the same `gcloud run services proxy` command with the deployed service,
-project and region values. Cloud Run IAM controls who can invoke the service; `X-Client-Id`
-labels usage and is not authentication.
+Or call the HTTPS URL directly with a bearer identity token:
+
+```bash
+TOKEN=$(gcloud auth print-identity-token)
+curl -H "Authorization: Bearer $TOKEN" \
+  https://mangomango-ledger-421064442050.us-east1.run.app/api/v1/catalog
+```
+
+Because Cloud Run scales to zero (`min=0`, `max=1`), the first request after idle can take ~12
+seconds while Spring Boot and Cloud SQL initialize; send one warm-up request before running
+`usage-cli` (which has a 20-second timeout). Cloud Run IAM controls who can invoke the service;
+`X-Client-Id` labels usage and is not authentication.
 
 ### Testing
 

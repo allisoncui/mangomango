@@ -9,7 +9,8 @@ merged and you have checked the expected charges.
 
 - Keep the service private with Cloud Run IAM. The application treats `X-Client-Id` as identity,
   not authentication; a publicly invokable service would let anonymous callers claim the default
-  `admin` client and write catalog prices. Grant `roles/run.invoker` only to intended team members.
+  `admin` client and write catalog prices. Grant `roles/run.invoker` (and `roles/run.viewer` for
+  `gcloud run services proxy`) only to intended team members.
 - The sample catalog prices are illustrative, not authoritative. This guide enables catalog
   seeding to make a demo usable; do not treat its prices as current provider pricing.
 - Cloud SQL can incur charges while Cloud Run scales to zero. Review current regional pricing and
@@ -113,13 +114,16 @@ gcloud run deploy $Service `
 if ($LASTEXITCODE -ne 0) { throw 'Cloud Run deployment failed.' }
 ```
 
-After deploying, grant `roles/run.invoker` on this service only to the team members and mentor who
-need to call it. Replace the example email with the mentor's Google account:
+After deploying, grant `roles/run.invoker` and `roles/run.viewer` (needed by
+`gcloud run services proxy` for `run.services.get`) on this service only to the team members and
+mentor who need to call it. Replace the example email with the mentor's Google account:
 
 ```powershell
 $MentorInvoker = 'user:MENTOR_EMAIL'
 gcloud run services add-iam-policy-binding $Service `
   --project $ProjectId --region $Region --member $MentorInvoker --role roles/run.invoker
+gcloud run services add-iam-policy-binding $Service `
+  --project $ProjectId --region $Region --member $MentorInvoker --role roles/run.viewer
 ```
 
 The runtime service account also needs `roles/cloudsql.client` and secret access as described
@@ -133,8 +137,8 @@ mechanism.
 In a separate PowerShell terminal, proxy the private service to localhost:
 
 ```powershell
-$ProjectId = 'YOUR_PROJECT_ID'
-$Region = 'us-central1'
+$ProjectId = 'mangomango-516720'
+$Region = 'us-east1'
 $Service = 'mangomango-ledger'
 gcloud run services proxy $Service --project $ProjectId --region $Region --port 8080
 ```
@@ -148,13 +152,16 @@ private. Stop the proxy with `Ctrl+C` when done.
 Use the same project ID, region and service name as above:
 
 ```bash
-PROJECT_ID='YOUR_PROJECT_ID'
+PROJECT_ID='mangomango-516720'
 REGION='us-east1'
 SERVICE='mangomango-ledger'
 MENTOR_EMAIL='MENTOR_EMAIL'
 gcloud run services add-iam-policy-binding "$SERVICE" \
   --project "$PROJECT_ID" --region "$REGION" \
   --member="user:$MENTOR_EMAIL" --role=roles/run.invoker
+gcloud run services add-iam-policy-binding "$SERVICE" \
+  --project "$PROJECT_ID" --region "$REGION" \
+  --member="user:$MENTOR_EMAIL" --role=roles/run.viewer
 gcloud run services proxy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --port 8080
 ```
 

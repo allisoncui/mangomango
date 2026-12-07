@@ -40,6 +40,22 @@ java -jar target/usage-cli.jar --client-id acme --instance laptop-7#3120
 java -jar target/usage-cli.jar --help
 ```
 
+### Connect to the deployed Cloud Run service
+
+The live deployment (`https://mangomango-ledger-421064442050.us-east1.run.app`) requires Cloud Run
+IAM authentication (`roles/run.invoker` and `roles/run.viewer` for `gcloud run services proxy`),
+and `usage-cli` does not send `Authorization` headers itself. Start the authenticated `gcloud`
+proxy in one terminal, then run the CLI against `http://localhost:8080` in another:
+
+```bash
+# Terminal 1
+gcloud run services proxy mangomango-ledger \
+  --project mangomango-516720 --region us-east1 --port 8080
+
+# Terminal 2 (warm up once first if scaled to zero; the CLI has a 20s timeout)
+java -jar target/usage-cli.jar --client-id demo --base-url http://localhost:8080
+```
+
 | Option | Meaning |
 |---|---|
 | `--client-id <id>` | **required** — client whose usage is reported, sent as `X-Client-Id` |
