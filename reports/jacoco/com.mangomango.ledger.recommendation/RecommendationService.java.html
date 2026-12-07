@@ -109,10 +109,10 @@ public class RecommendationService {
 <span class="fc" id="L109">    Map&lt;String, Double&gt; weights = weights(optimization, budgetPressure);</span>
 <span class="fc" id="L110">    List&lt;RecommendationResponse.Option&gt; ranked = score(candidates, weights);</span>
 
-<span class="pc bpc" id="L112" title="1 of 2 branches missed.">    RecommendationResponse.Option best = ranked.isEmpty() ? null : ranked.get(0);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">    RecommendationResponse.Option best = ranked.isEmpty() ? null : ranked.get(0);</span>
     RecommendationResponse.Option fallback =
-<span class="pc bpc" id="L114" title="1 of 2 branches missed.">        best == null</span>
-<span class="nc" id="L115">            ? null</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        best == null</span>
+<span class="fc" id="L115">            ? null</span>
 <span class="fc" id="L116">            : ranked.stream()</span>
 <span class="fc bfc" id="L117" title="All 2 branches covered.">                .filter(o -&gt; !o.provider().equals(best.provider()))</span>
 <span class="fc" id="L118">                .findFirst()</span>
@@ -143,7 +143,7 @@ public class RecommendationService {
 <span class="fc bfc" id="L143" title="All 4 branches covered.">    if (request.maxLatencyMs() != null</span>
         &amp;&amp; stats != null
 <span class="pc bpc" id="L145" title="1 of 2 branches missed.">        &amp;&amp; stats.averageLatencyMs() != null</span>
-<span class="pc bpc" id="L146" title="1 of 2 branches missed.">        &amp;&amp; stats.averageLatencyMs() &gt; request.maxLatencyMs()) {</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">        &amp;&amp; stats.averageLatencyMs() &gt; request.maxLatencyMs()) {</span>
 <span class="fc" id="L147">      return String.format(</span>
           &quot;recorded average latency %.0f ms &gt; tolerance %d ms&quot;,
 <span class="fc" id="L149">          stats.averageLatencyMs(), request.maxLatencyMs());</span>
@@ -154,9 +154,9 @@ public class RecommendationService {
   /** Returns normalized component weights for a preference, shifted toward cost if needed. */
   static Map&lt;String, Double&gt; weights(Optimization optimization, boolean budgetPressure) {
 <span class="fc" id="L156">    double[] w =</span>
-<span class="pc bpc" id="L157" title="1 of 3 branches missed.">        switch (optimization) {</span>
+<span class="fc bfc" id="L157" title="All 3 branches covered.">        switch (optimization) {</span>
 <span class="fc" id="L158">          case LOWEST_COST -&gt; new double[] {0.6, 0.15, 0.1, 0.15};</span>
-<span class="nc" id="L159">          case LOWEST_LATENCY -&gt; new double[] {0.15, 0.6, 0.1, 0.15};</span>
+<span class="fc" id="L159">          case LOWEST_LATENCY -&gt; new double[] {0.15, 0.6, 0.1, 0.15};</span>
 <span class="fc" id="L160">          case HIGHEST_CAPABILITY -&gt; new double[] {0.15, 0.1, 0.6, 0.15};</span>
         };
 <span class="fc bfc" id="L162" title="All 2 branches covered.">    if (budgetPressure) {</span>
@@ -178,7 +178,7 @@ public class RecommendationService {
 <span class="fc" id="L178">    double minLatency =</span>
 <span class="fc" id="L179">        candidates.stream()</span>
 <span class="fc" id="L180">            .map(Candidate::stats)</span>
-<span class="pc bpc" id="L181" title="3 of 4 branches missed.">            .filter(s -&gt; s != null &amp;&amp; s.averageLatencyMs() != null)</span>
+<span class="pc bpc" id="L181" title="1 of 4 branches missed.">            .filter(s -&gt; s != null &amp;&amp; s.averageLatencyMs() != null)</span>
 <span class="fc" id="L182">            .mapToDouble(UsageStats::averageLatencyMs)</span>
 <span class="fc" id="L183">            .min()</span>
 <span class="fc" id="L184">            .orElse(0);</span>
@@ -187,17 +187,17 @@ public class RecommendationService {
 <span class="fc bfc" id="L187" title="All 2 branches covered.">    for (Candidate c : candidates) {</span>
 <span class="fc" id="L188">      Map&lt;String, Double&gt; parts = new LinkedHashMap&lt;&gt;();</span>
 <span class="fc" id="L189">      parts.put(COST, round(ratio(minCost, c.cost())));</span>
-<span class="pc bpc" id="L190" title="1 of 2 branches missed.">      Double latency = c.stats() == null ? null : c.stats().averageLatencyMs();</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">      Double latency = c.stats() == null ? null : c.stats().averageLatencyMs();</span>
 <span class="fc" id="L191">      parts.put(</span>
           LATENCY,
 <span class="fc" id="L193">          round(</span>
-<span class="pc bpc" id="L194" title="1 of 2 branches missed.">              latency == null</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">              latency == null</span>
 <span class="fc" id="L195">                  ? NO_HISTORY_SCORE</span>
-<span class="nc bnc" id="L196" title="All 2 branches missed.">                  : latency &lt;= 0 ? 1.0 : Math.min(1.0, Math.max(minLatency, 1) / latency)));</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">                  : latency &lt;= 0 ? 1.0 : Math.min(1.0, Math.max(minLatency, 1) / latency)));</span>
 <span class="fc" id="L197">      parts.put(CAPABILITY, round((double) c.price().getCapabilityTier() / MAX_TIER));</span>
 <span class="fc" id="L198">      parts.put(</span>
           RELIABILITY,
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">          round(c.stats() == null ? NO_HISTORY_SCORE : 1.0 - c.stats().errorRate()));</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">          round(c.stats() == null ? NO_HISTORY_SCORE : 1.0 - c.stats().errorRate()));</span>
 <span class="fc" id="L201">      double total =</span>
 <span class="fc" id="L202">          parts.entrySet().stream().mapToDouble(e -&gt; e.getValue() * weights.get(e.getKey())).sum();</span>
 <span class="fc" id="L203">      options.add(</span>
@@ -208,8 +208,8 @@ public class RecommendationService {
 <span class="fc" id="L208">              c.price().getContextWindow(),</span>
 <span class="fc" id="L209">              c.cost(),</span>
               latency,
-<span class="pc bpc" id="L211" title="1 of 2 branches missed.">              c.stats() == null ? null : c.stats().errorRate(),</span>
-<span class="pc bpc" id="L212" title="1 of 2 branches missed.">              c.stats() == null ? 0 : c.stats().requestCount(),</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">              c.stats() == null ? null : c.stats().errorRate(),</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">              c.stats() == null ? 0 : c.stats().requestCount(),</span>
 <span class="fc" id="L213">              round(total),</span>
               parts));
 <span class="fc" id="L215">    }</span>
@@ -234,4 +234,4 @@ public class RecommendationService {
   /** A qualifying model with its estimated cost and recorded history (null if none). */
 <span class="fc" id="L235">  record Candidate(ModelPrice price, BigDecimal cost, UsageStats stats) {}</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

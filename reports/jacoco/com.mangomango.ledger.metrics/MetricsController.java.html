@@ -31,10 +31,13 @@ public class MetricsController {
       @RequestParam(required = false) String provider,
       @RequestParam(required = false) String model,
       @RequestParam(required = false) String project,
+      @RequestParam(required = false) String instance,
       @RequestParam(defaultValue = &quot;DAILY&quot;) Granularity granularity,
       @RequestParam(required = false) GroupBy groupBy) {
-<span class="fc" id="L36">    return metricsService.summarize(</span>
-        clientId, new MetricsQuery(start, end, provider, model, project, granularity, groupBy));
+<span class="fc" id="L37">    return metricsService.summarize(</span>
+<span class="fc" id="L38">        ClientHeader.require(clientId),</span>
+        new MetricsQuery(
+            start, end, provider, model, project, instance, granularity, groupBy));
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

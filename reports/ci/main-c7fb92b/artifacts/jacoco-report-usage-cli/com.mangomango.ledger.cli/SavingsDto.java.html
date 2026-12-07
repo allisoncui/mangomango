@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SavingsDto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">SavingsDto.java</span></div><h1>SavingsDto.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * The part of the service's savings-analysis response this client prints. Everything else in
+ * the response is ignored.
+ *
+ * @param requestCount number of recorded calls the analysis re-priced
+ * @param actualCost what those calls cost
+ * @param alternatives qualifying alternative models, cheapest first
+ * @param unknownModelsUsed models used in the range that are not in the service's catalog
+ */
+public record SavingsDto(
+    long requestCount,
+    BigDecimal actualCost,
+    List&lt;Alternative&gt; alternatives,
+    List&lt;String&gt; unknownModelsUsed) {
+
+  /** Replaces absent lists with empty ones so callers never have to null-check. */
+<span class="fc" id="L24">  public SavingsDto {</span>
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">    alternatives = alternatives == null ? List.of() : List.copyOf(alternatives);</span>
+<span class="pc bpc" id="L26" title="1 of 2 branches missed.">    unknownModelsUsed = unknownModelsUsed == null ? List.of() : List.copyOf(unknownModelsUsed);</span>
+<span class="fc" id="L27">  }</span>
+
+  /**
+   * One alternative model's projected cost for the same token volumes.
+   *
+   * @param provider provider name
+   * @param modelId model identifier
+   * @param projectedCost cost under this model
+   * @param savings actual minus projected cost; negative means more expensive
+   * @param savingsPercent savings as a percentage of the actual cost
+   */
+<span class="fc" id="L38">  public record Alternative(</span>
+      String provider,
+      String modelId,
+      BigDecimal projectedCost,
+      BigDecimal savings,
+      BigDecimal savingsPercent) {}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

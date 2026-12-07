@@ -26,15 +26,22 @@ public class UsageController {
 
   /**
    * Records a call; returns 201 for a new record and 200 for an idempotent replay. A blank
-   * {@code X-Client-Id} is rejected with 400 so usage is never stored under an empty client.
+   * {@code X-Client-Id} is rejected with 400 so usage is never stored under an empty client. The
+   * optional {@code X-Client-Instance} header names the sending instance of that client, so
+   * several copies running on different machines can be told apart in metrics.
    */
   @PostMapping
   public ResponseEntity&lt;LogUsageResponse&gt; log(
       @RequestHeader(ClientHeader.NAME) String clientId,
+      @RequestHeader(value = ClientHeader.INSTANCE_NAME, required = false) String clientInstance,
       @Valid @RequestBody LogUsageRequest request) {
-<span class="fc" id="L35">    LogUsageResponse response = usageService.log(ClientHeader.require(clientId), request);</span>
-<span class="fc bfc" id="L36" title="All 2 branches covered.">    return ResponseEntity.status(response.replayed() ? HttpStatus.OK : HttpStatus.CREATED)</span>
-<span class="fc" id="L37">        .body(response);</span>
+<span class="fc" id="L38">    LogUsageResponse response =</span>
+<span class="fc" id="L39">        usageService.log(</span>
+<span class="fc" id="L40">            ClientHeader.require(clientId),</span>
+<span class="fc" id="L41">            ClientHeader.optionalInstance(clientInstance),</span>
+            request);
+<span class="fc bfc" id="L43" title="All 2 branches covered.">    return ResponseEntity.status(response.replayed() ? HttpStatus.OK : HttpStatus.CREATED)</span>
+<span class="fc" id="L44">        .body(response);</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

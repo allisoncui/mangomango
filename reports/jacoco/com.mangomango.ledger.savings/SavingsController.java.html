@@ -27,7 +27,7 @@ public class SavingsController {
   public SavingsResponse analyze(
       @RequestHeader(ClientHeader.NAME) String clientId,
       @Valid @RequestBody SavingsRequest request) {
-<span class="fc" id="L30">    return savingsService.analyze(clientId, request);</span>
+<span class="fc" id="L30">    return savingsService.analyze(ClientHeader.require(clientId), request);</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

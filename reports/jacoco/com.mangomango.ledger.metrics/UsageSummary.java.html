@@ -18,7 +18,7 @@ import java.util.List;
  * @param timeSeries one point per bucket in the range, including empty buckets
  * @param groups statistics per group when {@code groupBy} is set, otherwise empty
  */
-<span class="fc" id="L21">public record UsageSummary(</span>
+public record UsageSummary(
     Instant start,
     Instant end,
     Granularity granularity,
@@ -27,6 +27,13 @@ import java.util.List;
     List&lt;ModelCost&gt; costBreakdown,
     List&lt;TimePoint&gt; timeSeries,
     List&lt;Group&gt; groups) {
+
+  /** Copies the collections so the record cannot change after it is built. */
+<span class="fc" id="L32">  public UsageSummary {</span>
+<span class="fc" id="L33">    costBreakdown = List.copyOf(costBreakdown);</span>
+<span class="fc" id="L34">    timeSeries = List.copyOf(timeSeries);</span>
+<span class="fc" id="L35">    groups = List.copyOf(groups);</span>
+<span class="fc" id="L36">  }</span>
 
   /**
    * Cost attributed to one model.
@@ -37,7 +44,7 @@ import java.util.List;
    * @param totalTokens input plus output tokens
    * @param totalCost dollar cost
    */
-<span class="fc" id="L40">  public record ModelCost(</span>
+<span class="fc" id="L47">  public record ModelCost(</span>
       String provider, String modelId, long requestCount, long totalTokens, BigDecimal totalCost) {}
 
   /**
@@ -48,7 +55,7 @@ import java.util.List;
    * @param totalTokens input plus output tokens
    * @param totalCost dollar cost
    */
-<span class="fc" id="L51">  public record TimePoint(</span>
+<span class="fc" id="L58">  public record TimePoint(</span>
       Instant bucketStart, long requestCount, long totalTokens, BigDecimal totalCost) {}
 
   /**
@@ -57,6 +64,6 @@ import java.util.List;
    * @param key group key, e.g. a provider name or project tag
    * @param stats statistics for calls in the group
    */
-<span class="fc" id="L60">  public record Group(String key, UsageStats stats) {}</span>
+<span class="fc" id="L67">  public record Group(String key, UsageStats stats) {}</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

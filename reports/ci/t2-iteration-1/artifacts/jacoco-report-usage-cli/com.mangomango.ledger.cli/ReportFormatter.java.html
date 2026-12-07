@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportFormatter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">ReportFormatter.java</span></div><h1>ReportFormatter.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import java.io.PrintStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Locale;
+
+/** Renders a usage summary as plain text. */
+public class ReportFormatter {
+
+  private static final String ROW = &quot;  %-28s %10s %12s %12s%n&quot;;
+
+  private final PrintStream out;
+
+  /**
+   * Creates a formatter.
+   *
+   * @param out stream the report is written to
+   */
+<span class="fc" id="L22">  public ReportFormatter(PrintStream out) {</span>
+<span class="fc" id="L23">    this.out = out;</span>
+<span class="fc" id="L24">  }</span>
+
+  /**
+   * Writes the report.
+   *
+   * @param options the command line the report answers
+   * @param summary the service's response
+   */
+  public void print(CliOptions options, UsageSummaryDto summary) {
+<span class="fc" id="L33">    print(&quot;AI model usage - %s%n&quot;, options.range().month());</span>
+<span class="fc" id="L34">    print(&quot;  client   %s%n&quot;, options.clientId());</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">    print(&quot;  project  %s%n&quot;, options.project() == null ? &quot;(all)&quot; : options.project());</span>
+<span class="fc" id="L36">    print(&quot;  period   %s .. %s (UTC)%n&quot;, options.range().start(), options.range().end());</span>
+
+<span class="fc" id="L38">    UsageSummaryDto.Stats totals = summary.totals();</span>
+<span class="fc" id="L39">    print(&quot;%nTotals%n&quot;);</span>
+<span class="pc bpc" id="L40" title="1 of 4 branches missed.">    if (totals == null || totals.requestCount() == 0) {</span>
+<span class="fc" id="L41">      print(&quot;  no usage recorded for this client in this period%n&quot;);</span>
+<span class="fc" id="L42">      return;</span>
+    }
+<span class="fc" id="L44">    print(&quot;  requests       %,d%n&quot;, totals.requestCount());</span>
+<span class="fc" id="L45">    print(&quot;  input tokens   %,d (%,d cached)%n&quot;, totals.inputTokens(), totals.cachedInputTokens());</span>
+<span class="fc" id="L46">    print(&quot;  output tokens  %,d%n&quot;, totals.outputTokens());</span>
+<span class="fc" id="L47">    print(&quot;  total tokens   %,d%n&quot;, totals.totalTokens());</span>
+<span class="fc" id="L48">    print(&quot;  total cost     $%s%n&quot;, money(totals.totalCost()));</span>
+<span class="fc" id="L49">    print(&quot;  error rate     %.2f%%%n&quot;, totals.errorRate() * 100);</span>
+<span class="fc" id="L50">    print(&quot;  avg latency    %s ms%n&quot;, latency(totals.averageLatencyMs()));</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">    print(&quot;  p95 latency    %s ms%n&quot;, totals.p95LatencyMs() == null ? &quot;-&quot; : totals.p95LatencyMs());</span>
+
+<span class="fc" id="L53">    print(&quot;%nCost by model%n&quot;);</span>
+<span class="fc" id="L54">    print(ROW, &quot;MODEL&quot;, &quot;REQUESTS&quot;, &quot;TOKENS&quot;, &quot;COST&quot;);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">    for (UsageSummaryDto.ModelCost model : summary.costBreakdown()) {</span>
+<span class="fc" id="L56">      print(</span>
+          ROW,
+<span class="fc" id="L58">          model.provider() + &quot;/&quot; + model.modelId(),</span>
+<span class="fc" id="L59">          String.format(Locale.US, &quot;%,d&quot;, model.requestCount()),</span>
+<span class="fc" id="L60">          String.format(Locale.US, &quot;%,d&quot;, model.totalTokens()),</span>
+<span class="fc" id="L61">          &quot;$&quot; + money(model.totalCost()));</span>
+<span class="fc" id="L62">    }</span>
+<span class="fc" id="L63">  }</span>
+
+  private void print(String format, Object... args) {
+<span class="fc" id="L66">    out.printf(Locale.US, format, args);</span>
+<span class="fc" id="L67">  }</span>
+
+  private static String money(BigDecimal amount) {
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">    return amount == null ? &quot;-&quot; : amount.setScale(4, RoundingMode.HALF_UP).toPlainString();</span>
+  }
+
+  private static String latency(Double value) {
+<span class="fc bfc" id="L74" title="All 2 branches covered.">    return value == null ? &quot;-&quot; : String.format(Locale.US, &quot;%.1f&quot;, value);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

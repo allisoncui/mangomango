@@ -123,14 +123,34 @@ For a manual end-to-end check of the HTTP service and usage CLI together, see th
   fixes) and what was fixed: [`reports/static-analysis/`](reports/static-analysis/README.md).
 - All three run in CI on every pull request.
 
-### Reports for the `t2-iteration-1` release
+### Reports
 
-Generated from the tagged commit's source with `mvn verify checkstyle:checkstyle` (93 tests, 0 failures):
+Generated from the second-iteration code with `mvn clean verify checkstyle:checkstyle`
+(441 tests, 0 failures, 0 skipped):
 
-- **Checkstyle** (Google Java Style, Checkstyle 10.26.1, main + test code): **clean, 0 violations**.
+- **Checkstyle** (Google Java Style, main + test code): **0 violations**.
   Report: [`reports/checkstyle-result.xml`](reports/checkstyle-result.xml).
-- **Branch coverage (JaCoCo): 86.1%** (217 of 252 branches); 854 of 884 lines (96.6%).
+- **PMD** (default Maven ruleset): **0 violations**. Report: [`reports/pmd-result.xml`](reports/pmd-result.xml).
+- **SpotBugs + FindSecBugs**: **0 bugs**. Report: [`reports/spotbugs-result.xml`](reports/spotbugs-result.xml);
+  before/after reports in [`reports/static-analysis/`](reports/static-analysis/README.md).
+- **Branch coverage (JaCoCo): 95.0%** (267 of 281 branches); 942 of 945 lines (99.7%).
   Report: [`reports/jacoco/index.html`](reports/jacoco/index.html) (also `jacoco.csv` / `jacoco.xml`).
+  The first iteration's release (`t2-iteration-1`) had 86.1% (217 of 252).
+
+#### CI reports
+
+Each saved run in [`reports/ci/`](reports/ci) has the run summary (`summary.txt`, `run.json`),
+the full job log (`log.txt`) and the artifacts CI uploaded (JaCoCo for the service and the CLI,
+SpotBugs):
+
+- [`reports/ci/t2-iteration-1/`](reports/ci/t2-iteration-1): the run for the first iteration's tagged release.
+- [`reports/ci/main-c7fb92b/`](reports/ci/main-c7fb92b): the run on `main` after PR #22.
+
+To save the run for a tagged release, after CI finishes on the tagged commit:
+
+```bash
+scripts/save-ci-report.sh --tag <tag>
+```
 
 ## API
 
@@ -414,6 +434,9 @@ src/main/java/com/mangomango/ledger/
   savings/         Op 6
   common/          config, errors, client header
 clients/usage-cli/ terminal usage reporter (its own Maven project)
+docs/              Cloud Run guide, E2E checklist, test docs, equivalence partitions
+reports/           Checkstyle, PMD, SpotBugs, JaCoCo and saved CI reports
+scripts/           save-ci-report.sh (saves a CI run into reports/ci/)
 ```
 
 ## Third-party code
@@ -436,14 +459,15 @@ documentation.
 
 ### How AI-generated code is marked
 
-All 89 Java, XML and YAML files on the tagged release — main code, test code and build
+All 129 Java, XML, YAML and shell files — main code, test code and build
 configuration alike — carry a `Generated using Claude Code.` header comment at the top of the file:
 
-- `//` on line 1 of all 84 Java sources and tests;
+- `//` on line 1 of all 122 Java sources and tests;
 - `#` on line 1 of the three YAML files (`application.yml`, `docker-compose.yml`,
   `.github/workflows/ci.yml`);
-- `<!-- -->` on line 2 of `pom.xml` and `clients/usage-cli/pom.xml`, directly below the XML
-  declaration, which must come first.
+- `<!-- -->` on line 2 of `pom.xml`, `clients/usage-cli/pom.xml` and `spotbugs-exclude.xml`,
+  directly below the XML declaration, which must come first;
+- `#` on line 2 of [`scripts/save-ci-report.sh`](scripts/save-ci-report.sh), below the shebang.
 
 The one unmarked configuration file is `.gitignore`: six lines of standard Java/IDE ignore
 patterns.

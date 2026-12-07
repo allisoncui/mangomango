@@ -129,7 +129,7 @@ public class BudgetService {
   @Transactional(readOnly = true)
   public List&lt;BudgetStatus&gt; statusesFor(UsageEvent event) {
 <span class="fc" id="L131">    Instant now = clock.instant();</span>
-<span class="pc" id="L132">    return applicableRules(event).stream().map(r -&gt; status(r, now, List.of())).toList();</span>
+<span class="fc" id="L132">    return applicableRules(event).stream().map(r -&gt; status(r, now, List.of())).toList();</span>
   }
 
   /** Returns the current status of every rule the client owns. */
@@ -137,7 +137,7 @@ public class BudgetService {
   public List&lt;BudgetStatus&gt; statusesForClient(String clientId) {
 <span class="fc" id="L138">    Instant now = clock.instant();</span>
 <span class="fc" id="L139">    return ruleRepository.findByClientIdOrderByCreatedAtAsc(clientId).stream()</span>
-<span class="pc" id="L140">        .map(r -&gt; status(r, now, List.of()))</span>
+<span class="fc" id="L140">        .map(r -&gt; status(r, now, List.of()))</span>
 <span class="fc" id="L141">        .toList();</span>
   }
 
@@ -214,7 +214,7 @@ public class BudgetService {
   private static void apply(BudgetRule rule, BudgetRuleRequest request, Instant now) {
 <span class="fc bfc" id="L215" title="All 2 branches covered.">    String scopeValue = request.scopeValue() == null ? null : request.scopeValue().trim();</span>
 <span class="fc bfc" id="L216" title="All 2 branches covered.">    if (request.scope() == BudgetScope.CLIENT) {</span>
-<span class="pc bpc" id="L217" title="1 of 4 branches missed.">      if (scopeValue != null &amp;&amp; !scopeValue.isEmpty()) {</span>
+<span class="fc bfc" id="L217" title="All 4 branches covered.">      if (scopeValue != null &amp;&amp; !scopeValue.isEmpty()) {</span>
 <span class="fc" id="L218">        throw new ValidationException(&quot;scopeValue must be omitted for CLIENT scope&quot;);</span>
       }
 <span class="fc" id="L220">      scopeValue = null;</span>
@@ -242,12 +242,12 @@ public class BudgetService {
     try {
 <span class="fc" id="L243">      URI uri = new URI(url);</span>
 <span class="fc" id="L244">      String scheme = uri.getScheme();</span>
-<span class="pc bpc" id="L245" title="2 of 6 branches missed.">      if (uri.getHost() == null || !(&quot;http&quot;.equals(scheme) || &quot;https&quot;.equals(scheme))) {</span>
+<span class="fc bfc" id="L245" title="All 6 branches covered.">      if (uri.getHost() == null || !(&quot;http&quot;.equals(scheme) || &quot;https&quot;.equals(scheme))) {</span>
 <span class="fc" id="L246">        throw new ValidationException(&quot;callbackUrl must be an absolute http(s) URL&quot;);</span>
       }
-<span class="nc" id="L248">    } catch (URISyntaxException ex) {</span>
-<span class="nc" id="L249">      throw new ValidationException(&quot;callbackUrl is not a valid URL&quot;);</span>
+<span class="fc" id="L248">    } catch (URISyntaxException ex) {</span>
+<span class="fc" id="L249">      throw new ValidationException(&quot;callbackUrl is not a valid URL&quot;);</span>
 <span class="fc" id="L250">    }</span>
 <span class="fc" id="L251">  }</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

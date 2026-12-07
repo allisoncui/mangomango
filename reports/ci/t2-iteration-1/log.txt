@@ -1,0 +1,1165 @@
+usage-cli client	UNKNOWN STEP	﻿2026-10-26T20:01:37.3741979Z Current runner version: '2.338.0'
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3763072Z ##[group]Runner Image Provisioner
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3763979Z Hosted Compute Agent
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3764576Z Version: 20261021.618
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3765216Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3765861Z Build Date: 2026-10-21T00:45:21Z
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3766343Z Worker ID: {cfa4aaf5-71a8-477e-9ea8-bc89959f55f7}
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3766873Z Region: centralus
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3767293Z Cloud: Azure
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3767654Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3768583Z ##[group]Operating System
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3769059Z Ubuntu
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3769467Z 24.04.5
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3769863Z LTS
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3770209Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3770645Z ##[group]Runner Image
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3771056Z Image: ubuntu-24.04
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3771469Z Version: 20261012.334.1
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3772369Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3773601Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3774240Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3775447Z ##[group]GITHUB_TOKEN Permissions
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3776780Z Contents: read
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3777216Z Metadata: read
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3777619Z Packages: read
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3778021Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3779547Z Secret source: Actions
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3780148Z Cache mode: write
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.3780668Z Prepare workflow directory
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.5136858Z Prepare all required actions
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.5188598Z Getting action download info
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.7750771Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:37.9581124Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.5869233Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.8317796Z Complete job name: usage-cli client
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9010658Z ##[group]Run actions/checkout@v4
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9011502Z with:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9012038Z   repository: allisoncui/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9018267Z   token: ***
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9018799Z   ssh-strict: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9019345Z   ssh-user: git
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9019903Z   persist-credentials: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9020504Z   clean: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9021067Z   sparse-checkout-cone-mode: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9021744Z   fetch-depth: 1
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9022288Z   fetch-tags: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9022960Z   show-progress: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9023525Z   lfs: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9024048Z   submodules: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9024616Z   set-safe-directory: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9025247Z   allow-unsafe-pr-checkout: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9026003Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9811712Z Syncing repository: allisoncui/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9815099Z ##[group]Getting Git version info
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9816526Z Working directory is '/home/runner/work/mangomango/mangomango'
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9818425Z [command]/usr/bin/git version
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9860121Z git version 2.55.0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9874812Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9886977Z Temporarily overriding HOME='/home/runner/work/_temp/556ca4ae-1fd6-4f66-a6a1-9d5c78b99625' before making global git config changes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9889691Z Adding repository directory to the temporary git global config as a safe directory
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9891935Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mangomango/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9945456Z Deleting the contents of '/home/runner/work/mangomango/mangomango'
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9952905Z ##[group]Initializing the repository
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:38.9954417Z [command]/usr/bin/git init /home/runner/work/mangomango/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0151862Z hint: Using 'master' as the name for the initial branch. This default branch name
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0154786Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0156938Z hint: to use in all of your new repositories, which will suppress this warning,
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0158658Z hint: call:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0159844Z hint:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0160947Z hint: 	git config --global init.defaultBranch <name>
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0162225Z hint:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0163685Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0165713Z hint: 'development'. The just-created branch can be renamed via this command:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0167445Z hint:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0168401Z hint: 	git branch -m <name>
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0169422Z hint:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0171246Z hint: Disable this message with "git config set advice.defaultBranchName false"
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0173080Z Initialized empty Git repository in /home/runner/work/mangomango/mangomango/.git/
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0176307Z [command]/usr/bin/git remote add origin https://github.com/allisoncui/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0239236Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0240906Z ##[group]Disabling automatic garbage collection
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0243980Z [command]/usr/bin/git config --local gc.auto 0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0280905Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0282274Z ##[group]Setting up auth
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0287074Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0325702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0654868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0690062Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0896136Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.0933186Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.1150286Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.1195105Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.1196150Z ##[group]Fetching the repository
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.1205365Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7d5285be6c35ee4095953818ca7c9093abf00de6:refs/remotes/origin/main
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5759191Z From https://github.com/allisoncui/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5760401Z  * [new ref]         7d5285be6c35ee4095953818ca7c9093abf00de6 -> origin/main
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5763507Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5764881Z ##[group]Determining the checkout info
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5765970Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5770687Z [command]/usr/bin/git sparse-checkout disable
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5824332Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5857797Z ##[group]Checking out the ref
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.5860910Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6054378Z Switched to a new branch 'main'
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6060006Z branch 'main' set up to track 'origin/main'.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6065769Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6105376Z [command]/usr/bin/git log -1 --format=%H
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6129512Z 7d5285be6c35ee4095953818ca7c9093abf00de6
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6494451Z ##[group]Run actions/setup-java@v4
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6495166Z with:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6495693Z   distribution: temurin
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6496295Z   java-version: 21
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6496850Z   cache: maven
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6497610Z   java-package: jdk
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6498186Z   check-latest: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6498765Z   server-id: github
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6499352Z   server-username: GITHUB_ACTOR
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6500021Z   server-password: GITHUB_TOKEN
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6500690Z   overwrite-settings: true
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6501315Z   job-status: success
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6507283Z   token: ***
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.6507817Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7677782Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7686640Z ##[group]Installed distributions
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7946166Z Resolved Java 21.0.12+1 from tool-cache
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7947151Z Setting Java 21.0.12+1 as the default
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7954104Z (node:2056) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7956645Z (Use `node --trace-deprecation ...` to show where the warning was created)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.7958354Z Creating toolchains.xml for JDK version 21 from temurin
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8004734Z Writing to /home/runner/.m2/toolchains.xml
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8005611Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8005997Z Java configuration:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8006898Z   Distribution: temurin
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8007824Z   Version: 21.0.12+1
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8009039Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8010075Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8011027Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8025384Z Creating settings.xml with server-id: github
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:39.8038923Z Writing to /home/runner/.m2/settings.xml
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:40.0136595Z Cache hit for: setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:40.0214899Z (node:2056) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:40.9953460Z Received 74369128 of 74369128 (100.0%), 87.1 MBs/sec
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:40.9954208Z Cache Size: ~71 MB (74369128 B)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.0053305Z [command]/usr/bin/tar -xf /home/runner/work/_temp/56446d5a-74aa-423c-affb-2cdecb036a03/cache.tzst -P -C /home/runner/work/mangomango/mangomango --use-compress-program unzstd
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.1760916Z Cache restored successfully
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.1801826Z Cache restored from key: setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.1988384Z ##[group]Run mvn -B verify
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.1988631Z ^[[36;1mmvn -B verify^[[0m
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.2228360Z shell: /usr/bin/bash -e {0}
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.2228551Z env:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.2228760Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.2229083Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:41.2229342Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:44.9982306Z [INFO] Scanning for projects...
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.4072733Z [INFO] Loaded 24251 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.7617885Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.7618977Z [INFO] ----------------------< com.mangomango:usage-cli >----------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.7619691Z [INFO] Building mangomango-usage-cli 0.1.0-SNAPSHOT
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.7620219Z [INFO]   from pom.xml
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:46.7622138Z [INFO] --------------------------------[ jar ]---------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:47.2560420Z [INFO] Loaded 74 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:47.5313905Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:47.5333856Z [INFO] --- checkstyle:3.6.0:check (checkstyle) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:47.8234750Z [WARNING] Could not transfer metadata /.meta/prefixes.txt from/to jvnet-nexus-releases (https://maven.java.net/content/repositories/releases/): (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.6792007Z [INFO] Starting audit...
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.6792883Z Audit done.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.6874066Z [INFO] You have 0 Checkstyle violations.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.6874951Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.6893831Z [INFO] --- jacoco:0.8.13:prepare-agent (default) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7432179Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.13/org.jacoco.agent-0.8.13-runtime.jar=destfile=/home/runner/work/mangomango/mangomango/clients/usage-cli/target/jacoco.exec
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7433974Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7436719Z [INFO] --- resources:3.3.1:resources (default-resources) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7870654Z [INFO] skip non existing resourceDirectory /home/runner/work/mangomango/mangomango/clients/usage-cli/src/main/resources
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7899312Z [INFO] skip non existing resourceDirectory /home/runner/work/mangomango/mangomango/clients/usage-cli/src/main/resources
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7900360Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.7943777Z [INFO] --- compiler:3.14.0:compile (default-compile) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.9355013Z [INFO] Recompiling the module because of changed source code.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:49.9414498Z [INFO] Compiling 7 source files with javac [debug parameters release 21] to target/classes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8123236Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8124023Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8173475Z [INFO] skip non existing resourceDirectory /home/runner/work/mangomango/mangomango/clients/usage-cli/src/test/resources
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8176995Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8177450Z [INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8224140Z [INFO] Recompiling the module because of changed dependency.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:50.8248206Z [INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.1810217Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.1824305Z [INFO] --- surefire:3.5.4:test (default-test) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.2643705Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.3048463Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.3049096Z [INFO] -------------------------------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.3049676Z [INFO]  T E S T S
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:51.3050742Z [INFO] -------------------------------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:52.1540334Z [INFO] Running com.mangomango.ledger.cli.MetricsClientTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2391527Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.056 s -- in com.mangomango.ledger.cli.MetricsClientTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2455138Z [INFO] Running com.mangomango.ledger.cli.ReportFormatterTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2644170Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.mangomango.ledger.cli.ReportFormatterTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2661442Z [INFO] Running com.mangomango.ledger.cli.CliOptionsTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2713770Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.mangomango.ledger.cli.CliOptionsTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2753293Z [INFO] Running com.mangomango.ledger.cli.UsageReportCliTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2779028Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.mangomango.ledger.cli.UsageReportCliTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.2779749Z [INFO] Running com.mangomango.ledger.cli.MonthRangeTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.3033827Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.mangomango.ledger.cli.MonthRangeTest
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6498596Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6498955Z [INFO] Results:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6499207Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6499886Z [INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6500679Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6529744Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.6530060Z [INFO] --- jar:3.4.2:jar (default-jar) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.7877744Z [INFO] Building jar: /home/runner/work/mangomango/mangomango/clients/usage-cli/target/usage-cli.jar
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.8143691Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:53.8192190Z [INFO] --- shade:3.6.0:shade (default) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.7299613Z [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.7854252Z [INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.19.2 in the shaded jar.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.7873752Z [INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.19.2 in the shaded jar.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.7874503Z [INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.19.2 in the shaded jar.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9606236Z [WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9984890Z [WARNING] jackson-annotations-2.19.2.jar, jackson-core-2.19.2.jar, jackson-databind-2.19.2.jar define 2 overlapping resources: 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9985798Z [WARNING]   - META-INF/LICENSE
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9986090Z [WARNING]   - META-INF/NOTICE
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9986727Z [WARNING] jackson-annotations-2.19.2.jar, jackson-core-2.19.2.jar, jackson-databind-2.19.2.jar, usage-cli.jar define 1 overlapping resource: 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9987403Z [WARNING]   - META-INF/MANIFEST.MF
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9987912Z [WARNING] jackson-core-2.19.2.jar, jackson-databind-2.19.2.jar define 1 overlapping classes: 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9988409Z [WARNING]   - META-INF.versions.9.module-info
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9988811Z [WARNING] maven-shade-plugin has detected that some files are
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9989270Z [WARNING] present in two or more JARs. When this happens, only one
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9989733Z [WARNING] single version of the file is copied to the uber jar.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9990210Z [WARNING] Usually this is not harmful and you can skip these warnings,
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9990685Z [WARNING] otherwise try to manually exclude artifacts based on
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9991143Z [WARNING] mvn dependency:tree -Ddetail=true and the above output.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:54.9991636Z [WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0004183Z [INFO] Replacing original artifact with shaded artifact.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0005458Z [INFO] Replacing /home/runner/work/mangomango/mangomango/clients/usage-cli/target/usage-cli.jar with /home/runner/work/mangomango/mangomango/clients/usage-cli/target/usage-cli-0.1.0-SNAPSHOT-shaded.jar
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0007084Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0008296Z [INFO] --- jacoco:0.8.13:report (report) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0049288Z [INFO] Loading execution data file /home/runner/work/mangomango/mangomango/clients/usage-cli/target/jacoco.exec
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0497474Z [INFO] Analyzed bundle 'mangomango-usage-cli' with 9 classes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0953612Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0963320Z [INFO] >>> pmd:3.26.0:check (pmd) > :pmd @ usage-cli >>>
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0975898Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.0976237Z [INFO] --- pmd:3.26.0:pmd (pmd) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.3489899Z [INFO] PMD version: 7.28.0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8034103Z [WARNING] Warning at /home/runner/work/mangomango/mangomango/clients/usage-cli/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:64:5
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8035174Z  62|     <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8035833Z  63|     <rule ref="category/java/errorprone.xml/BrokenNullCheck" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8063163Z  64|     <rule ref="category/java/errorprone.xml/CheckSkipResult" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8064093Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/CheckSkipResult as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8064731Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8065544Z  65|     <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8066098Z  66|     <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8918166Z [WARNING] Warning at /home/runner/work/mangomango/mangomango/clients/usage-cli/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:75:5
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8933569Z  73|     <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8963179Z  74|     <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8963783Z  75|     <rule ref="category/java/errorprone.xml/UselessOperationOnImmutable" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8964657Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/UselessOperationOnImmutable as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8965302Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8965383Z  76| 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:55.8965682Z  77|     <rule ref="category/java/multithreading.xml/AvoidThreadGroup" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0114000Z [WARNING] Warning at /home/runner/work/mangomango/mangomango/clients/usage-cli/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:64:5
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0128335Z  62|     <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0128856Z  63|     <rule ref="category/java/errorprone.xml/BrokenNullCheck" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0129373Z  64|     <rule ref="category/java/errorprone.xml/CheckSkipResult" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0130329Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/CheckSkipResult as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0130977Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0131208Z  65|     <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0131743Z  66|     <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0944035Z [WARNING] Warning at /home/runner/work/mangomango/mangomango/clients/usage-cli/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:75:5
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0945335Z  73|     <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0965517Z  74|     <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0966269Z  75|     <rule ref="category/java/errorprone.xml/UselessOperationOnImmutable" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0967843Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/UselessOperationOnImmutable as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0968702Z 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0968936Z  76| 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.0969389Z  77|     <rule ref="category/java/multithreading.xml/AvoidThreadGroup" />
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.1174613Z [WARNING] Adding current platform /usr/lib/jvm/temurin-21-jdk-amd64/lib/jrt-fs.jar to auxClasspath, which could be the wrong java version. Please add the correct jrt-fs.jar explicitly to the auxClasspath. See https://docs.pmd-code.org/latest/pmd_languages_java.html#providing-the-auxiliary-classpath Set env var PMD_JAVA_DISABLE_AUX_CLASSPATH_WARNINGS=true to disable this warning.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.7512738Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/3.5.6/spring-boot-starter-parent-3.5.6-site.xml
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.8054348Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.6/spring-boot-dependencies-3.5.6-site.xml
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.8649062Z [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:56.8674796Z [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0257741Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0258281Z [INFO] <<< pmd:3.26.0:check (pmd) < :pmd @ usage-cli <<<
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0258588Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0259083Z [INFO] 
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0259313Z [INFO] --- pmd:3.26.0:check (pmd) @ usage-cli ---
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0295506Z [INFO] ------------------------------------------------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0295887Z [INFO] BUILD SUCCESS
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0296191Z [INFO] ------------------------------------------------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0296769Z [INFO] Total time:  12.084 s
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0297562Z [INFO] Finished at: 2026-10-26T20:01:57Z
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0298282Z [INFO] ------------------------------------------------------------------------
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0651850Z ##[group]Run actions/upload-artifact@v4
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0652044Z with:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0652180Z   name: jacoco-report-usage-cli
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0652360Z   path: clients/usage-cli/target/site/jacoco
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0652798Z   if-no-files-found: warn
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0652985Z   compression-level: 6
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0653125Z   overwrite: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0653279Z   include-hidden-files: false
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0653430Z env:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0653624Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0653928Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.0654163Z ##[endgroup]
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.1829035Z (node:2269) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.1829488Z (Use `node --trace-deprecation ...` to show where the warning was created)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.1917237Z With the provided path, there will be 42 files uploaded
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.1921336Z Artifact name is valid!
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.1921752Z Root directory input is valid!
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.4653011Z Beginning upload of artifact content to blob storage
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.5187985Z (node:2269) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.7366974Z Uploaded bytes 77736
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.7816782Z Finished uploading artifact content to blob storage!
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.7817468Z SHA256 digest of uploaded artifact zip is c436b00cb0c92b84e404949b22e0d6c1aabbd94d83ba067ca1bc378c7d2eef1a
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:57.7818713Z Finalizing artifact upload
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.3068712Z Artifact jacoco-report-usage-cli.zip successfully finalized. Artifact ID 12683236685
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.3069467Z Artifact jacoco-report-usage-cli has been successfully uploaded! Final size is 77736 bytes. Artifact ID is 12683236685
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.3074250Z Artifact download URL: https://github.com/allisoncui/mangomango/actions/runs/40391955467/artifacts/12683236685
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.3264923Z Post job cleanup.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.4217403Z (node:2281) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.4218182Z (Use `node --trace-deprecation ...` to show where the warning was created)
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.4221940Z Cache hit occurred on the primary key setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0, not saving cache.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.4370691Z Post job cleanup.
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5009515Z [command]/usr/bin/git version
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5046301Z git version 2.55.0
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5075160Z Temporarily overriding HOME='/home/runner/work/_temp/1867a2a8-2040-4ef3-8dcf-429e3f16e4fe' before making global git config changes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5075954Z Adding repository directory to the temporary git global config as a safe directory
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5078980Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mangomango/mangomango
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5112820Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5141877Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5374581Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5404688Z http.https://github.com/.extraheader
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5415756Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5451917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5718559Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.5782922Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.6146155Z Cleaning up orphan processes
+usage-cli client	UNKNOWN STEP	2026-10-26T20:01:58.6419899Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	UNKNOWN STEP	﻿2026-10-26T20:01:38.1695516Z Current runner version: '2.338.0'
+build	UNKNOWN STEP	2026-10-26T20:01:38.1720099Z ##[group]Runner Image Provisioner
+build	UNKNOWN STEP	2026-10-26T20:01:38.1721119Z Hosted Compute Agent
+build	UNKNOWN STEP	2026-10-26T20:01:38.1721717Z Version: 20261021.618
+build	UNKNOWN STEP	2026-10-26T20:01:38.1722332Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+build	UNKNOWN STEP	2026-10-26T20:01:38.1723873Z Build Date: 2026-10-21T00:45:21Z
+build	UNKNOWN STEP	2026-10-26T20:01:38.1724595Z Worker ID: {4bc88a16-9ab1-4e65-b2a1-b52681791d51}
+build	UNKNOWN STEP	2026-10-26T20:01:38.1725384Z Region: westus2
+build	UNKNOWN STEP	2026-10-26T20:01:38.1725954Z Cloud: Azure
+build	UNKNOWN STEP	2026-10-26T20:01:38.1726485Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:38.1728151Z ##[group]Operating System
+build	UNKNOWN STEP	2026-10-26T20:01:38.1728802Z Ubuntu
+build	UNKNOWN STEP	2026-10-26T20:01:38.1729464Z 24.04.5
+build	UNKNOWN STEP	2026-10-26T20:01:38.1730002Z LTS
+build	UNKNOWN STEP	2026-10-26T20:01:38.1730502Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:38.1731131Z ##[group]Runner Image
+build	UNKNOWN STEP	2026-10-26T20:01:38.1731744Z Image: ubuntu-24.04
+build	UNKNOWN STEP	2026-10-26T20:01:38.1732344Z Version: 20261012.334.1
+build	UNKNOWN STEP	2026-10-26T20:01:38.1733915Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+build	UNKNOWN STEP	2026-10-26T20:01:38.1735519Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+build	UNKNOWN STEP	2026-10-26T20:01:38.1736506Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:38.1738117Z ##[group]GITHUB_TOKEN Permissions
+build	UNKNOWN STEP	2026-10-26T20:01:38.1740033Z Contents: read
+build	UNKNOWN STEP	2026-10-26T20:01:38.1740635Z Metadata: read
+build	UNKNOWN STEP	2026-10-26T20:01:38.1741301Z Packages: read
+build	UNKNOWN STEP	2026-10-26T20:01:38.1741897Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:38.1744266Z Secret source: Actions
+build	UNKNOWN STEP	2026-10-26T20:01:38.1745254Z Cache mode: write
+build	UNKNOWN STEP	2026-10-26T20:01:38.1745975Z Prepare workflow directory
+build	UNKNOWN STEP	2026-10-26T20:01:38.2082748Z Prepare all required actions
+build	UNKNOWN STEP	2026-10-26T20:01:38.2129704Z Getting action download info
+build	UNKNOWN STEP	2026-10-26T20:01:38.5987123Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build	UNKNOWN STEP	2026-10-26T20:01:38.7185765Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+build	UNKNOWN STEP	2026-10-26T20:01:39.0930006Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build	UNKNOWN STEP	2026-10-26T20:01:39.3110870Z Complete job name: build
+build	UNKNOWN STEP	2026-10-26T20:01:39.4001191Z ##[group]Run actions/checkout@v4
+build	UNKNOWN STEP	2026-10-26T20:01:39.4002086Z with:
+build	UNKNOWN STEP	2026-10-26T20:01:39.4002737Z   repository: allisoncui/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.4006811Z   token: ***
+build	UNKNOWN STEP	2026-10-26T20:01:39.4007242Z   ssh-strict: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4007683Z   ssh-user: git
+build	UNKNOWN STEP	2026-10-26T20:01:39.4008122Z   persist-credentials: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4008601Z   clean: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4009041Z   sparse-checkout-cone-mode: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4009554Z   fetch-depth: 1
+build	UNKNOWN STEP	2026-10-26T20:01:39.4009986Z   fetch-tags: false
+build	UNKNOWN STEP	2026-10-26T20:01:39.4010432Z   show-progress: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4010880Z   lfs: false
+build	UNKNOWN STEP	2026-10-26T20:01:39.4011288Z   submodules: false
+build	UNKNOWN STEP	2026-10-26T20:01:39.4011736Z   set-safe-directory: true
+build	UNKNOWN STEP	2026-10-26T20:01:39.4012237Z   allow-unsafe-pr-checkout: false
+build	UNKNOWN STEP	2026-10-26T20:01:39.4013193Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.5028831Z Syncing repository: allisoncui/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.5031859Z ##[group]Getting Git version info
+build	UNKNOWN STEP	2026-10-26T20:01:39.5033323Z Working directory is '/home/runner/work/mangomango/mangomango'
+build	UNKNOWN STEP	2026-10-26T20:01:39.5034468Z [command]/usr/bin/git version
+build	UNKNOWN STEP	2026-10-26T20:01:39.5140829Z git version 2.55.0
+build	UNKNOWN STEP	2026-10-26T20:01:39.5166589Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.5183719Z Temporarily overriding HOME='/home/runner/work/_temp/69d1f09f-8093-46f2-8048-095c002068a4' before making global git config changes
+build	UNKNOWN STEP	2026-10-26T20:01:39.5185803Z Adding repository directory to the temporary git global config as a safe directory
+build	UNKNOWN STEP	2026-10-26T20:01:39.5190088Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mangomango/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.5255788Z Deleting the contents of '/home/runner/work/mangomango/mangomango'
+build	UNKNOWN STEP	2026-10-26T20:01:39.5260946Z ##[group]Initializing the repository
+build	UNKNOWN STEP	2026-10-26T20:01:39.5265355Z [command]/usr/bin/git init /home/runner/work/mangomango/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.5415501Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	UNKNOWN STEP	2026-10-26T20:01:39.5417887Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	UNKNOWN STEP	2026-10-26T20:01:39.5419501Z hint: to use in all of your new repositories, which will suppress this warning,
+build	UNKNOWN STEP	2026-10-26T20:01:39.5420786Z hint: call:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5421506Z hint:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5422345Z hint: 	git config --global init.defaultBranch <name>
+build	UNKNOWN STEP	2026-10-26T20:01:39.5423629Z hint:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5424553Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	UNKNOWN STEP	2026-10-26T20:01:39.5426183Z hint: 'development'. The just-created branch can be renamed via this command:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5427395Z hint:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5428391Z hint: 	git branch -m <name>
+build	UNKNOWN STEP	2026-10-26T20:01:39.5429361Z hint:
+build	UNKNOWN STEP	2026-10-26T20:01:39.5430362Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	UNKNOWN STEP	2026-10-26T20:01:39.5432227Z Initialized empty Git repository in /home/runner/work/mangomango/mangomango/.git/
+build	UNKNOWN STEP	2026-10-26T20:01:39.5435821Z [command]/usr/bin/git remote add origin https://github.com/allisoncui/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.5497439Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.5499258Z ##[group]Disabling automatic garbage collection
+build	UNKNOWN STEP	2026-10-26T20:01:39.5501420Z [command]/usr/bin/git config --local gc.auto 0
+build	UNKNOWN STEP	2026-10-26T20:01:39.5543679Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.5545133Z ##[group]Setting up auth
+build	UNKNOWN STEP	2026-10-26T20:01:39.5551969Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	UNKNOWN STEP	2026-10-26T20:01:39.5587120Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	UNKNOWN STEP	2026-10-26T20:01:39.5980418Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	UNKNOWN STEP	2026-10-26T20:01:39.6026935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	UNKNOWN STEP	2026-10-26T20:01:39.6267339Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	UNKNOWN STEP	2026-10-26T20:01:39.6309116Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	UNKNOWN STEP	2026-10-26T20:01:39.6542832Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	UNKNOWN STEP	2026-10-26T20:01:39.6617720Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.6619606Z ##[group]Fetching the repository
+build	UNKNOWN STEP	2026-10-26T20:01:39.6630118Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7d5285be6c35ee4095953818ca7c9093abf00de6:refs/remotes/origin/main
+build	UNKNOWN STEP	2026-10-26T20:01:39.9685393Z From https://github.com/allisoncui/mangomango
+build	UNKNOWN STEP	2026-10-26T20:01:39.9687785Z  * [new ref]         7d5285be6c35ee4095953818ca7c9093abf00de6 -> origin/main
+build	UNKNOWN STEP	2026-10-26T20:01:39.9694896Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.9697238Z ##[group]Determining the checkout info
+build	UNKNOWN STEP	2026-10-26T20:01:39.9699918Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:39.9701732Z [command]/usr/bin/git sparse-checkout disable
+build	UNKNOWN STEP	2026-10-26T20:01:39.9759168Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	UNKNOWN STEP	2026-10-26T20:01:39.9792962Z ##[group]Checking out the ref
+build	UNKNOWN STEP	2026-10-26T20:01:39.9798215Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	UNKNOWN STEP	2026-10-26T20:01:40.0033073Z Switched to a new branch 'main'
+build	UNKNOWN STEP	2026-10-26T20:01:40.0038364Z branch 'main' set up to track 'origin/main'.
+build	UNKNOWN STEP	2026-10-26T20:01:40.0047999Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:40.0097400Z [command]/usr/bin/git log -1 --format=%H
+build	UNKNOWN STEP	2026-10-26T20:01:40.0125684Z 7d5285be6c35ee4095953818ca7c9093abf00de6
+build	UNKNOWN STEP	2026-10-26T20:01:40.0560576Z ##[group]Run actions/setup-java@v4
+build	UNKNOWN STEP	2026-10-26T20:01:40.0561711Z with:
+build	UNKNOWN STEP	2026-10-26T20:01:40.0562680Z   distribution: temurin
+build	UNKNOWN STEP	2026-10-26T20:01:40.0563615Z   java-version: 21
+build	UNKNOWN STEP	2026-10-26T20:01:40.0564478Z   cache: maven
+build	UNKNOWN STEP	2026-10-26T20:01:40.0565542Z   java-package: jdk
+build	UNKNOWN STEP	2026-10-26T20:01:40.0566429Z   check-latest: false
+build	UNKNOWN STEP	2026-10-26T20:01:40.0631984Z   server-id: github
+build	UNKNOWN STEP	2026-10-26T20:01:40.0633476Z   server-username: GITHUB_ACTOR
+build	UNKNOWN STEP	2026-10-26T20:01:40.0634631Z   server-password: GITHUB_TOKEN
+build	UNKNOWN STEP	2026-10-26T20:01:40.0635725Z   overwrite-settings: true
+build	UNKNOWN STEP	2026-10-26T20:01:40.0636713Z   job-status: success
+build	UNKNOWN STEP	2026-10-26T20:01:40.0647814Z   token: ***
+build	UNKNOWN STEP	2026-10-26T20:01:40.0648634Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:40.2376383Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+build	UNKNOWN STEP	2026-10-26T20:01:40.2394161Z ##[group]Installed distributions
+build	UNKNOWN STEP	2026-10-26T20:01:40.2421201Z Resolved Java 21.0.12+1 from tool-cache
+build	UNKNOWN STEP	2026-10-26T20:01:40.2423644Z Setting Java 21.0.12+1 as the default
+build	UNKNOWN STEP	2026-10-26T20:01:40.2436963Z (node:2523) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	UNKNOWN STEP	2026-10-26T20:01:40.2441530Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	UNKNOWN STEP	2026-10-26T20:01:40.2444926Z Creating toolchains.xml for JDK version 21 from temurin
+build	UNKNOWN STEP	2026-10-26T20:01:40.2526619Z Writing to /home/runner/.m2/toolchains.xml
+build	UNKNOWN STEP	2026-10-26T20:01:40.2528187Z 
+build	UNKNOWN STEP	2026-10-26T20:01:40.2528931Z Java configuration:
+build	UNKNOWN STEP	2026-10-26T20:01:40.2530558Z   Distribution: temurin
+build	UNKNOWN STEP	2026-10-26T20:01:40.2532135Z   Version: 21.0.12+1
+build	UNKNOWN STEP	2026-10-26T20:01:40.2534671Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+build	UNKNOWN STEP	2026-10-26T20:01:40.2536516Z 
+build	UNKNOWN STEP	2026-10-26T20:01:40.2538078Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:40.2556067Z Creating settings.xml with server-id: github
+build	UNKNOWN STEP	2026-10-26T20:01:40.2600664Z Writing to /home/runner/.m2/settings.xml
+build	UNKNOWN STEP	2026-10-26T20:01:40.5977240Z Cache hit for: setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0
+build	UNKNOWN STEP	2026-10-26T20:01:40.6083902Z (node:2523) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build	UNKNOWN STEP	2026-10-26T20:01:41.8716545Z Received 8388608 of 74369128 (11.3%), 8.0 MBs/sec
+build	UNKNOWN STEP	2026-10-26T20:01:42.7046360Z Received 74369128 of 74369128 (100.0%), 38.7 MBs/sec
+build	UNKNOWN STEP	2026-10-26T20:01:42.7047423Z Cache Size: ~71 MB (74369128 B)
+build	UNKNOWN STEP	2026-10-26T20:01:42.7183712Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4a6959a4-82d5-46e9-85ab-e8f472fcf98a/cache.tzst -P -C /home/runner/work/mangomango/mangomango --use-compress-program unzstd
+build	UNKNOWN STEP	2026-10-26T20:01:42.9567000Z Cache restored successfully
+build	UNKNOWN STEP	2026-10-26T20:01:42.9605187Z Cache restored from key: setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0
+build	UNKNOWN STEP	2026-10-26T20:01:42.9826063Z ##[group]Run mvn -B verify
+build	UNKNOWN STEP	2026-10-26T20:01:42.9826461Z ^[[36;1mmvn -B verify^[[0m
+build	UNKNOWN STEP	2026-10-26T20:01:43.0141309Z shell: /usr/bin/bash -e {0}
+build	UNKNOWN STEP	2026-10-26T20:01:43.0141773Z env:
+build	UNKNOWN STEP	2026-10-26T20:01:43.0142296Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+build	UNKNOWN STEP	2026-10-26T20:01:43.0143335Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+build	UNKNOWN STEP	2026-10-26T20:01:43.0143993Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:01:45.7107500Z [INFO] Scanning for projects...
+build	UNKNOWN STEP	2026-10-26T20:01:47.2216855Z [INFO] Loaded 24251 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+build	UNKNOWN STEP	2026-10-26T20:01:47.6953972Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:47.6990388Z [INFO] -----------------------< com.mangomango:ledger >------------------------
+build	UNKNOWN STEP	2026-10-26T20:01:47.7013598Z [INFO] Building mangomango-ledger 0.1.0-SNAPSHOT
+build	UNKNOWN STEP	2026-10-26T20:01:47.7014401Z [INFO]   from pom.xml
+build	UNKNOWN STEP	2026-10-26T20:01:47.7043547Z [INFO] --------------------------------[ jar ]---------------------------------
+build	UNKNOWN STEP	2026-10-26T20:01:48.6104693Z [INFO] Loaded 74 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+build	UNKNOWN STEP	2026-10-26T20:01:48.9279026Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-data-jpa/3.5.6/spring-boot-starter-data-jpa-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9282065Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9284258Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9286466Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/3.5.6/spring-boot-starter-web-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9289187Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-validation/3.5.6/spring-boot-starter-validation-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9701152Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-data-jpa/3.5.6/spring-boot-starter-data-jpa-3.5.6.pom (2.9 kB at 65 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:48.9785275Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.5.6/spring-boot-starter-test-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:48.9975043Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/3.5.6/spring-boot-starter-web-3.5.6.pom (2.9 kB at 45 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0034519Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.pom (3.3 kB at 52 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0036601Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.pom (1.1 kB at 17 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0094165Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured/5.5.6/rest-assured-5.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0124433Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-validation/3.5.6/spring-boot-starter-validation-3.5.6.pom (2.5 kB at 34 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0126821Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter/3.5.6/spring-boot-starter-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0128459Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-json/3.5.6/spring-boot-starter-json-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0129704Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-tomcat/3.5.6/spring-boot-starter-tomcat-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0131331Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.5.6/spring-boot-starter-test-3.5.6.pom (4.9 kB at 168 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0132719Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.11/spring-web-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0324690Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured/5.5.6/rest-assured-5.5.6.pom (7.6 kB at 244 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0354185Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-json/3.5.6/spring-boot-starter-json-3.5.6.pom (3.1 kB at 114 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0364492Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webmvc/6.2.11/spring-webmvc-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0366674Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-parent/5.5.6/rest-assured-parent-5.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0407036Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-tomcat/3.5.6/spring-boot-starter-tomcat-3.5.6.pom (3.1 kB at 89 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0432834Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter/3.5.6/spring-boot-starter-3.5.6.pom (3.0 kB at 69 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0484110Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.11/spring-web-6.2.11.pom (2.4 kB at 67 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0514239Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-jdbc/3.5.6/spring-boot-starter-jdbc-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0524051Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/orm/hibernate-core/6.6.29.Final/hibernate-core-6.6.29.Final.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0574069Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa/3.5.4/spring-data-jpa-3.5.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0724419Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webmvc/6.2.11/spring-webmvc-6.2.11.pom (3.0 kB at 93 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0726909Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-aspects/6.2.11/spring-aspects-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0729452Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-parent/5.5.6/rest-assured-parent-5.5.6.pom (24 kB at 666 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0781168Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-el/10.1.46/tomcat-embed-el-10.1.46.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.0846905Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-jdbc/3.5.6/spring-boot-starter-jdbc-3.5.6.pom (2.5 kB at 74 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0909630Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa/3.5.4/spring-data-jpa-3.5.4.pom (12 kB at 367 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0940478Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/orm/hibernate-core/6.6.29.Final/hibernate-core-6.6.29.Final.pom (5.8 kB at 144 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.0974070Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/validator/hibernate-validator/8.0.3.Final/hibernate-validator-8.0.3.Final.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1004104Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test/3.5.6/spring-boot-test-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1034286Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa-parent/3.5.4/spring-data-jpa-parent-3.5.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1044423Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-aspects/6.2.11/spring-aspects-6.2.11.pom (2.0 kB at 66 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1054251Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test-autoconfigure/3.5.6/spring-boot-test-autoconfigure-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1075711Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-el/10.1.46/tomcat-embed-el-10.1.46.pom (1.5 kB at 50 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1114952Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1188153Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/validator/hibernate-validator/8.0.3.Final/hibernate-validator-8.0.3.Final.pom (5.3 kB at 197 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1269292Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1384221Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.pom (1.9 kB at 80 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1407230Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/minidev/json-smart/2.5.2/json-smart-2.5.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1425413Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa-parent/3.5.4/spring-data-jpa-parent-3.5.4.pom (5.2 kB at 111 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1454364Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test-autoconfigure/3.5.6/spring-boot-test-autoconfigure-3.5.6.pom (2.5 kB at 62 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1475261Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/build/spring-data-parent/3.5.4/spring-data-parent-3.5.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1525745Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1561530Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test/3.5.6/spring-boot-test-3.5.6.pom (2.2 kB at 39 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1607892Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.pom (13 kB at 374 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1619259Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1651889Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/4.0.2/jakarta.xml.bind-api-parent-4.0.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.1869636Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.pom (3.5 kB at 104 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.1954454Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/build/spring-data-parent/3.5.4/spring-data-parent-3.5.4.pom (43 kB at 1.0 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2045804Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.pom (1.6 kB at 52 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2063882Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility-parent/4.2.2/awaitility-parent-4.2.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2096027Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/minidev/json-smart/2.5.2/json-smart-2.5.2.pom (10 kB at 204 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2110976Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2113717Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/build/spring-data-build/3.5.4/spring-data-build-3.5.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2116096Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/4.0.2/jakarta.xml.bind-api-parent-4.0.2.pom (9.1 kB at 218 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2118184Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2150159Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2464357Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.pom (7.0 kB at 259 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2496402Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.pom (2.3 kB at 71 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2519750Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility-parent/4.2.2/awaitility-parent-4.2.2.pom (11 kB at 222 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2521772Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-test/6.2.11/spring-test-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2547615Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2549948Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/build/spring-data-build/3.5.4/spring-data-build-3.5.4.pom (7.1 kB at 165 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2552310Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.28/groovy-4.0.28.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2554455Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.pom (2.5 kB at 48 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2594795Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/testcontainers/testcontainers-bom/1.20.6/testcontainers-bom-1.20.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2613884Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.28/groovy-xml-4.0.28.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2774756Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-test/6.2.11/spring-test-6.2.11.pom (2.1 kB at 74 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2844122Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/testcontainers/testcontainers-bom/1.20.6/testcontainers-bom-1.20.6.pom (12 kB at 462 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2854045Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2898072Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.9.0/kotlinx-coroutines-bom-1.9.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.2933674Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.28/groovy-4.0.28.pom (24 kB at 670 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2973872Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.pom (2.8 kB at 67 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.2998433Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-parent/2.10.4/xmlunit-parent-2.10.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3001487Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3091162Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.pom (6.6 kB at 264 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3113905Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.28/groovy-xml-4.0.28.pom (23 kB at 443 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3214938Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.13/httpcomponents-client-4.5.13.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3239465Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.9.0/kotlinx-coroutines-bom-1.9.0.pom (4.3 kB at 119 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3242001Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3257583Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.19.0/jackson-bom-2.19.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3295091Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.pom (5.2 kB at 163 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3363673Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-parent/2.10.4/xmlunit-parent-2.10.4.pom (23 kB at 613 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3413756Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/json-path/5.5.6/json-path-5.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3522996Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.19.0/jackson-bom-2.19.0.pom (20 kB at 730 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3725819Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.13/httpcomponents-client-4.5.13.pom (16 kB at 298 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3761571Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.pom (1.2 kB at 23 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.3784152Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3833894Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/xml-path/5.5.6/xml-path-5.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.3975668Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/json-path/5.5.6/json-path-5.5.6.pom (4.9 kB at 86 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4019783Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom (35 kB at 1.4 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4022295Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.6/spring-boot-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4127435Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.6/spring-boot-autoconfigure-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4216367Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/xml-path/5.5.6/xml-path-5.5.6.pom (4.3 kB at 112 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4256805Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-logging/3.5.6/spring-boot-starter-logging-3.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4323946Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.6/spring-boot-3.5.6.pom (2.2 kB at 76 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4351207Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4391169Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4494230Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.6/spring-boot-autoconfigure-3.5.6.pom (2.1 kB at 54 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4594262Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-logging/3.5.6/spring-boot-starter-logging-3.5.6.pom (2.5 kB at 77 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4623744Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.pom (22 kB at 964 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4632846Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.19.2/jackson-datatype-jsr310-2.19.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4647963Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.19.2/jackson-datatype-jdk8-2.19.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4734092Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.pom (16 kB at 416 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.4763925Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4769775Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-core/10.1.46/tomcat-embed-core-10.1.46.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.4994370Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.19.2/jackson-datatype-jsr310-2.19.2.pom (5.4 kB at 141 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5045534Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.19.2/jackson-datatype-jdk8-2.19.2.pom (2.8 kB at 69 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5104023Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.46/tomcat-embed-websocket-10.1.46.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5129922Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom (14 kB at 430 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5132816Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.4/micrometer-observation-1.15.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5138844Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-core/10.1.46/tomcat-embed-core-10.1.46.pom (1.7 kB at 47 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5166353Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5174335Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-jdbc/6.2.11/spring-jdbc-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5235454Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.19/jackson-parent-2.19.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5411716Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-jdbc/6.2.11/spring-jdbc-6.2.11.pom (2.4 kB at 104 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5423540Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.46/tomcat-embed-websocket-10.1.46.pom (1.7 kB at 48 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5484059Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5496226Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.4/micrometer-observation-1.15.4.pom (3.8 kB at 113 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5498498Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5573847Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.pom (29 kB at 794 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5589461Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5591698Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.19/jackson-parent-2.19.pom (6.7 kB at 202 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5633880Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/65/oss-parent-65.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5636201Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/common/hibernate-commons-annotations/7.0.3.Final/hibernate-commons-annotations-7.0.3.Final.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5773430Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.pom (14 kB at 454 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5805337Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.6/project-1.0.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5870805Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/65/oss-parent-65.pom (23 kB at 902 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5902078Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.pom (18 kB at 509 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.5956903Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex/3.2.0/jandex-3.2.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.5967277Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/common/hibernate-commons-annotations/7.0.3.Final/hibernate-commons-annotations-7.0.3.Final.pom (2.0 kB at 62 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6022402Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.pom (16 kB at 273 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6036107Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6132199Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.6/project-1.0.6.pom (13 kB at 430 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6144353Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6180868Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6225166Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex/3.2.0/jandex-3.2.0.pom (7.0 kB at 232 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6252896Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex-parent/3.2.0/jandex-parent-3.2.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6374061Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.pom (7.0 kB at 220 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6402171Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/56/oss-parent-56.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6578068Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.pom (5.9 kB at 148 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6654197Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.pom (11 kB at 241 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6677877Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-runtime-parent/4.0.5/jaxb-runtime-parent-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6679681Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6681533Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex-parent/3.2.0/jandex-parent-3.2.0.pom (7.2 kB at 190 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6682833Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/smallrye/smallrye-build-parent/42/smallrye-build-parent-42.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6684656Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/56/oss-parent-56.pom (24 kB at 812 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6742239Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-commons/3.5.4/spring-data-commons-3.5.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.6928676Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.pom (3.6 kB at 118 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.6961824Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-master/4.13.0/antlr4-master-4.13.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7013851Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/smallrye/smallrye-build-parent/42/smallrye-build-parent-42.pom (39 kB at 1.2 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7056621Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-runtime-parent/4.0.5/jaxb-runtime-parent-4.0.5.pom (1.2 kB at 29 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7069744Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-orm/6.2.11/spring-orm-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7084390Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-parent/4.0.5/jaxb-parent-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7086719Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-commons/3.5.4/spring-data-commons-3.5.4.pom (9.9 kB at 300 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7157725Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-tx/6.2.11/spring-tx-6.2.11.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7352095Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-master/4.13.0/antlr4-master-4.13.0.pom (4.8 kB at 124 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7383960Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-orm/6.2.11/spring-orm-6.2.11.pom (2.6 kB at 90 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7396789Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7412197Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/aspectj/aspectjweaver/1.9.24/aspectjweaver-1.9.24.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7470673Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-parent/4.0.5/jaxb-parent-4.0.5.pom (35 kB at 875 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7594193Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/jaxb-bom-ext/4.0.5/jaxb-bom-ext-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7596091Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-tx/6.2.11/spring-tx-6.2.11.pom (2.2 kB at 51 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7654012Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7656042Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom (2.8 kB at 109 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7682955Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7747139Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/aspectj/aspectjweaver/1.9.24/aspectjweaver-1.9.24.pom (2.2 kB at 65 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.7780564Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.7984043Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/jaxb-bom-ext/4.0.5/jaxb-bom-ext-4.0.5.pom (3.5 kB at 91 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8078568Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom (13 kB at 334 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8132987Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8134753Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8174110Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.pom (11 kB at 207 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8245902Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8284891Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.pom (19 kB at 370 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8325853Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8412155Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom (7.3 kB at 252 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8484277Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.pom (12 kB at 339 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8521363Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8523899Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8761100Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.pom (3.0 kB at 68 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8904380Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom (5.0 kB at 142 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.8906853Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis-parent/3.3/objenesis-parent-3.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8908901Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-core/4.4.16/httpcomponents-core-4.4.16.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.8962887Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.pom (2.8 kB at 58 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9074170Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9213987Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis-parent/3.3/objenesis-parent-3.3.pom (19 kB at 639 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9234478Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.28/groovy-json-4.0.28.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9277599Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-core/4.4.16/httpcomponents-core-4.4.16.pom (12 kB at 314 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9334202Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-common/5.5.6/rest-assured-common-5.5.6.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9482319Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.pom (18 kB at 424 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9514179Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/79/commons-parent-79.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9548139Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.28/groovy-json-4.0.28.pom (23 kB at 728 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9624676Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-common/5.5.6/rest-assured-common-5.5.6.pom (3.2 kB at 110 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9684290Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9694524Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:49.9894496Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/79/commons-parent-79.pom (77 kB at 2.0 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:49.9964722Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.0026763Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.pom (5.0 kB at 140 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0063858Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.pom (13 kB at 319 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0084464Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.24.3/log4j-2.24.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.0086607Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-parent/1.5.18/logback-parent-1.5.18.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.0263852Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.pom (1.1 kB at 35 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0367414Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.4/micrometer-commons-1.15.4.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.0459411Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-parent/1.5.18/logback-parent-1.5.18.pom (19 kB at 517 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0503189Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.24.3/log4j-2.24.3.pom (35 kB at 779 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0553949Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.pom (14 kB at 62 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0650272Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.22/groovy-bom-4.0.22.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.0888236Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.4/micrometer-commons-1.15.4.pom (3.4 kB at 66 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0969042Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.22/groovy-bom-4.0.22.pom (27 kB at 852 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.0998426Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.17.2/jackson-bom-2.17.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.1227601Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jboss/logging/logging-parent/1.0.3.Final/logging-parent-1.0.3.Final.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.1345508Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.17.2/jackson-bom-2.17.2.pom (19 kB at 534 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.1369309Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.17/jackson-parent-2.17.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.1687553Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.17/jackson-parent-2.17.pom (6.5 kB at 204 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.1721479Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/58/oss-parent-58.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.1733364Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jboss/logging/logging-parent/1.0.3.Final/logging-parent-1.0.3.Final.pom (5.7 kB at 113 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.1741518Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jboss/jboss-parent/42/jboss-parent-42.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.2057212Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/58/oss-parent-58.pom (24 kB at 696 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2093748Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jboss/jboss-parent/42/jboss-parent-42.pom (76 kB at 2.2 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2099033Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakarta.jakartaee-bom/9.1.0/jakarta.jakartaee-bom-9.1.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.2184113Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.2233786Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.2341990Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakarta.jakartaee-bom/9.1.0/jakarta.jakartaee-bom-9.1.0.pom (9.6 kB at 398 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2381678Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakartaee-api-parent/9.1.0/jakartaee-api-parent-9.1.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.2520969Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.pom (3.7 kB at 104 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2583340Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.pom (9.1 kB at 245 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2704483Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakartaee-api-parent/9.1.0/jakartaee-api-parent-9.1.0.pom (15 kB at 437 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.2745506Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.3112883Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom (3.2 kB at 85 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.3143228Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4120646Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom (5.7 kB at 58 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4203512Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4205488Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4207352Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4209208Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4516080Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.pom (1.6 kB at 50 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4543839Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.pom (1.8 kB at 52 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4563710Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons/4.1.2/istack-commons-4.1.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4564928Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-txw-parent/4.0.5/jaxb-txw-parent-4.0.5.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4604208Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.pom (4.4 kB at 102 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4644302Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.pom (4.0 kB at 91 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4665184Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation-project/2.0.2/angus-activation-project-2.0.2.pom
+build	UNKNOWN STEP	2026-10-26T20:01:50.4897898Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-txw-parent/4.0.5/jaxb-txw-parent-4.0.5.pom (1.2 kB at 35 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.4957962Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation-project/2.0.2/angus-activation-project-2.0.2.pom (21 kB at 696 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.5043479Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons/4.1.2/istack-commons-4.1.2.pom (26 kB at 537 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.5745936Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/3.5.6/spring-boot-starter-web-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6101981Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-web/3.5.6/spring-boot-starter-web-3.5.6.jar (4.8 kB at 133 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6111631Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-data-jpa/3.5.6/spring-boot-starter-data-jpa-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6128578Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-validation/3.5.6/spring-boot-starter-validation-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6132255Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6189416Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6220594Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.5.6/spring-boot-starter-test-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6426278Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-validation/3.5.6/spring-boot-starter-validation-3.5.6.jar (4.8 kB at 154 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6431496Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured/5.5.6/rest-assured-5.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6436181Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-data-jpa/3.5.6/spring-boot-starter-data-jpa-3.5.6.jar (4.8 kB at 149 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6438807Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter/3.5.6/spring-boot-starter-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6492428Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-test/3.5.6/spring-boot-starter-test-3.5.6.jar (4.8 kB at 129 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6494251Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-json/3.5.6/spring-boot-starter-json-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6722033Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-json/3.5.6/spring-boot-starter-json-3.5.6.jar (4.7 kB at 90 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6734559Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-tomcat/3.5.6/spring-boot-starter-tomcat-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.6794222Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter/3.5.6/spring-boot-starter-3.5.6.jar (4.8 kB at 79 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.6796532Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.11/spring-web-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7010339Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-tomcat/3.5.6/spring-boot-starter-tomcat-3.5.6.jar (4.8 kB at 58 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7044122Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webmvc/6.2.11/spring-webmvc-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7163944Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured/5.5.6/rest-assured-5.5.6.jar (752 kB at 7.7 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7166585Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-jdbc/3.5.6/spring-boot-starter-jdbc-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7187434Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar (1.1 MB at 10 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7189616Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/orm/hibernate-core/6.6.29.Final/hibernate-core-6.6.29.Final.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7409645Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-jdbc/3.5.6/spring-boot-starter-jdbc-3.5.6.jar (4.8 kB at 39 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7411506Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa/3.5.4/spring-data-jpa-3.5.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7521188Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar (2.7 MB at 19 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7523439Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-aspects/6.2.11/spring-aspects-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7595173Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webmvc/6.2.11/spring-webmvc-6.2.11.jar (1.1 MB at 7.7 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7597438Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-el/10.1.46/tomcat-embed-el-10.1.46.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7775647Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.11/spring-web-6.2.11.jar (2.1 MB at 13 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7785127Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/validator/hibernate-validator/8.0.3.Final/hibernate-validator-8.0.3.Final.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.7807976Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-aspects/6.2.11/spring-aspects-6.2.11.jar (50 kB at 308 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.7810275Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test/3.5.6/spring-boot-test-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8021943Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-el/10.1.46/tomcat-embed-el-10.1.46.jar (264 kB at 1.5 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8024608Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test-autoconfigure/3.5.6/spring-boot-test-autoconfigure-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8033413Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-jpa/3.5.4/spring-data-jpa-3.5.4.jar (1.8 MB at 10 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8036830Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8175340Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test/3.5.6/spring-boot-test-3.5.6.jar (257 kB at 1.3 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8178520Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8267628Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar (277 kB at 1.3 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8278211Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8319887Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-test-autoconfigure/3.5.6/spring-boot-test-autoconfigure-3.5.6.jar (229 kB at 1.1 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8321489Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8451480Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/validator/hibernate-validator/8.0.3.Final/hibernate-validator-8.0.3.Final.jar (1.3 MB at 5.9 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8453589Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8510377Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar (131 kB at 565 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8512041Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8603709Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar (122 kB at 506 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8605761Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8648003Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar (97 kB at 395 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8650447Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8672228Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar (126 kB at 508 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8683915Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-test/6.2.11/spring-test-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8953428Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar (31 kB at 113 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8955477Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.8958695Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.jar (709 kB at 2.6 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.8960576Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.28/groovy-4.0.28.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9036325Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.jar (9.4 kB at 33 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9063634Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.28/groovy-xml-4.0.28.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9127501Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-test/6.2.11/spring-test-6.2.11.jar (1.0 MB at 3.5 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9129285Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9236964Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/orm/hibernate-core/6.6.29.Final/hibernate-core-6.6.29.Final.jar (12 MB at 40 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9239287Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9304448Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.28/groovy-xml-4.0.28.jar (216 kB at 693 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9306435Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9347049Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar (178 kB at 562 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9353548Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/json-path/5.5.6/json-path-5.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9522028Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar (780 kB at 2.3 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9530628Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/xml-path/5.5.6/xml-path-5.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9558397Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar (42 kB at 124 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9572160Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.6/spring-boot-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9580776Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar (91 kB at 268 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9583237Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.6/spring-boot-autoconfigure-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9699947Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/json-path/5.5.6/json-path-5.5.6.jar (60 kB at 170 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:50.9702320Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-logging/3.5.6/spring-boot-starter-logging-3.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:50.9989116Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/xml-path/5.5.6/xml-path-5.5.6.jar (81 kB at 213 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0014027Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0034303Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-logging/3.5.6/spring-boot-starter-logging-3.5.6.jar (4.8 kB at 13 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0039482Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0041625Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.6/spring-boot-autoconfigure-3.5.6.jar (2.1 MB at 5.4 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0044231Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.19.2/jackson-datatype-jdk8-2.19.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0094270Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.6/spring-boot-3.5.6.jar (1.9 MB at 4.9 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0096704Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.19.2/jackson-datatype-jsr310-2.19.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0145085Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.28/groovy-4.0.28.jar (7.7 MB at 19 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0147171Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-core/10.1.46/tomcat-embed-core-10.1.46.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0248296Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar (26 kB at 65 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0250905Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.46/tomcat-embed-websocket-10.1.46.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0348654Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.19.2/jackson-datatype-jdk8-2.19.2.jar (36 kB at 87 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0351117Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.4/micrometer-observation-1.15.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0494535Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.19.2/jackson-datatype-jsr310-2.19.2.jar (137 kB at 319 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0498688Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0623999Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar (340 kB at 769 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0654631Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-jdbc/6.2.11/spring-jdbc-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0663903Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.4/micrometer-observation-1.15.4.jar (75 kB at 169 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0684099Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0725060Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.46/tomcat-embed-websocket-10.1.46.jar (284 kB at 628 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0746861Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0780169Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar (172 kB at 378 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0783797Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0834454Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-core/10.1.46/tomcat-embed-core-10.1.46.jar (3.6 MB at 7.8 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0836958Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hibernate/common/hibernate-commons-annotations/7.0.3.Final/hibernate-commons-annotations-7.0.3.Final.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0926654Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar (165 kB at 349 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0928783Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex/3.2.0/jandex-3.2.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.0995367Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-jdbc/6.2.11/spring-jdbc-6.2.11.jar (472 kB at 984 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.0997479Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1039563Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.jar (62 kB at 128 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1054425Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1056862Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar (29 kB at 59 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1059293Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1183041Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hibernate/common/hibernate-commons-annotations/7.0.3.Final/hibernate-commons-annotations-7.0.3.Final.jar (68 kB at 137 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1185897Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1197463Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/smallrye/jandex/3.2.0/jandex-3.2.0.jar (375 kB at 749 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1199785Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-commons/3.5.4/spring-data-commons-3.5.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1420958Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar (11 kB at 20 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1431944Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar (69 kB at 132 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1434578Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-orm/6.2.11/spring-orm-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1502093Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-tx/6.2.11/spring-tx-6.2.11.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1548769Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar (326 kB at 611 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1550672Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-commons/3.5.4/spring-data-commons-3.5.4.jar (1.5 MB at 2.9 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1552917Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1554339Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/aspectj/aspectjweaver/1.9.24/aspectjweaver-1.9.24.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1576062Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.jar (920 kB at 1.7 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1578149Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1791648Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-orm/6.2.11/spring-orm-6.2.11.jar (235 kB at 420 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1794432Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1876920Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar (70 kB at 123 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1884179Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.1943456Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar (93 kB at 162 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.1950275Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2029208Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-tx/6.2.11/spring-tx-6.2.11.jar (286 kB at 490 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2031198Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2072984Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/aspectj/aspectjweaver/1.9.24/aspectjweaver-1.9.24.jar (2.2 MB at 3.7 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2075219Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2123156Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar (30 kB at 51 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2125618Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2283709Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar (67 kB at 111 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2313708Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2318708Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar (328 kB at 537 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2320492Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.28/groovy-json-4.0.28.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2330619Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.jar (49 kB at 81 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2332407Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-common/5.5.6/rest-assured-common-5.5.6.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2335103Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar (366 kB at 597 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2337305Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2401845Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar (18 kB at 30 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2404636Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2608479Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/rest-assured/rest-assured-common/5.5.6/rest-assured-common-5.5.6.jar (52 kB at 82 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2610517Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2633237Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar (373 kB at 581 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2634796Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.4/micrometer-commons-1.15.4.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2671238Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.28/groovy-json-4.0.28.jar (132 kB at 204 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2673617Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2675870Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.jar (307 kB at 475 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2677636Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2739068Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar (24 kB at 37 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2742733Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2870716Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.jar (6.3 kB at 9.5 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2877909Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2940646Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.4/micrometer-commons-1.15.4.jar (49 kB at 73 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2943565Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.jar (139 kB at 206 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.2945640Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.2947476Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar
+build	UNKNOWN STEP	2026-10-26T20:01:51.3137121Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar (349 kB at 504 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.3139514Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.jar (627 kB at 906 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.3184198Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.jar (73 kB at 105 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.3186120Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.jar (27 kB at 39 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.3264716Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar (26 kB at 37 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:01:51.3753592Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:51.3786088Z [INFO] --- checkstyle:3.6.0:check (checkstyle) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:51.6129384Z [WARNING] Could not transfer metadata /.meta/prefixes.txt from/to jvnet-nexus-releases (https://maven.java.net/content/repositories/releases/): (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+build	UNKNOWN STEP	2026-10-26T20:01:54.9465204Z [INFO] Starting audit...
+build	UNKNOWN STEP	2026-10-26T20:01:54.9466077Z Audit done.
+build	UNKNOWN STEP	2026-10-26T20:01:54.9582752Z [INFO] You have 0 Checkstyle violations.
+build	UNKNOWN STEP	2026-10-26T20:01:54.9603558Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:54.9623757Z [INFO] --- jacoco:0.8.13:prepare-agent (default) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:55.0239983Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.13/org.jacoco.agent-0.8.13-runtime.jar=destfile=/home/runner/work/mangomango/mangomango/target/jacoco.exec
+build	UNKNOWN STEP	2026-10-26T20:01:55.0243048Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:55.0243594Z [INFO] --- resources:3.3.1:resources (default-resources) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:55.0768879Z [INFO] Copying 1 resource from src/main/resources to target/classes
+build	UNKNOWN STEP	2026-10-26T20:01:55.0903610Z [INFO] Copying 0 resource from src/main/resources to target/classes
+build	UNKNOWN STEP	2026-10-26T20:01:55.0904365Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:55.0937976Z [INFO] --- compiler:3.14.0:compile (default-compile) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:55.3414068Z [INFO] Recompiling the module because of changed source code.
+build	UNKNOWN STEP	2026-10-26T20:01:55.3486855Z [INFO] Compiling 60 source files with javac [debug parameters release 21] to target/classes
+build	UNKNOWN STEP	2026-10-26T20:01:57.4154010Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:57.4155171Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:57.4201204Z [INFO] skip non existing resourceDirectory /home/runner/work/mangomango/mangomango/src/test/resources
+build	UNKNOWN STEP	2026-10-26T20:01:57.4233289Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:57.4237855Z [INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:57.4284915Z [INFO] Recompiling the module because of changed dependency.
+build	UNKNOWN STEP	2026-10-26T20:01:57.4313496Z [INFO] Compiling 11 source files with javac [debug parameters release 21] to target/test-classes
+build	UNKNOWN STEP	2026-10-26T20:01:58.4890500Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:58.4891366Z [INFO] --- surefire:3.5.4:test (default-test) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:01:58.5933616Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+build	UNKNOWN STEP	2026-10-26T20:01:58.6743479Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:01:58.6773584Z [INFO] -------------------------------------------------------
+build	UNKNOWN STEP	2026-10-26T20:01:58.6774460Z [INFO]  T E S T S
+build	UNKNOWN STEP	2026-10-26T20:01:58.6803050Z [INFO] -------------------------------------------------------
+build	UNKNOWN STEP	2026-10-26T20:02:00.0008410Z [INFO] Running com.mangomango.ledger.budget.BudgetServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:00.0891920Z Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+build	UNKNOWN STEP	2026-10-26T20:02:00.3825376Z WARNING: A Java agent has been loaded dynamically (/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+build	UNKNOWN STEP	2026-10-26T20:02:00.3827299Z WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+build	UNKNOWN STEP	2026-10-26T20:02:00.3828963Z WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+build	UNKNOWN STEP	2026-10-26T20:02:00.3830392Z WARNING: Dynamic loading of agents will be disallowed by default in a future release
+build	UNKNOWN STEP	2026-10-26T20:02:00.4284333Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+build	UNKNOWN STEP	2026-10-26T20:02:02.1004696Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.067 s -- in com.mangomango.ledger.budget.BudgetServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:02.1033425Z [INFO] Running com.mangomango.ledger.budget.BudgetPeriodTest
+build	UNKNOWN STEP	2026-10-26T20:02:02.1154474Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.mangomango.ledger.budget.BudgetPeriodTest
+build	UNKNOWN STEP	2026-10-26T20:02:02.1183728Z [INFO] Running com.mangomango.ledger.budget.HttpWebhookNotifierTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.1534804Z 20:02:03.146 [main] WARN com.mangomango.ledger.budget.HttpWebhookNotifier -- Budget webhook to http://127.0.0.1:1/hook failed: I/O error on POST request for "http://127.0.0.1:1/hook": Connection refused
+build	UNKNOWN STEP	2026-10-26T20:02:03.1719347Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.068 s -- in com.mangomango.ledger.budget.HttpWebhookNotifierTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.1745300Z [INFO] Running com.mangomango.ledger.recommendation.RecommendationServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.4784964Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.302 s -- in com.mangomango.ledger.recommendation.RecommendationServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.4813483Z [INFO] Running com.mangomango.ledger.catalog.CatalogServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.6504380Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in com.mangomango.ledger.catalog.CatalogServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.6523516Z [INFO] Running com.mangomango.ledger.catalog.CostCalculatorTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.6583805Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.mangomango.ledger.catalog.CostCalculatorTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.6623554Z [INFO] Running com.mangomango.ledger.metrics.MetricsServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.6625040Z [INFO] Running com.mangomango.ledger.metrics.MetricsServiceTest$GroupingAndBreakdown
+build	UNKNOWN STEP	2026-10-26T20:02:03.7074244Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.mangomango.ledger.metrics.MetricsServiceTest$GroupingAndBreakdown
+build	UNKNOWN STEP	2026-10-26T20:02:03.7127114Z [INFO] Running com.mangomango.ledger.metrics.MetricsServiceTest$TimeSeries
+build	UNKNOWN STEP	2026-10-26T20:02:03.7305207Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.mangomango.ledger.metrics.MetricsServiceTest$TimeSeries
+build	UNKNOWN STEP	2026-10-26T20:02:03.7306724Z [INFO] Running com.mangomango.ledger.metrics.MetricsServiceTest$Filtering
+build	UNKNOWN STEP	2026-10-26T20:02:03.7805944Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.mangomango.ledger.metrics.MetricsServiceTest$Filtering
+build	UNKNOWN STEP	2026-10-26T20:02:03.7833639Z [INFO] Running com.mangomango.ledger.metrics.MetricsServiceTest$Validation
+build	UNKNOWN STEP	2026-10-26T20:02:03.8485043Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.mangomango.ledger.metrics.MetricsServiceTest$Validation
+build	UNKNOWN STEP	2026-10-26T20:02:03.8611730Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in com.mangomango.ledger.metrics.MetricsServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.8613707Z [INFO] Running com.mangomango.ledger.metrics.UsageStatsTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.8693776Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.mangomango.ledger.metrics.UsageStatsTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.8703478Z [INFO] Running com.mangomango.ledger.savings.SavingsServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:03.8720649Z [INFO] Running com.mangomango.ledger.savings.SavingsServiceTest$Scope
+build	UNKNOWN STEP	2026-10-26T20:02:03.9088535Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.mangomango.ledger.savings.SavingsServiceTest$Scope
+build	UNKNOWN STEP	2026-10-26T20:02:03.9097516Z [INFO] Running com.mangomango.ledger.savings.SavingsServiceTest$Exclusions
+build	UNKNOWN STEP	2026-10-26T20:02:03.9396099Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.mangomango.ledger.savings.SavingsServiceTest$Exclusions
+build	UNKNOWN STEP	2026-10-26T20:02:03.9417472Z [INFO] Running com.mangomango.ledger.savings.SavingsServiceTest$Repricing
+build	UNKNOWN STEP	2026-10-26T20:02:03.9864427Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.mangomango.ledger.savings.SavingsServiceTest$Repricing
+build	UNKNOWN STEP	2026-10-26T20:02:03.9961244Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.mangomango.ledger.savings.SavingsServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:04.0003371Z [INFO] Running com.mangomango.ledger.LedgerApiTest
+build	UNKNOWN STEP	2026-10-26T20:02:04.1151142Z 20:02:04.095 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.mangomango.ledger.LedgerApiTest]: LedgerApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	UNKNOWN STEP	2026-10-26T20:02:04.5150269Z 20:02:04.453 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.mangomango.ledger.LedgerApplication for test class com.mangomango.ledger.LedgerApiTest
+build	UNKNOWN STEP	2026-10-26T20:02:05.3189100Z 
+build	UNKNOWN STEP	2026-10-26T20:02:05.3213644Z   .   ____          _            __ _ _
+build	UNKNOWN STEP	2026-10-26T20:02:05.3243288Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+build	UNKNOWN STEP	2026-10-26T20:02:05.3273167Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+build	UNKNOWN STEP	2026-10-26T20:02:05.3273738Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+build	UNKNOWN STEP	2026-10-26T20:02:05.3274240Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+build	UNKNOWN STEP	2026-10-26T20:02:05.3274749Z  =========|_|==============|___/=/_/_/_/
+build	UNKNOWN STEP	2026-10-26T20:02:05.3275097Z 
+build	UNKNOWN STEP	2026-10-26T20:02:05.3275487Z  :: Spring Boot ::                (v3.5.6)
+build	UNKNOWN STEP	2026-10-26T20:02:05.3275869Z 
+build	UNKNOWN STEP	2026-10-26T20:02:05.4204773Z 2026-10-26T20:02:05.371Z  INFO 2641 --- [mangomango-ledger] [           main] com.mangomango.ledger.LedgerApiTest      : Starting LedgerApiTest using Java 21.0.12.1 with PID 2641 (started by runner in /home/runner/work/mangomango/mangomango)
+build	UNKNOWN STEP	2026-10-26T20:02:05.4233885Z 2026-10-26T20:02:05.372Z  INFO 2641 --- [mangomango-ledger] [           main] com.mangomango.ledger.LedgerApiTest      : No active profile set, falling back to 1 default profile: "default"
+build	UNKNOWN STEP	2026-10-26T20:02:06.6227565Z 2026-10-26T20:02:06.588Z  INFO 2641 --- [mangomango-ledger] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+build	UNKNOWN STEP	2026-10-26T20:02:06.7231599Z 2026-10-26T20:02:06.683Z  INFO 2641 --- [mangomango-ledger] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 81 ms. Found 4 JPA repository interfaces.
+build	UNKNOWN STEP	2026-10-26T20:02:07.7311676Z 2026-10-26T20:02:07.684Z  INFO 2641 --- [mangomango-ledger] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+build	UNKNOWN STEP	2026-10-26T20:02:07.7345486Z 2026-10-26T20:02:07.720Z  INFO 2641 --- [mangomango-ledger] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+build	UNKNOWN STEP	2026-10-26T20:02:07.7367704Z 2026-10-26T20:02:07.720Z  INFO 2641 --- [mangomango-ledger] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+build	UNKNOWN STEP	2026-10-26T20:02:07.8362337Z 2026-10-26T20:02:07.784Z  INFO 2641 --- [mangomango-ledger] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+build	UNKNOWN STEP	2026-10-26T20:02:07.8380503Z 2026-10-26T20:02:07.785Z  INFO 2641 --- [mangomango-ledger] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2035 ms
+build	UNKNOWN STEP	2026-10-26T20:02:08.1422034Z 2026-10-26T20:02:08.049Z  INFO 2641 --- [mangomango-ledger] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+build	UNKNOWN STEP	2026-10-26T20:02:08.1444173Z 2026-10-26T20:02:08.131Z  INFO 2641 --- [mangomango-ledger] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+build	UNKNOWN STEP	2026-10-26T20:02:08.2445711Z 2026-10-26T20:02:08.191Z  INFO 2641 --- [mangomango-ledger] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+build	UNKNOWN STEP	2026-10-26T20:02:08.4431438Z 2026-10-26T20:02:08.385Z  INFO 2641 --- [mangomango-ledger] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+build	UNKNOWN STEP	2026-10-26T20:02:08.5432954Z 2026-10-26T20:02:08.443Z  INFO 2641 --- [mangomango-ledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+build	UNKNOWN STEP	2026-10-26T20:02:08.9455287Z 2026-10-26T20:02:08.871Z  INFO 2641 --- [mangomango-ledger] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ledger user=SA
+build	UNKNOWN STEP	2026-10-26T20:02:08.9474202Z 2026-10-26T20:02:08.873Z  INFO 2641 --- [mangomango-ledger] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+build	UNKNOWN STEP	2026-10-26T20:02:09.0454906Z 2026-10-26T20:02:08.996Z  INFO 2641 --- [mangomango-ledger] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+build	UNKNOWN STEP	2026-10-26T20:02:09.0456668Z 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+build	UNKNOWN STEP	2026-10-26T20:02:09.0457866Z 	Database driver: undefined/unknown
+build	UNKNOWN STEP	2026-10-26T20:02:09.0458688Z 	Database version: 2.3.232
+build	UNKNOWN STEP	2026-10-26T20:02:09.0459383Z 	Autocommit mode: undefined/unknown
+build	UNKNOWN STEP	2026-10-26T20:02:09.0460116Z 	Isolation level: undefined/unknown
+build	UNKNOWN STEP	2026-10-26T20:02:09.0460854Z 	Minimum pool size: undefined/unknown
+build	UNKNOWN STEP	2026-10-26T20:02:09.0461595Z 	Maximum pool size: undefined/unknown
+build	UNKNOWN STEP	2026-10-26T20:02:10.3660042Z 2026-10-26T20:02:10.278Z  INFO 2641 --- [mangomango-ledger] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+build	UNKNOWN STEP	2026-10-26T20:02:10.4672400Z 2026-10-26T20:02:10.413Z  INFO 2641 --- [mangomango-ledger] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+build	UNKNOWN STEP	2026-10-26T20:02:10.8694325Z 2026-10-26T20:02:10.821Z  INFO 2641 --- [mangomango-ledger] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+build	UNKNOWN STEP	2026-10-26T20:02:13.2039458Z 2026-10-26T20:02:13.185Z  INFO 2641 --- [mangomango-ledger] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 38623 (http) with context path '/'
+build	UNKNOWN STEP	2026-10-26T20:02:13.2045770Z 2026-10-26T20:02:13.194Z  INFO 2641 --- [mangomango-ledger] [           main] com.mangomango.ledger.LedgerApiTest      : Started LedgerApiTest in 8.51 seconds (process running for 14.451)
+build	UNKNOWN STEP	2026-10-26T20:02:14.3815070Z 2026-10-26T20:02:14.312Z  INFO 2641 --- [mangomango-ledger] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+build	UNKNOWN STEP	2026-10-26T20:02:14.3818089Z 2026-10-26T20:02:14.313Z  INFO 2641 --- [mangomango-ledger] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+build	UNKNOWN STEP	2026-10-26T20:02:14.3822435Z 2026-10-26T20:02:14.314Z  INFO 2641 --- [mangomango-ledger] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+build	UNKNOWN STEP	2026-10-26T20:02:17.2989828Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.30 s -- in com.mangomango.ledger.LedgerApiTest
+build	UNKNOWN STEP	2026-10-26T20:02:17.3013357Z [INFO] Running com.mangomango.ledger.usage.UsageServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:17.3023257Z [INFO] Running com.mangomango.ledger.usage.UsageServiceTest$BudgetFlags
+build	UNKNOWN STEP	2026-10-26T20:02:17.3167953Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.mangomango.ledger.usage.UsageServiceTest$BudgetFlags
+build	UNKNOWN STEP	2026-10-26T20:02:17.3193582Z [INFO] Running com.mangomango.ledger.usage.UsageServiceTest$Validation
+build	UNKNOWN STEP	2026-10-26T20:02:17.3348529Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.mangomango.ledger.usage.UsageServiceTest$Validation
+build	UNKNOWN STEP	2026-10-26T20:02:17.3366737Z [INFO] Running com.mangomango.ledger.usage.UsageServiceTest$Replay
+build	UNKNOWN STEP	2026-10-26T20:02:17.3545082Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.mangomango.ledger.usage.UsageServiceTest$Replay
+build	UNKNOWN STEP	2026-10-26T20:02:17.3548426Z [INFO] Running com.mangomango.ledger.usage.UsageServiceTest$NewReport
+build	UNKNOWN STEP	2026-10-26T20:02:17.3881314Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.mangomango.ledger.usage.UsageServiceTest$NewReport
+build	UNKNOWN STEP	2026-10-26T20:02:17.3923986Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.mangomango.ledger.usage.UsageServiceTest
+build	UNKNOWN STEP	2026-10-26T20:02:17.8927877Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:17.8928430Z [INFO] Results:
+build	UNKNOWN STEP	2026-10-26T20:02:17.8928766Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:17.8930594Z [INFO] Tests run: 87, Failures: 0, Errors: 0, Skipped: 0
+build	UNKNOWN STEP	2026-10-26T20:02:17.8931424Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:17.8958998Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:17.8959974Z [INFO] --- jar:3.4.2:jar (default-jar) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:02:18.0854749Z [INFO] Building jar: /home/runner/work/mangomango/mangomango/target/ledger-0.1.0-SNAPSHOT.jar
+build	UNKNOWN STEP	2026-10-26T20:02:18.1288907Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:18.1289618Z [INFO] --- spring-boot:3.5.6:repackage (repackage) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:02:18.1584244Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom
+build	UNKNOWN STEP	2026-10-26T20:02:18.1600270Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:18.1867246Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom (31 kB at 1.3 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:18.1894653Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom (18 kB at 658 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:18.1896883Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/71/commons-parent-71.pom
+build	UNKNOWN STEP	2026-10-26T20:02:18.2874317Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/71/commons-parent-71.pom (78 kB at 778 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:19.1511277Z [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+build	UNKNOWN STEP	2026-10-26T20:02:19.1681024Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.jar
+build	UNKNOWN STEP	2026-10-26T20:02:19.2201011Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.jar (1.1 MB at 21 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:19.2207615Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar
+build	UNKNOWN STEP	2026-10-26T20:02:19.2214559Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.jar
+build	UNKNOWN STEP	2026-10-26T20:02:19.2495976Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.jar (674 kB at 22 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:19.2541811Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar (373 kB at 11 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:19.5424713Z [INFO] Replacing main artifact /home/runner/work/mangomango/mangomango/target/ledger-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+build	UNKNOWN STEP	2026-10-26T20:02:19.5444215Z [INFO] The original artifact has been renamed to /home/runner/work/mangomango/mangomango/target/ledger-0.1.0-SNAPSHOT.jar.original
+build	UNKNOWN STEP	2026-10-26T20:02:19.5449945Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:19.5450651Z [INFO] --- jacoco:0.8.13:report (report) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:02:19.5470605Z [INFO] Loading execution data file /home/runner/work/mangomango/mangomango/target/jacoco.exec
+build	UNKNOWN STEP	2026-10-26T20:02:19.7145973Z [INFO] Analyzed bundle 'mangomango-ledger' with 64 classes
+build	UNKNOWN STEP	2026-10-26T20:02:19.9279790Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:19.9280530Z [INFO] >>> pmd:3.26.0:check (pmd) > :pmd @ ledger >>>
+build	UNKNOWN STEP	2026-10-26T20:02:19.9745211Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:19.9746081Z [INFO] --- pmd:3.26.0:pmd (pmd) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:02:19.9866534Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-java/7.7.0/pmd-java-7.7.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.0029110Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.48.1/checker-qual-3.48.1.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.0040129Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.0189895Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-java/7.7.0/pmd-java-7.7.0.pom (11 kB at 337 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.0384569Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.48.1/checker-qual-3.48.1.pom (2.1 kB at 72 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.0429494Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom (12 kB at 408 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.0513936Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.11.0/gson-parent-2.11.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.0666565Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.11.0/gson-parent-2.11.0.pom (26 kB at 788 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.0717550Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.1124332Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom (4.3 kB at 104 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.1151470Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.1492127Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom (13 kB at 386 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.1624125Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.1996281Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.pom (3.8 kB at 93 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.2021684Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.25/slf4j-parent-1.7.25.pom
+build	UNKNOWN STEP	2026-10-26T20:02:20.2490910Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.25/slf4j-parent-1.7.25.pom (14 kB at 287 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.2850987Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-core/7.7.0/pmd-core-7.7.0.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3334347Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-core/7.7.0/pmd-core-7.7.0.jar (932 kB at 19 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.3343442Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-java/7.7.0/pmd-java-7.7.0.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3351478Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3352875Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3353978Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.48.1/checker-qual-3.48.1.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3355228Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar
+build	UNKNOWN STEP	2026-10-26T20:02:20.3653689Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar (337 kB at 11 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.3659837Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar (298 kB at 9.3 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.3693704Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar (19 kB at 538 kB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.3759375Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.48.1/checker-qual-3.48.1.jar (239 kB at 5.7 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.3849759Z [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/sourceforge/pmd/pmd-java/7.7.0/pmd-java-7.7.0.jar (1.7 MB at 32 MB/s)
+build	UNKNOWN STEP	2026-10-26T20:02:20.6346741Z [INFO] PMD version: 7.7.0
+build	UNKNOWN STEP	2026-10-26T20:02:22.7213776Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/3.5.6/spring-boot-starter-parent-3.5.6-site.xml
+build	UNKNOWN STEP	2026-10-26T20:02:22.7490147Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.5.6/spring-boot-dependencies-3.5.6-site.xml
+build	UNKNOWN STEP	2026-10-26T20:02:22.7871156Z [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+build	UNKNOWN STEP	2026-10-26T20:02:22.7895019Z [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+build	UNKNOWN STEP	2026-10-26T20:02:22.9918829Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:22.9919659Z [INFO] <<< pmd:3.26.0:check (pmd) < :pmd @ ledger <<<
+build	UNKNOWN STEP	2026-10-26T20:02:22.9920326Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:22.9920697Z [INFO] 
+build	UNKNOWN STEP	2026-10-26T20:02:22.9921092Z [INFO] --- pmd:3.26.0:check (pmd) @ ledger ---
+build	UNKNOWN STEP	2026-10-26T20:02:22.9952770Z [INFO] ------------------------------------------------------------------------
+build	UNKNOWN STEP	2026-10-26T20:02:22.9973167Z [INFO] BUILD SUCCESS
+build	UNKNOWN STEP	2026-10-26T20:02:22.9983227Z [INFO] ------------------------------------------------------------------------
+build	UNKNOWN STEP	2026-10-26T20:02:22.9993309Z [INFO] Total time:  37.344 s
+build	UNKNOWN STEP	2026-10-26T20:02:22.9994101Z [INFO] Finished at: 2026-10-26T20:02:22Z
+build	UNKNOWN STEP	2026-10-26T20:02:22.9994961Z [INFO] ------------------------------------------------------------------------
+build	UNKNOWN STEP	2026-10-26T20:02:23.0436854Z ##[group]Run actions/upload-artifact@v4
+build	UNKNOWN STEP	2026-10-26T20:02:23.0437169Z with:
+build	UNKNOWN STEP	2026-10-26T20:02:23.0437373Z   name: jacoco-report
+build	UNKNOWN STEP	2026-10-26T20:02:23.0437609Z   path: target/site/jacoco
+build	UNKNOWN STEP	2026-10-26T20:02:23.0437860Z   if-no-files-found: warn
+build	UNKNOWN STEP	2026-10-26T20:02:23.0438107Z   compression-level: 6
+build	UNKNOWN STEP	2026-10-26T20:02:23.0438331Z   overwrite: false
+build	UNKNOWN STEP	2026-10-26T20:02:23.0438554Z   include-hidden-files: false
+build	UNKNOWN STEP	2026-10-26T20:02:23.0438794Z env:
+build	UNKNOWN STEP	2026-10-26T20:02:23.0439107Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+build	UNKNOWN STEP	2026-10-26T20:02:23.0439618Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+build	UNKNOWN STEP	2026-10-26T20:02:23.0440013Z ##[endgroup]
+build	UNKNOWN STEP	2026-10-26T20:02:23.2088903Z (node:2743) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	UNKNOWN STEP	2026-10-26T20:02:23.2089811Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	UNKNOWN STEP	2026-10-26T20:02:23.2463025Z With the provided path, there will be 159 files uploaded
+build	UNKNOWN STEP	2026-10-26T20:02:23.2469129Z Artifact name is valid!
+build	UNKNOWN STEP	2026-10-26T20:02:23.2469735Z Root directory input is valid!
+build	UNKNOWN STEP	2026-10-26T20:02:23.6239953Z Beginning upload of artifact content to blob storage
+build	UNKNOWN STEP	2026-10-26T20:02:23.8294534Z (node:2743) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build	UNKNOWN STEP	2026-10-26T20:02:24.4055712Z Uploaded bytes 432545
+build	UNKNOWN STEP	2026-10-26T20:02:24.4807623Z Finished uploading artifact content to blob storage!
+build	UNKNOWN STEP	2026-10-26T20:02:24.4809051Z SHA256 digest of uploaded artifact zip is a39f179ca47c38d2b83985fbf297afa2e74a3c2e0c01f723d3ba585a505032ab
+build	UNKNOWN STEP	2026-10-26T20:02:24.4810266Z Finalizing artifact upload
+build	UNKNOWN STEP	2026-10-26T20:02:25.0090267Z Artifact jacoco-report.zip successfully finalized. Artifact ID 12685710024
+build	UNKNOWN STEP	2026-10-26T20:02:25.0091424Z Artifact jacoco-report has been successfully uploaded! Final size is 432545 bytes. Artifact ID is 12685710024
+build	UNKNOWN STEP	2026-10-26T20:02:25.0098661Z Artifact download URL: https://github.com/allisoncui/mangomango/actions/runs/40391955467/artifacts/12685710024
+build	UNKNOWN STEP	2026-10-26T20:02:25.0322018Z Post job cleanup.
+build	UNKNOWN STEP	2026-10-26T20:02:25.1691910Z (node:2755) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	UNKNOWN STEP	2026-10-26T20:02:25.1693546Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	UNKNOWN STEP	2026-10-26T20:02:25.1699991Z Cache hit occurred on the primary key setup-java-Linux-x64-maven-bf53434e12810a8bfa096e0bc471c12cd3684f2b735910c67c3f11ea3d7300f0, not saving cache.
+build	UNKNOWN STEP	2026-10-26T20:02:25.1891915Z Post job cleanup.
+build	UNKNOWN STEP	2026-10-26T20:02:25.2874991Z [command]/usr/bin/git version
+build	UNKNOWN STEP	2026-10-26T20:02:25.2915562Z git version 2.55.0
+build	UNKNOWN STEP	2026-10-26T20:02:25.2960324Z Temporarily overriding HOME='/home/runner/work/_temp/1f9223ce-c909-4315-b902-0077009ea117' before making global git config changes
+build	UNKNOWN STEP	2026-10-26T20:02:25.2961966Z Adding repository directory to the temporary git global config as a safe directory
+build	UNKNOWN STEP	2026-10-26T20:02:25.2967269Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mangomango/mangomango
+build	UNKNOWN STEP	2026-10-26T20:02:25.3011544Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	UNKNOWN STEP	2026-10-26T20:02:25.3055951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	UNKNOWN STEP	2026-10-26T20:02:25.3317466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	UNKNOWN STEP	2026-10-26T20:02:25.3346969Z http.https://github.com/.extraheader
+build	UNKNOWN STEP	2026-10-26T20:02:25.3382751Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	UNKNOWN STEP	2026-10-26T20:02:25.3429090Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	UNKNOWN STEP	2026-10-26T20:02:25.3693461Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	UNKNOWN STEP	2026-10-26T20:02:25.3730899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	UNKNOWN STEP	2026-10-26T20:02:25.4141793Z Cleaning up orphan processes
+build	UNKNOWN STEP	2026-10-26T20:02:25.4537913Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

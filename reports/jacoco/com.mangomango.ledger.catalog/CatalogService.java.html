@@ -37,8 +37,8 @@ public class CatalogService {
 <span class="fc" id="L37">      throw new ForbiddenException(&quot;Only administrator clients can write to the catalog&quot;);</span>
     }
 <span class="fc" id="L39">    ModelKey key = ModelKey.of(request.provider(), request.modelId());</span>
-<span class="pc bpc" id="L40" title="2 of 4 branches missed.">    if (key.provider().isEmpty() || key.modelId().isEmpty()) {</span>
-<span class="nc" id="L41">      throw new ValidationException(&quot;provider and modelId must not be blank&quot;);</span>
+<span class="pc bpc" id="L40" title="1 of 4 branches missed.">    if (key.provider().isEmpty() || key.modelId().isEmpty()) {</span>
+<span class="fc" id="L41">      throw new ValidationException(&quot;provider and modelId must not be blank&quot;);</span>
     }
 <span class="fc" id="L43">    int nextVersion =</span>
         repository
@@ -89,8 +89,8 @@ public class CatalogService {
   @Transactional(readOnly = true)
   public Optional&lt;ModelPrice&gt; currentOrLatest(ModelKey key) {
 <span class="fc" id="L91">    return priceAt(key, clock.instant())</span>
-<span class="pc" id="L92">        .or(() -&gt; repository.findTopByProviderAndModelIdOrderByVersionDesc(</span>
-<span class="nc" id="L93">            key.provider(), key.modelId()));</span>
+<span class="fc" id="L92">        .or(() -&gt; repository.findTopByProviderAndModelIdOrderByVersionDesc(</span>
+<span class="fc" id="L93">            key.provider(), key.modelId()));</span>
   }
 
   /** Returns the currently active version of every model that has one. */
@@ -122,4 +122,4 @@ public class CatalogService {
 <span class="fc" id="L122">    return versions;</span>
   }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
