@@ -367,12 +367,17 @@ Separate programs that use the service over HTTP. Each is built on its own.
 | Client | Directory | What it does |
 |---|---|---|
 | Usage reporter (CLI) | [`clients/usage-cli`](clients/usage-cli) | Read-only. Prints a month of recorded tokens, cost and cost per model (operation 2), the client's budget rules and spending (operation 4), and cheaper models for the same calls (operation 6). |
-| Cost-controlled agent | *not built yet* | Calls operation 3 before each LLM call and operation 1 after, and downgrades or falls back when a budget is breached. |
+| Cost-controlled agent | *omitted (see below)* | Calls operation 3 before each LLM call and operation 1 after, and downgrades or falls back when a budget is breached. |
 
 ```bash
 cd clients/usage-cli && mvn verify
 java -jar target/usage-cli.jar --client-id acme --month 2026-10 --project chatbot
 ```
+
+### Scope notes vs. T1 proposal
+
+- **Single standalone client (`usage-cli`) instead of a live-LLM agent (`T1` Part 3):** All six proposed service operations (`T1` Part 2) are implemented, and [`clients/usage-cli`](clients/usage-cli) was expanded to consume three of them (`GET /api/v1/usage/metrics`, `GET /api/v1/budgets`, and `POST /api/v1/savings/analysis`) over HTTP with zero service coupling. We intentionally omitted the second customer-support chatbot client so the repository's demo client remains deterministic and runnable without external LLM provider API keys or paid provider billing credentials, matching the ledger's own design of never calling AI providers. The service endpoints an agent would drive—Operation 3 recommendations with budget-pressure weighting, Operation 1 usage logging with threshold-breach flags, and Operation 4 budget alerts—are implemented and verified in the service API and integration test suites.
+- **Automated REST Assured + E2E checklist instead of Postman (`T1` Part 4):** Rather than maintaining a separate static Postman export, network API verification runs automatically in CI via [`LedgerApiTest`](src/test/java/com/mangomango/ledger/LedgerApiTest.java) and [`LedgerApiPostgresTest`](src/test/java/com/mangomango/ledger/LedgerApiPostgresTest.java), paired with the repeatable HTTP/CLI smoke script in [`docs/e2e-checklist.md`](docs/e2e-checklist.md).
 
 ### Multiple client instances
 
