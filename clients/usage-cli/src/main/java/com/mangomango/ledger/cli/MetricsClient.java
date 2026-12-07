@@ -35,7 +35,10 @@ public class MetricsClient {
 
   private static final Duration TIMEOUT = Duration.ofSeconds(20);
 
-  private final HttpClient http = HttpClient.newHttpClient();
+  // HTTP/1.1: over plain http the default HTTP/2 client sends an h2c Upgrade header, which the
+  // Cloud Run proxy (gcloud run services proxy) rejects with HTTP 500.
+  private final HttpClient http =
+      HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
   private final ObjectMapper mapper =
       new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 
