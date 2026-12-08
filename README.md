@@ -84,6 +84,38 @@ seconds while Spring Boot and Cloud SQL initialize; send one warm-up request bef
 `usage-cli` (which has a 20-second timeout). Cloud Run IAM controls who can invoke the service;
 `X-Client-Id` labels usage and is not authentication.
 
+#### Quick start for the mentor
+
+Prerequisites: the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), Java 21 and
+Maven. Your Google account already has access.
+
+1. Sign in, then start the proxy and leave it running (Terminal 1). The first run asks to install
+   the `cloud-run-proxy` component; if it then reports `cloud-run-proxy binary not installed`, run
+   the same command again.
+
+   ```bash
+   gcloud auth login
+   gcloud run services proxy mangomango-ledger --project mangomango-516720 --region us-east1 --port 8080
+   ```
+
+2. In Terminal 2, warm up the service (the first request can take ~12 seconds) and log one call:
+
+   ```bash
+   curl -s http://localhost:8080/api/v1/catalog | head -c 200
+   curl -s -X POST http://localhost:8080/api/v1/usage -H "Content-Type: application/json" \
+     -H "X-Client-Id: mentor-demo" \
+     -d '{"provider":"openai","modelId":"gpt-4o","inputTokens":1000,"outputTokens":200,"requestTimestamp":"2026-12-07T15:00:00Z","latencyMs":850,"status":"SUCCESS","idempotencyKey":"mentor-demo-1"}'
+   ```
+
+3. Build and run the client; the report shows totals, cost by model, budgets and savings:
+
+   ```bash
+   (cd clients/usage-cli && mvn -q clean package -DskipTests)
+   java -jar clients/usage-cli/target/usage-cli.jar --client-id mentor-demo --base-url http://localhost:8080
+   ```
+
+For a fuller walkthrough of every operation, follow [`docs/e2e-checklist.md`](docs/e2e-checklist.md).
+
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
