@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsageService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-ledger</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.usage</a> &gt; <span class="el_source">UsageService.java</span></div><h1>UsageService.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.usage;
+
+import com.mangomango.ledger.budget.BudgetService;
+import com.mangomango.ledger.budget.BudgetStatus;
+import com.mangomango.ledger.catalog.CatalogService;
+import com.mangomango.ledger.catalog.CostCalculator;
+import com.mangomango.ledger.catalog.ModelKey;
+import com.mangomango.ledger.catalog.ModelPrice;
+import com.mangomango.ledger.common.ConflictException;
+import com.mangomango.ledger.common.ValidationException;
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Operation 1: Log Token Usage. */
+@Service
+public class UsageService {
+
+  /** How far in the future a request timestamp may be, to tolerate client clock skew. */
+<span class="fc" id="L28">  private static final Duration MAX_CLOCK_SKEW = Duration.ofMinutes(5);</span>
+
+  private final UsageEventRepository repository;
+  private final CatalogService catalogService;
+  private final BudgetService budgetService;
+  private final Clock clock;
+
+  /** Creates the service. */
+  public UsageService(
+      UsageEventRepository repository,
+      CatalogService catalogService,
+      BudgetService budgetService,
+<span class="fc" id="L40">      Clock clock) {</span>
+<span class="fc" id="L41">    this.repository = repository;</span>
+<span class="fc" id="L42">    this.catalogService = catalogService;</span>
+<span class="fc" id="L43">    this.budgetService = budgetService;</span>
+<span class="fc" id="L44">    this.clock = clock;</span>
+<span class="fc" id="L45">  }</span>
+
+  /**
+   * Prices and records one call, or returns the original record if the idempotency key was
+   * already used by this client for the same call.
+   *
+   * &lt;p&gt;Idempotency keys are scoped to {@code clientId} alone, so a replay is recognised whichever
+   * instance of the client re-sends it. The replayed response keeps the instance that first
+   * reported the call; {@code clientInstance} is attribution for new records, never part of the
+   * key.
+   *
+   * @param clientInstance which running instance of the client reported this call, or null
+   * @throws ConflictException if the idempotency key was already used for a different call
+   */
+  @Transactional
+  public LogUsageResponse log(
+      String clientId, String clientInstance, LogUsageRequest request) {
+<span class="fc" id="L62">    Instant requestTimestamp = toDatabasePrecision(request.requestTimestamp());</span>
+<span class="fc" id="L63">    Optional&lt;UsageEvent&gt; existing =</span>
+<span class="fc" id="L64">        repository.findByClientIdAndIdempotencyKey(clientId, request.idempotencyKey());</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">    if (existing.isPresent()) {</span>
+<span class="fc" id="L66">      UsageEvent original = existing.get();</span>
+      // A reused key with different billable fields is a client bug, not a retry; replaying
+      // the original would silently drop the new call.
+<span class="fc bfc" id="L69" title="All 2 branches covered.">      if (!describesSameCall(original, request, requestTimestamp)) {</span>
+<span class="fc" id="L70">        throw new ConflictException(&quot;idempotencyKey '&quot; + request.idempotencyKey()</span>
+            + &quot;' was already used for a different call&quot;);
+      }
+<span class="fc" id="L73">      return response(original, true, budgetService.statusesFor(original));</span>
+    }
+
+<span class="fc" id="L76">    long cached = cachedTokens(request);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">    if (cached &gt; request.inputTokens()) {</span>
+<span class="fc" id="L78">      throw new ValidationException(&quot;cachedInputTokens cannot exceed inputTokens&quot;);</span>
+    }
+<span class="fc" id="L80">    Instant now = clock.instant();</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">    if (requestTimestamp.isAfter(now.plus(MAX_CLOCK_SKEW))) {</span>
+<span class="fc" id="L82">      throw new ValidationException(&quot;requestTimestamp is in the future&quot;);</span>
+    }
+<span class="fc" id="L84">    ModelKey key = ModelKey.of(request.provider(), request.modelId());</span>
+<span class="fc" id="L85">    ModelPrice price = catalogService.requirePriceAt(key, requestTimestamp);</span>
+<span class="fc" id="L86">    BigDecimal cost =</span>
+<span class="fc" id="L87">        CostCalculator.cost(price, request.inputTokens(), cached, request.outputTokens());</span>
+<span class="fc" id="L88">    String project = blankToNull(request.projectTag());</span>
+
+<span class="fc" id="L90">    UsageEvent event =</span>
+<span class="fc" id="L91">        repository.save(</span>
+            new UsageEvent(
+                clientId,
+                clientInstance,
+<span class="fc" id="L95">                request.idempotencyKey(),</span>
+<span class="fc" id="L96">                key.provider(),</span>
+<span class="fc" id="L97">                key.modelId(),</span>
+<span class="fc" id="L98">                request.inputTokens(),</span>
+<span class="fc" id="L99">                request.outputTokens(),</span>
+                cached,
+                cost,
+<span class="fc" id="L102">                price.getVersion(),</span>
+                requestTimestamp,
+<span class="fc" id="L104">                request.latencyMs(),</span>
+<span class="fc" id="L105">                request.status(),</span>
+                project,
+                now));
+<span class="fc" id="L108">    repository.flush();</span>
+<span class="fc" id="L109">    return response(event, false, budgetService.evaluateAfterUsage(event));</span>
+  }
+
+  private static LogUsageResponse response(
+      UsageEvent event, boolean replayed, List&lt;BudgetStatus&gt; budgets) {
+<span class="fc" id="L114">    return new LogUsageResponse(</span>
+<span class="fc" id="L115">        event.getId(),</span>
+        replayed,
+<span class="fc" id="L117">        event.getCost(),</span>
+<span class="fc" id="L118">        event.getPricingVersion(),</span>
+        budgets,
+<span class="fc" id="L120">        budgets.stream().anyMatch(BudgetStatus::anyThresholdCrossed),</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        budgets.stream().anyMatch(b -&gt; !b.newlyCrossedThresholds().isEmpty()));</span>
+  }
+
+  /**
+   * True when a retried request reports the same call as the stored record. Only the fields that
+   * determine cost are compared; latency, status and project tag may legitimately differ when a
+   * client re-sends a report.
+   */
+  private static boolean describesSameCall(
+      UsageEvent event, LogUsageRequest request, Instant requestTimestamp) {
+<span class="fc" id="L131">    ModelKey key = ModelKey.of(request.provider(), request.modelId());</span>
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">    return event.getProvider().equals(key.provider())</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        &amp;&amp; event.getModelId().equals(key.modelId())</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        &amp;&amp; event.getInputTokens() == request.inputTokens()</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">        &amp;&amp; event.getOutputTokens() == request.outputTokens()</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        &amp;&amp; event.getCachedInputTokens() == cachedTokens(request)</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">        &amp;&amp; event.getRequestTimestamp().equals(requestTimestamp);</span>
+  }
+
+  private static Instant toDatabasePrecision(Instant timestamp) {
+<span class="fc" id="L141">    Instant truncated = timestamp.truncatedTo(ChronoUnit.MICROS);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">    if (timestamp.getNano() % 1_000 &gt;= 500</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">        &amp;&amp; !truncated.equals(Instant.MAX.truncatedTo(ChronoUnit.MICROS))) {</span>
+<span class="fc" id="L144">      return truncated.plusNanos(1_000);</span>
+    }
+<span class="fc" id="L146">    return truncated;</span>
+  }
+
+  private static long cachedTokens(LogUsageRequest request) {
+<span class="fc bfc" id="L150" title="All 2 branches covered.">    return request.cachedInputTokens() == null ? 0 : request.cachedInputTokens();</span>
+  }
+
+  private static String blankToNull(String value) {
+<span class="fc bfc" id="L154" title="All 4 branches covered.">    return value == null || value.isBlank() ? null : value.trim();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

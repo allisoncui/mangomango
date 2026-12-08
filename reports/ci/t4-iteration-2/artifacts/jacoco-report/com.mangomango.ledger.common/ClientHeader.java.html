@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientHeader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-ledger</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.common</a> &gt; <span class="el_source">ClientHeader.java</span></div><h1>ClientHeader.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.common;
+
+/** Constants and checks for identifying the calling client program. */
+public final class ClientHeader {
+
+  /** Header every request carries to identify the calling client. */
+  public static final String NAME = &quot;X-Client-Id&quot;;
+
+  /**
+   * Longest accepted client ID. It matches the width of the {@code client_id} columns, so an
+   * over-long ID is refused here rather than by the database.
+   */
+  public static final int MAX_LENGTH = 255;
+
+  /**
+   * Optional header naming which running instance of a client sent the request, so several copies
+   * of one client program on different machines can be told apart.
+   */
+  public static final String INSTANCE_NAME = &quot;X-Client-Instance&quot;;
+
+  /** Longest accepted instance name, matching the limit on {@code projectTag}. */
+  public static final int MAX_INSTANCE_LENGTH = 100;
+
+  private ClientHeader() {}
+
+  /**
+   * Returns the client ID with surrounding whitespace removed, so {@code &quot; demo &quot;} and
+   * {@code &quot;demo&quot;} are the same client.
+   *
+   * @throws ValidationException if the header value is null, blank, or longer than
+   *     {@link #MAX_LENGTH} characters
+   */
+  public static String require(String clientId) {
+<span class="fc bfc" id="L36" title="All 4 branches covered.">    if (clientId == null || clientId.isBlank()) {</span>
+<span class="fc" id="L37">      throw new ValidationException(NAME + &quot; header must not be blank&quot;);</span>
+    }
+<span class="fc" id="L39">    String trimmed = clientId.trim();</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">    if (trimmed.length() &gt; MAX_LENGTH) {</span>
+<span class="fc" id="L41">      throw new ValidationException(</span>
+          NAME + &quot; header must be at most &quot; + MAX_LENGTH + &quot; characters&quot;);
+    }
+<span class="fc" id="L44">    return trimmed;</span>
+  }
+
+  /**
+   * Returns the trimmed instance name, or null when the header is absent or blank. The header is
+   * optional: a client that does not report an instance still has its usage recorded, just without
+   * instance attribution.
+   *
+   * @throws ValidationException if the trimmed value is longer than {@link #MAX_INSTANCE_LENGTH}
+   */
+  public static String optionalInstance(String clientInstance) {
+<span class="fc bfc" id="L55" title="All 4 branches covered.">    if (clientInstance == null || clientInstance.isBlank()) {</span>
+<span class="fc" id="L56">      return null;</span>
+    }
+<span class="fc" id="L58">    String trimmed = clientInstance.trim();</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">    if (trimmed.length() &gt; MAX_INSTANCE_LENGTH) {</span>
+<span class="fc" id="L60">      throw new ValidationException(</span>
+          INSTANCE_NAME + &quot; header must be at most &quot; + MAX_INSTANCE_LENGTH + &quot; characters&quot;);
+    }
+<span class="fc" id="L63">    return trimmed;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
