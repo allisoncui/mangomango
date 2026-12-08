@@ -87,9 +87,9 @@ Totals
 
 Cost by model
   MODEL                          REQUESTS       TOKENS         COST
-  anthropic/claude-sonnet-4             2       28,000      $0.1416
+  anthropic/claude-sonnet-4-6           2       28,000      $0.1416
   openai/gpt-4o                         2       35,300      $0.1205
-  google/gemini-2.0-flash               1       35,200      $0.0051
+  anthropic/claude-haiku-4-5            1       35,200      $0.0051
 
 Budgets (current period of each rule)
   RULE                         PERIOD          SPENT        LIMIT    USED
@@ -100,7 +100,7 @@ Savings opportunities (same calls, re-priced on other catalog models)
   requests     5
   actual cost  $0.2672
   MODEL                          WOULD COST        SAVES  SAVES %
-  google/gemini-2.0-flash           $0.0143      $0.2529    94.7%
+  anthropic/claude-haiku-4-5        $0.0143      $0.2529    94.7%
   openai/gpt-4o-mini                $0.0217      $0.2455    91.9%
 ```
 

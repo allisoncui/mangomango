@@ -18,6 +18,7 @@ import java.time.Instant;
  * @param contextWindow maximum tokens per request
  * @param capabilityTier 1 (basic) to 5 (frontier)
  * @param effectiveDate when this version starts applying
+ * @param retiredAt when the provider retired the model, or null while it is current
  */
 public record CatalogEntryResponse(
     Long entryId,
@@ -29,7 +30,8 @@ public record CatalogEntryResponse(
     BigDecimal cachedInputPricePerMillion,
     int contextWindow,
     int capabilityTier,
-    Instant effectiveDate) {
+    Instant effectiveDate,
+    Instant retiredAt) {
 
   /** Converts an entity to its response form. */
   public static CatalogEntryResponse from(ModelPrice p) {
@@ -43,6 +45,7 @@ public record CatalogEntryResponse(
         p.getCachedInputPricePerMillion(),
         p.getContextWindow(),
         p.getCapabilityTier(),
-        p.getEffectiveFrom());
+        p.getEffectiveFrom(),
+        p.getRetiredAt());
   }
 }

@@ -93,6 +93,10 @@ public class SavingsService {
         continue;
       }
       ModelPrice price = current.get();
+      if (catalogService.isRetiredNow(price)) {
+        excluded.add(new SavingsResponse.Excluded(alt.provider(), alt.modelId(), "retired"));
+        continue;
+      }
       if (price.getContextWindow() < largest) {
         excluded.add(new SavingsResponse.Excluded(alt.provider(), alt.modelId(),
             "context window " + price.getContextWindow() + " < largest request " + largest));
