@@ -1,0 +1,46 @@
+# Generated using Claude Code.
+
+ITERATION 2 DEMO - MENTOR DRIVE
+Needs: a Google account granted roles/run.invoker and roles/run.viewer on mangomango-ledger,
+the gcloud CLI, Java 21, and usage-cli.jar (from our GitHub release, or build with Maven).
+
+1. Sign in
+gcloud auth login
+
+2. Terminal 1 - start the proxy and leave it running
+   (answer Y if asked to install cloud-run-proxy, then run it again)
+gcloud run services proxy mangomango-ledger --project mangomango-516720 --region us-east1 --port 8080
+
+3. Terminal 2 - warm up (first call can take ~12 s)
+curl http://localhost:8080/api/v1/catalog
+
+4. Set your own client and instance names, and the path to usage-cli.jar
+export LEDGER=http://localhost:8080 CLIENT=mentor-test INSTANCE=mentor-laptop
+export JAR=clients/usage-cli/target/usage-cli.jar      # or wherever you saved usage-cli.jar
+cli() { java -jar "$JAR" --base-url "$LEDGER" --client-id "$CLIENT" "$@"; }
+report() {
+  KEY="$INSTANCE-$(date +%s)"; NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  curl -s -X POST "$LEDGER/api/v1/usage" -H "X-Client-Id: $CLIENT" -H "X-Client-Instance: $INSTANCE" \
+    -H 'Content-Type: application/json' -d "{\"provider\":\"${PROVIDER:-openai}\",\"modelId\":\"${MODEL:-gpt-4o}\",
+    \"inputTokens\":${IN:-10000},\"cachedInputTokens\":${CACHED:-4000},\"outputTokens\":${OUT:-2000},
+    \"idempotencyKey\":\"$KEY\",\"requestTimestamp\":\"$NOW\",\"latencyMs\":850,\"status\":\"SUCCESS\",
+    \"projectTag\":\"${PROJECT:-demo}\"}"; echo
+}
+
+5. Report a call and read it back
+report
+cli
+
+6. Try your own inputs (pick provider/model pairs from the catalog in step 3)
+PROVIDER=google MODEL=gemini-2.5-pro IN=50000 CACHED=0 OUT=8000 report
+PROJECT=other report
+cli --project other
+cli --instance "$INSTANCE"
+cli --month 2026-11
+curl -s -X POST "$LEDGER/api/v1/budgets" -H "X-Client-Id: $CLIENT" -H 'Content-Type: application/json' \
+  -d '{"scope":"CLIENT","period":"MONTHLY","limitAmount":1.00,"thresholds":[50,80,100]}'; echo
+cli
+
+Fallback if the proxy will not start (no Java client, curl only):
+curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
+  https://mangomango-ledger-421064442050.us-east1.run.app/api/v1/catalog

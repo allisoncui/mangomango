@@ -1,0 +1,33 @@
+# Generated using Claude Code.
+
+ITERATION 2 DEMO - SETUP (Host A and Host B, before the call)
+Run from the repository root, macOS/Linux (bash or zsh). Do all of this before the meeting.
+
+--- Once per laptop -----------------------------------------------------------
+git checkout main && git pull
+gcloud auth login
+gcloud components install cloud-run-proxy      # or answer Y when the proxy command asks
+(cd clients/usage-cli && mvn -B -q package -DskipTests)
+
+--- Terminal 1 (leave running) ------------------------------------------------
+gcloud run services proxy mangomango-ledger --project mangomango-516720 --region us-east1 --port 8080
+
+--- Terminal 2 ----------------------------------------------------------------
+# Same CLIENT on both hosts. Change it after every rehearsal (demo-1210b, demo-1210c, ...).
+# Host A: INSTANCE=host-a    Host B: INSTANCE=host-b
+export LEDGER=http://localhost:8080 CLIENT=demo-1210 INSTANCE=host-a
+export KEY="$INSTANCE-$(date +%s)" NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+cli() { java -jar clients/usage-cli/target/usage-cli.jar --base-url "$LEDGER" --client-id "$CLIENT" "$@"; }
+
+report() {
+  curl -s -X POST "$LEDGER/api/v1/usage" -H "X-Client-Id: $CLIENT" -H "X-Client-Instance: $INSTANCE" \
+    -H 'Content-Type: application/json' -d "{\"provider\":\"openai\",\"modelId\":\"gpt-4o\",
+    \"inputTokens\":10000,\"cachedInputTokens\":4000,\"outputTokens\":2000,\"idempotencyKey\":\"$KEY\",
+    \"requestTimestamp\":\"$NOW\",\"latencyMs\":850,\"status\":\"SUCCESS\",\"projectTag\":\"demo\"}"; echo
+}
+
+# Warm-up, 5 minutes before (cold start ~12 s). Expect 200, Server: Google Frontend.
+curl -i "$LEDGER/api/v1/catalog"
+
+# Do NOT run report or cli before the live demo with this CLIENT, or the totals will be off.

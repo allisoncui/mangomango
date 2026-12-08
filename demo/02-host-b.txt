@@ -1,0 +1,20 @@
+# Generated using Claude Code.
+
+ITERATION 2 DEMO - HOST B (INSTANCE=host-b)
+Setup from 00-setup-both-hosts.txt must already be done in this terminal, with INSTANCE=host-b.
+
+[B3] 1:40  Report one call - press Enter on the Narrator's count, same moment as A3
+report
+# Expect: cost 0.04. Whoever lands second shows budget 80% and newlyCrossedThresholds [50, 80].
+
+[B4] 2:30  Read the whole client, same moment as A4
+cli
+# Expect: 2 requests, $0.0800, instance (all), budget 80%, savings section.
+
+[B5] 3:30  Read only this instance, same moment as A5
+cli --instance "$INSTANCE"
+# Expect: 1 request, $0.0400, "instance host-b".
+
+[B3 again] 4:10  Retry the same call (same KEY, do not re-export anything)
+report
+# Expect: replayed true, same recordId. Then Host A reruns cli: still 2 requests.

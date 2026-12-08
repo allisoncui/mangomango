@@ -1,0 +1,33 @@
+# Generated using Claude Code.
+
+ITERATION 2 DEMO - HOST A (INSTANCE=host-a)
+Setup from 00-setup-both-hosts.txt must already be done in this terminal.
+
+[A1] 0:40  Show the cloud service
+curl -i "$LEDGER/api/v1/catalog"
+# Expect: HTTP 200, Server: Google Frontend, six models.
+# Then call the real Cloud Run address directly, no proxy (same catalog comes back).
+# The service is private, so a browser on this URL shows 403; the token below is our Google sign-in.
+curl -s -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
+  https://mangomango-ledger-421064442050.us-east1.run.app/api/v1/catalog | head -c 300; echo
+
+[A2] 1:10  Create a $0.10 monthly budget for the client
+curl -s -X POST "$LEDGER/api/v1/budgets" -H "X-Client-Id: $CLIENT" -H 'Content-Type: application/json' \
+  -d '{"scope":"CLIENT","period":"MONTHLY","limitAmount":0.10,"thresholds":[50,80,100]}'; echo
+# Expect: currentSpend 0
+
+[A3] 1:40  Report one call - press Enter on the Narrator's count, same moment as B3
+report
+# Expect: cost 0.04. Whoever lands second shows budget 80% and newlyCrossedThresholds [50, 80].
+
+[A4] 2:30  Read the whole client, same moment as B4
+cli
+# Expect: 2 requests, $0.0800, instance (all), budget 80%, savings section.
+
+[A5] 3:30  Read only this instance, same moment as B5
+cli --instance "$INSTANCE"
+# Expect: 1 request, $0.0400, "instance host-a". Savings note: --instance not applied there.
+
+[A4 again] 4:10  After Host B repeats B3
+cli
+# Expect: still 2 requests, $0.0800 (the retry was not counted).
