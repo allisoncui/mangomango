@@ -1,0 +1,13 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+mangomango-usage-cli,com.mangomango.ledger.cli,CliException,0,4,0,0,0,2,0,1,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,UsageSummaryDto,0,15,0,2,0,3,0,2,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,SavingsDto,4,25,2,2,0,4,2,1,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,UsageReportCli,15,101,1,5,4,30,2,6,1,4
+mangomango-usage-cli,com.mangomango.ledger.cli,SavingsDto.Alternative,0,18,0,0,0,1,0,1,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,UsageSummaryDto.Stats,0,30,0,0,0,1,0,1,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,BudgetDto,4,47,2,4,0,5,2,3,0,2
+mangomango-usage-cli,com.mangomango.ledger.cli,MonthRange,0,48,0,0,0,8,0,4,0,4
+mangomango-usage-cli,com.mangomango.ledger.cli,CliOptions,0,160,2,22,0,25,2,17,0,5
+mangomango-usage-cli,com.mangomango.ledger.cli,UsageSummaryDto.ModelCost,0,18,0,0,0,1,0,1,0,1
+mangomango-usage-cli,com.mangomango.ledger.cli,ReportFormatter,6,593,5,31,0,80,5,25,0,12
+mangomango-usage-cli,com.mangomango.ledger.cli,MetricsClient,14,270,5,15,3,56,5,17,0,12

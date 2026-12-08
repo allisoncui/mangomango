@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsageSummaryDto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">UsageSummaryDto.java</span></div><h1>UsageSummaryDto.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * The part of the service's usage-metrics response this client prints. Everything else in the
+ * response is ignored.
+ *
+ * @param totals statistics across every matching call
+ * @param costBreakdown cost per provider and model, most expensive first
+ */
+public record UsageSummaryDto(Stats totals, List&lt;ModelCost&gt; costBreakdown) {
+
+  /** Replaces an absent breakdown with an empty one so callers never have to null-check. */
+<span class="fc" id="L18">  public UsageSummaryDto {</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">    costBreakdown = costBreakdown == null ? List.of() : costBreakdown;</span>
+<span class="fc" id="L20">  }</span>
+
+  /**
+   * Aggregate statistics over a set of calls.
+   *
+   * @param requestCount number of calls
+   * @param inputTokens total input tokens
+   * @param outputTokens total output tokens
+   * @param cachedInputTokens total cached input tokens
+   * @param totalTokens input plus output tokens
+   * @param totalCost total dollar cost
+   * @param errorRate fraction of calls that failed, 0 to 1
+   * @param averageLatencyMs mean latency, or null when there are no calls
+   * @param p95LatencyMs 95th-percentile latency, or null when there are no calls
+   */
+<span class="fc" id="L35">  public record Stats(</span>
+      long requestCount,
+      long inputTokens,
+      long outputTokens,
+      long cachedInputTokens,
+      long totalTokens,
+      BigDecimal totalCost,
+      double errorRate,
+      Double averageLatencyMs,
+      Long p95LatencyMs) {}
+
+  /**
+   * Cost attributed to one model.
+   *
+   * @param provider provider name
+   * @param modelId model identifier
+   * @param requestCount number of calls
+   * @param totalTokens input plus output tokens
+   * @param totalCost dollar cost
+   */
+<span class="fc" id="L55">  public record ModelCost(</span>
+      String provider,
+      String modelId,
+      long requestCount,
+      long totalTokens,
+      BigDecimal totalCost) {}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

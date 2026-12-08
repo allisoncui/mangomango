@@ -177,6 +177,8 @@ SpotBugs):
 
 - [`reports/ci/t2-iteration-1/`](reports/ci/t2-iteration-1): the run for the first iteration's tagged release.
 - [`reports/ci/main-c7fb92b/`](reports/ci/main-c7fb92b): the run on `main` after PR #22.
+- [`reports/ci/t4-iteration-2/`](reports/ci/t4-iteration-2): the run for the second iteration's
+  tagged release (commit `1c06757`; the tag adds only this report).
 
 To save the run for a tagged release, after CI finishes on the tagged commit:
 

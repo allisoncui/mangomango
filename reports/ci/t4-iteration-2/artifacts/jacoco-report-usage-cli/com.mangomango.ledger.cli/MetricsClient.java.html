@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MetricsClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mangomango-usage-cli</a> &gt; <a href="index.source.html" class="el_package">com.mangomango.ledger.cli</a> &gt; <span class="el_source">MetricsClient.java</span></div><h1>MetricsClient.java</h1><pre class="source lang-java linenums">// Generated using Claude Code.
+
+package com.mangomango.ledger.cli;
+
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.List;
+
+/**
+ * Reads usage metrics, budget rules and a savings analysis from the ledger service. It never
+ * changes anything on the service: the savings analysis is a POST only because it takes a
+ * request body.
+ */
+<span class="fc" id="L25">public class MetricsClient {</span>
+
+  /** Path of the service's usage-metrics operation. */
+  public static final String PATH = &quot;/api/v1/usage/metrics&quot;;
+
+  /** Path of the service's budget-rules operation. */
+  public static final String BUDGETS_PATH = &quot;/api/v1/budgets&quot;;
+
+  /** Path of the service's savings-analysis operation. */
+  public static final String SAVINGS_PATH = &quot;/api/v1/savings/analysis&quot;;
+
+<span class="fc" id="L36">  private static final Duration TIMEOUT = Duration.ofSeconds(20);</span>
+
+  // HTTP/1.1: over plain http the default HTTP/2 client sends an h2c Upgrade header, which the
+  // Cloud Run proxy (gcloud run services proxy) rejects with HTTP 500.
+<span class="fc" id="L40">  private final HttpClient http =</span>
+<span class="fc" id="L41">      HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();</span>
+<span class="fc" id="L42">  private final ObjectMapper mapper =</span>
+<span class="fc" id="L43">      new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);</span>
+
+  /**
+   * Fetches the metrics described by {@code options}.
+   *
+   * @param options parsed command line
+   * @return the service's response
+   * @throws CliException when the service cannot be reached, refuses the request, or returns a
+   *     body this client cannot read
+   */
+  public UsageSummaryDto fetch(CliOptions options) {
+<span class="fc" id="L54">    URI uri = uri(options, PATH + metricsQuery(options));</span>
+<span class="fc" id="L55">    return read(send(options, request(options, uri).GET()), uri, UsageSummaryDto.class);</span>
+  }
+
+  /**
+   * Fetches every budget rule of the client, each with its spending in the current period.
+   *
+   * @param options parsed command line; only the base URL and client ID are used
+   * @return the rules, in the order the service lists them
+   * @throws CliException as {@link #fetch(CliOptions)} does
+   */
+  public List&lt;BudgetDto&gt; fetchBudgets(CliOptions options) {
+<span class="fc" id="L66">    URI uri = uri(options, BUDGETS_PATH);</span>
+<span class="fc" id="L67">    BudgetDto[] rules = read(send(options, request(options, uri).GET()), uri, BudgetDto[].class);</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">    return rules == null ? List.of() : List.of(rules);</span>
+  }
+
+  /**
+   * Asks the service what the month's calls would have cost under other catalog models.
+   *
+   * @param options parsed command line; the month and project filter are sent, the instance
+   *     filter is not, because the analysis does not support it
+   * @return the service's analysis
+   * @throws CliException as {@link #fetch(CliOptions)} does
+   */
+  public SavingsDto fetchSavings(CliOptions options) {
+<span class="fc" id="L80">    ObjectNode body =</span>
+        mapper
+<span class="fc" id="L82">            .createObjectNode()</span>
+<span class="fc" id="L83">            .put(&quot;start&quot;, options.range().start().toString())</span>
+<span class="fc" id="L84">            .put(&quot;end&quot;, options.range().end().toString());</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">    if (options.project() != null) {</span>
+<span class="fc" id="L86">      body.put(&quot;projectTag&quot;, options.project());</span>
+    }
+<span class="fc" id="L88">    URI uri = uri(options, SAVINGS_PATH);</span>
+<span class="fc" id="L89">    HttpRequest.Builder post =</span>
+<span class="fc" id="L90">        request(options, uri)</span>
+<span class="fc" id="L91">            .header(&quot;Content-Type&quot;, &quot;application/json&quot;)</span>
+<span class="fc" id="L92">            .POST(HttpRequest.BodyPublishers.ofString(body.toString()));</span>
+<span class="fc" id="L93">    return read(send(options, post), uri, SavingsDto.class);</span>
+  }
+
+  private static HttpRequest.Builder request(CliOptions options, URI uri) {
+<span class="fc" id="L97">    return HttpRequest.newBuilder(uri).header(&quot;X-Client-Id&quot;, options.clientId()).timeout(TIMEOUT);</span>
+  }
+
+  /** Sends the request and returns the body of a 2xx response. */
+  private String send(CliOptions options, HttpRequest.Builder request) {
+    HttpResponse&lt;String&gt; response;
+    try {
+<span class="fc" id="L104">      response = http.send(request.build(), HttpResponse.BodyHandlers.ofString());</span>
+<span class="fc" id="L105">    } catch (IOException | InterruptedException e) {</span>
+<span class="fc" id="L106">      throw new CliException(</span>
+<span class="fc" id="L107">          &quot;Could not reach the ledger service at &quot; + options.baseUrl() + &quot;: &quot; + e.getMessage());</span>
+<span class="fc" id="L108">    }</span>
+
+<span class="fc bfc" id="L110" title="All 2 branches covered.">    if (response.statusCode() / 100 != 2) {</span>
+<span class="fc" id="L111">      throw new CliException(</span>
+          &quot;The ledger service returned HTTP &quot;
+<span class="fc" id="L113">              + response.statusCode()</span>
+              + &quot;: &quot;
+<span class="fc" id="L115">              + errorMessage(response.body()));</span>
+    }
+<span class="fc" id="L117">    return response.body();</span>
+  }
+
+  private &lt;T&gt; T read(String body, URI uri, Class&lt;T&gt; type) {
+    try {
+<span class="fc" id="L122">      return mapper.readValue(body, type);</span>
+<span class="fc" id="L123">    } catch (IOException e) {</span>
+<span class="fc" id="L124">      throw new CliException(&quot;Could not read the response from &quot; + uri + &quot;: &quot; + e.getMessage());</span>
+    }
+  }
+
+  private static String metricsQuery(CliOptions options) {
+<span class="fc" id="L129">    StringBuilder query =</span>
+        new StringBuilder(&quot;?start=&quot;)
+<span class="fc" id="L131">            .append(encode(options.range().start().toString()))</span>
+<span class="fc" id="L132">            .append(&quot;&amp;end=&quot;)</span>
+<span class="fc" id="L133">            .append(encode(options.range().end().toString()));</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">    if (options.project() != null) {</span>
+<span class="fc" id="L135">      query.append(&quot;&amp;project=&quot;).append(encode(options.project()));</span>
+    }
+<span class="fc bfc" id="L137" title="All 2 branches covered.">    if (options.instance() != null) {</span>
+<span class="fc" id="L138">      query.append(&quot;&amp;instance=&quot;).append(encode(options.instance()));</span>
+    }
+<span class="fc" id="L140">    return query.toString();</span>
+  }
+
+  private static URI uri(CliOptions options, String pathAndQuery) {
+    try {
+<span class="fc" id="L145">      URI uri = new URI(options.baseUrl() + pathAndQuery);</span>
+<span class="pc bpc" id="L146" title="1 of 4 branches missed.">      if (uri.getScheme() == null || uri.getHost() == null) {</span>
+<span class="fc" id="L147">        throw new CliException(&quot;--base-url must be an absolute http(s) URL: &quot; + options.baseUrl());</span>
+      }
+<span class="fc" id="L149">      return uri;</span>
+<span class="nc" id="L150">    } catch (URISyntaxException e) {</span>
+<span class="nc" id="L151">      throw new CliException(&quot;--base-url is not a valid URL: &quot; + options.baseUrl());</span>
+    }
+  }
+
+  private static String encode(String value) {
+<span class="fc" id="L156">    return URLEncoder.encode(value, StandardCharsets.UTF_8);</span>
+  }
+
+  /** Returns the service's error message, or the raw body when it is not a JSON error. */
+  private String errorMessage(String body) {
+<span class="pc bpc" id="L161" title="2 of 4 branches missed.">    if (body == null || body.isBlank()) {</span>
+<span class="nc" id="L162">      return &quot;(no response body)&quot;;</span>
+    }
+    try {
+<span class="fc" id="L165">      JsonNode message = mapper.readTree(body).path(&quot;message&quot;);</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">      return message.isTextual() ? message.asText() : body.strip();</span>
+<span class="fc" id="L167">    } catch (IOException e) {</span>
+<span class="fc" id="L168">      return body.strip();</span>
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
