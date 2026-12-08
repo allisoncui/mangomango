@@ -76,7 +76,7 @@ class PostgresProfileIntegrationTest {
 
   @Test
   void sampleCatalogIsSeededIntoTheEmptyDatabase() {
-    assertThat(priceRepository.count()).isEqualTo(6);
+    assertThat(priceRepository.count()).isEqualTo(8);
   }
 
   @Test

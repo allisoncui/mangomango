@@ -172,15 +172,17 @@ class CatalogServiceClassTest {
   }
 
   @Test
-  void modelRetiringLaterStaysActiveUntilItsRetirementDate() {
+  void modelRetiringLaterStaysActiveUntilItsRetirementDateArrives() {
     service.addVersion("admin", new CatalogEntryRequest("openai", "gpt-4o",
         new BigDecimal("2.50"), BigDecimal.TEN, null, 128_000, 4, PAST, NEXT_MONTH));
 
     assertThat(service.activeModels()).extracting(ModelPrice::key).containsExactly(GPT);
 
+    // Retired from the retirement instant itself, not only after it.
     clock.set(NEXT_MONTH);
 
     assertThat(service.activeModels()).isEmpty();
+    assertThat(service.isRetiredNow(service.activeModel(GPT))).isTrue();
   }
 
   @Test

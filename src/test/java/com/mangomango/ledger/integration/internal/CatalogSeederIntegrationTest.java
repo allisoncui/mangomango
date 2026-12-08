@@ -46,7 +46,8 @@ class CatalogSeederIntegrationTest {
   void emptyCatalogIsSeededWhenTheApplicationStarts() {
     // The three retired sample models are stored but are not current.
     assertThat(catalogService.activeModels()).extracting(p -> p.key().toString())
-        .containsExactly("google/gemini-2.5-pro", "openai/gpt-4o", "openai/gpt-4o-mini");
+        .containsExactly("anthropic/claude-haiku-4-5", "anthropic/claude-sonnet-4-6",
+            "google/gemini-2.5-pro", "openai/gpt-4o", "openai/gpt-4o-mini");
     assertThat(catalogService.activeModel(ModelKey.of("anthropic", "claude-sonnet-4"))
         .getRetiredAt()).isEqualTo(Instant.parse("2026-06-15T00:00:00Z"));
     ModelPrice gpt = catalogService.activeModel(ModelKey.of("openai", "gpt-4o"));
@@ -58,7 +59,7 @@ class CatalogSeederIntegrationTest {
   void runningTheSeederAgainAddsNothing() {
     seeder.run(null);
 
-    assertThat(priceRepository.count()).isEqualTo(6);
+    assertThat(priceRepository.count()).isEqualTo(8);
   }
 
   @Test

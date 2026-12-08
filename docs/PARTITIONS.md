@@ -132,6 +132,10 @@ recommendations, savings, catalog writes): `ClientHeaderEndpointsApiTest`.
 | `currentOrLatest` | V12 | Version in effect | That version; latest not looked up | `CatalogServiceTest#currentOrLatestPrefersTheVersionInEffect` |
 | | V13 | Only future versions | Latest version | `CatalogServiceTest#currentOrLatestFallsBackToTheLatestVersionWhenNoneIsInEffectYet` |
 | | I6 | Unknown model | Empty | `CatalogServiceTest#currentOrLatestIsEmptyForAnUnknownModel` |
+| `addVersion` `retiredAt` | V14 | Absent | Current model, listed by `activeModels` | `CatalogServiceClassTest#activeModelsAreSortedByProviderThenModel` |
+| | V15 | Past | Left out of `activeModels`; `priceAt` and `activeModel` still return it | `CatalogServiceClassTest#retiredModelIsLeftOutOfActiveModelsButStillPricesUsage` |
+| | B1 | Equal to now | Retired (left out) | `CatalogServiceClassTest#modelRetiringLaterStaysActiveUntilItsRetirementDateArrives` (after `clock.set`) |
+| | V16 | Future | Listed until the date arrives | `CatalogServiceClassTest#modelRetiringLaterStaysActiveUntilItsRetirementDateArrives` |
 
 ### U5 `BudgetPeriod.start(at)` / `end(at)`
 
@@ -425,6 +429,7 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | `GET` | V3 | — | Active version of each model | `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET /{provider}/{modelId}` | V4 / I3 | Known / unknown | `200` active version / `404` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
 | `GET …/history` | V5 / I4 | Known / unknown | `200` every version, oldest first / `404` | `API#catalogKeepsPriceHistoryAndOnlyAdminsWrite` / `API#catalogListsActiveVersionsAndRejectsUnknownOrInvalidModels` |
+| `retiredAt` | V6 | Past | `201`; left out of `GET`, still returned by `GET /{provider}/{modelId}` and usable for pricing | `API#retiredModelIsPricedButNeverSuggested` |
 | `X-Client-Id` on writes | I5 | Whitespace-only | `400` (not `403`) | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
 | | B7 | 256 characters | `400` (not `403`) | `ClientHeaderEndpointsApiTest#catalogWriteRejectsIdOverLimitInsteadOfForbidding` |
 
@@ -438,7 +443,8 @@ always gives `400 malformed_request`; a field that breaks a validation rule give
 | | B1 | `start == end` | `400` | `API.RangeBoundaries#savingsRejectStartEqualToEnd` |
 | `alternatives[]` | I3 | Entry missing `modelId` | `400 validation_error` | `API#savingsRejectInvalidRanges` |
 | | V2 | Lower tier / too-small window | Listed in `excluded` | `API#savingsRepricesUsageUnderAlternatives` |
-| | V3 | Absent | Every active model compared | `API.RangeBoundaries#savingsWithoutAlternativesComparesEveryActiveModel` |
+| | V3 | Absent | Every active model compared; retired models left out | `API.RangeBoundaries#savingsWithoutAlternativesComparesEveryActiveModel`, `API#retiredModelIsPricedButNeverSuggested` |
+| | V4 | Names a retired model | Listed in `excluded` with reason `retired` | `API#retiredModelIsPricedButNeverSuggested` |
 | `X-Client-Id` | I4 | Whitespace-only | `400` | `ClientHeaderEndpointsApiTest#blankIdIsRejectedOnEveryEndpoint` |
 | | B2 | 255 / 256 characters | `200` / `400` | `ClientHeaderEndpointsApiTest#savingsAcceptIdAtLimitAndRejectIdOverLimit` |
 

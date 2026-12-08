@@ -44,16 +44,17 @@ class CatalogSeederClassTest {
 
   @Test
   void emptyCatalogIsSeededWithVersionOneOfEachSampleModel() {
-    when(repository.count()).thenReturn(0L, 6L);
+    when(repository.count()).thenReturn(0L, 8L);
 
     seeder(true).run(null);
 
     ArgumentCaptor<ModelPrice> saved = ArgumentCaptor.forClass(ModelPrice.class);
-    verify(repository, times(6)).save(saved.capture());
+    verify(repository, times(8)).save(saved.capture());
     List<ModelPrice> prices = saved.getAllValues();
     assertThat(prices).extracting(p -> p.key().toString()).containsExactly(
         "openai/gpt-4o", "openai/gpt-4o-mini", "anthropic/claude-sonnet-4",
-        "anthropic/claude-haiku-3.5", "google/gemini-2.0-flash", "google/gemini-2.5-pro");
+        "anthropic/claude-haiku-3.5", "google/gemini-2.0-flash", "google/gemini-2.5-pro",
+        "anthropic/claude-sonnet-4-6", "anthropic/claude-haiku-4-5");
     assertThat(prices).allSatisfy(p -> {
       assertThat(p.getVersion()).isEqualTo(1);
       assertThat(p.getEffectiveFrom()).isEqualTo(Instant.parse("2025-01-01T00:00:00Z"));
@@ -63,7 +64,7 @@ class CatalogSeederClassTest {
     assertThat(prices.get(0).getInputPricePerMillion()).isEqualByComparingTo("2.50");
     assertThat(prices).extracting(ModelPrice::getRetiredAt).containsExactly(
         null, null, Instant.parse("2026-06-15T00:00:00Z"), Instant.parse("2026-02-19T00:00:00Z"),
-        Instant.parse("2026-06-01T00:00:00Z"), null);
+        Instant.parse("2026-06-01T00:00:00Z"), null, null, null);
   }
 
   @Test

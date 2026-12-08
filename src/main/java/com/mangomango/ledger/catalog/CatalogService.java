@@ -110,6 +110,11 @@ public class CatalogService {
         .toList();
   }
 
+  /** Returns whether {@code price} belongs to a model that is retired now. */
+  public boolean isRetiredNow(ModelPrice price) {
+    return price.isRetiredAt(clock.instant());
+  }
+
   /** Returns the currently active version of one model. */
   @Transactional(readOnly = true)
   public ModelPrice activeModel(ModelKey key) {

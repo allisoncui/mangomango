@@ -54,6 +54,8 @@ public class CatalogSeeder implements ApplicationRunner {
     seed("google", "gemini-2.0-flash", "0.10", "0.40", "0.025", 1_000_000, 2,
         "2026-06-01T00:00:00Z");
     seed("google", "gemini-2.5-pro", "1.25", "10.00", "0.3125", 1_000_000, 4);
+    seed("anthropic", "claude-sonnet-4-6", "3.00", "15.00", "0.30", 1_000_000, 4);
+    seed("anthropic", "claude-haiku-4-5", "1.00", "5.00", "0.10", 200_000, 2);
     LOG.info("Seeded sample model catalog with {} entries", repository.count());
   }
 

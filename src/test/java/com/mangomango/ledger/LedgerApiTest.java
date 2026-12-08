@@ -468,6 +468,14 @@ class LedgerApiTest {
         .statusCode(200)
         .body("alternatives.modelId", hasItem(current))
         .body("alternatives.modelId", not(hasItem(retired)));
+    // Named explicitly, it is reported as excluded instead of being re-priced.
+    as(client).body(Map.of("start", "2026-03-01T00:00:00Z", "end", "2026-04-01T00:00:00Z",
+            "alternatives", List.of(Map.of("provider", "google", "modelId", retired))))
+        .post("/api/v1/savings/analysis").then()
+        .statusCode(200)
+        .body("alternatives", empty())
+        .body("excluded.modelId", contains(retired))
+        .body("excluded.reason", contains("retired"));
   }
 
   @Test

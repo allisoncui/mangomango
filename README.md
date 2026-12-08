@@ -247,14 +247,16 @@ otherwise); any client can read. The seeded sample catalog uses illustrative pri
 To retire a model, add a version with an optional `retiredAt` time. From then on the model is left
 out of `GET /api/v1/catalog`, recommendations and savings analyses, but it stays in the catalog:
 `GET /api/v1/catalog/{provider}/{modelId}` and its history still return it, and usage reported
-against it is still priced. The seed marks the sample models their providers have already retired
-(`claude-sonnet-4`, `claude-haiku-3.5`, `gemini-2.0-flash`) this way.
+against it is still priced. A retired model named explicitly in a savings request is listed in
+`excluded` with reason `retired`. The seed marks the sample models their providers have already
+retired (`claude-sonnet-4`, `claude-haiku-3.5`, `gemini-2.0-flash`) this way, and also seeds their
+current replacements `claude-sonnet-4-6` and `claude-haiku-4-5`.
 
 ### 6. Cost Savings
 
 ```json
 { "start": "2026-10-01T00:00:00Z", "end": "2026-11-01T00:00:00Z", "projectTag": "support-bot",
-  "alternatives": [ { "provider": "google", "modelId": "gemini-2.0-flash" } ] }
+  "alternatives": [ { "provider": "google", "modelId": "gemini-2.5-pro" } ] }
 ```
 
 Omit `alternatives` to compare every catalog model. Re-prices the recorded token volumes under
