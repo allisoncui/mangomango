@@ -499,8 +499,8 @@ to the pull request that completed it. Our mentor and instructor have been invit
 
 ## AI usage
 
-Claude Code and GitHub Copilot assisted with code generation, troubleshooting and deployment
-documentation.
+Claude Code, GitHub Copilot and Gemini (Antigravity) assisted with code generation, troubleshooting,
+Cloud Run/Cloud SQL deployment operations and documentation.
 
 ### How AI-generated code is marked
 
@@ -524,14 +524,18 @@ Checkstyle, JaCoCo and SpotBugs tool output rather than written code, except
 [`reports/static-analysis/README.md`](reports/static-analysis/README.md), which was drafted with AI
 help and carries the header comment.
 
-The Cloud Run Dockerfile and deployment guide were prepared with GitHub Copilot assistance; new
-files include an AI attribution comment where their formats support comments.
+GitHub Copilot co-authored the nanosecond-timestamp fix (#14), the E2E checklist (#15), the
+iteration 1 reports and the Cloud Run setup (#18, #20); those commits carry a Copilot
+`Co-authored-by` trailer. New files from that work (`Dockerfile`, `.dockerignore`,
+[`docs/cloud-run.md`](docs/cloud-run.md)) carry a `Generated using GitHub Copilot.` header comment.
 
 ### Token usage
 
 On average across the 2 iterations, each person used approximately 76.9 million tokens with Claude Code (Claude Opus 5.5),
 including 73.4 million cached input tokens and 397,923 output tokens, with an estimated total of
 384 million tokens across the five-person team.
+
+Copilot does not report token usage per user, and Gemini (Antigravity) browser/Cloud Shell session token usage was not exported, so no token total is reported for those tools.
 
 ### Prompts
 
@@ -552,3 +556,11 @@ throughout the development process, as well as the files affected by the changes
 | Static analysis with SpotBugs | "Add SpotBugs with the FindSecBugs plugin to the service build at the strictest default settings and save the first report. Fix the real bugs it finds without changing API behavior; exclude only false positives, with a written reason for each. Re-run and save the after report, add tests for the fixes, and run it in CI." | Adds SpotBugs + FindSecBugs to `mvn verify`; makes record collections defensive copies; strips CR/LF from webhook failure logs; excludes Spring-injection and endpoint-marker findings with reasons; saves before (59) / after (0) reports. | `pom.xml`; `spotbugs-exclude.xml`; `.github/workflows/ci.yml`; ten record classes; `HttpWebhookNotifier.java`; `HttpWebhookNotifierTest.java`; `RecordCopiesTest.java`; `reports/static-analysis/` |
 | Class and integration tests | "Add class tests for each main class, plus integration tests against a real database, using embedded PostgreSQL so no Docker is needed. Run them in CI and document each in docs/TESTING.md. Record bugs found instead of fixing them." | Adds class tests, internal integration tests and embedded-PostgreSQL integration tests with shared test support, and writes `TESTING.md`. Finds the timestamp-precision bug fixed in #14. | `*ClassTest.java`; `integration/`; `support/`; `pom.xml`; `docs/TESTING.md` |
 | Equivalence partitions and boundary tests | "For every service unit and API endpoint, list the valid and invalid equivalence partitions and the boundaries at, below and above each limit, and map each to the tests that target it, marking untested partitions as gaps. Then add unit and API tests for the gaps, grouped with the existing fixtures, and record any bugs they find without fixing service code." | Writes the partition catalog; adds boundary unit tests and `@Nested` parameterized API tests; finds that a 256-character client ID returns `409` instead of `400` (test disabled until #17 fixed it, then enabled). | `docs/PARTITIONS.md`; `README.md`; `LedgerApiTest.java`; `UsageServiceTest`, `BudgetServiceTest`, `BudgetPeriodTest`, `CatalogServiceTest`, `CostCalculatorTest`, `RecommendationServiceTest`, `SavingsServiceTest`, `MoneyTest` |
+| Client instance identity | "Let one client ID report from several running copies of a program. Add an optional `X-Client-Instance` header that is stored with each usage record, a metrics filter and a `groupBy=INSTANCE` option, and an `--instance` flag in the CLI. Keep existing calls without the header working unchanged, and add API tests for simultaneous instances." | Records the reporting instance with each call; metrics can filter and group by instance; the CLI gains `--instance`. | `ClientHeader.java`; `UsageController`, `UsageEvent`, `UsageService`; `MetricsController`, `MetricsQuery`, `MetricsService`, `GroupBy`; `clients/usage-cli/`; `LedgerApiTest`, `ClientHeaderTest`, `MetricsServiceTest`, `UsageServiceTest`; `docs/e2e-checklist.md` |
+| Reject over-long client IDs (F1) | "A 256-character `X-Client-Id` returns `409` instead of `400`. Validate the header length in one place and return a `400` validation error, with tests at 255 and 256 characters." | Adds the 255-character limit to `ClientHeader` and uses it in the usage and budget controllers. | `ClientHeader.java`; `BudgetController`, `BudgetRule`, `UsageEvent`; `ClientHeaderTest`, `LedgerApiTest` |
+| Client ID check on every endpoint | "Apply the same client ID rule (trimmed, not blank, at most 255 characters) to the metrics, recommendation, savings and catalog controllers using the existing ClientHeader helper, and add API tests for 255, 256 and blank IDs on each. Don't change any other behaviour." | Rejects invalid client IDs with `400` on every endpoint, not just usage and budgets. | `MetricsController`, `RecommendationController`, `SavingsController`, `CatalogController`; `ClientHeaderEndpointsApiTest.java` |
+| Extend usage-cli to more endpoints | "Extend the usage-cli report to also call the budgets and savings analysis endpoints for the same client and month. Keep the command the same, add Budgets and Savings sections, and if one of the new calls fails, still print the rest of the report. Add tests with the stub server and update the client README and E2E checklist." | Adds Budgets and Savings opportunities sections; the CLI now uses three operations and still prints the report when one section fails. | `clients/usage-cli/` (`MetricsClient`, `ReportFormatter`, `UsageReportCli`, `BudgetDto`, `SavingsDto`, tests); `README.md`; `docs/e2e-checklist.md` |
+| Replace retired catalog model | "`gemini-1.5-pro` in the sample catalog has been retired. Replace it with a current Gemini Pro model at its published prices and update the seeder tests." | Swaps in `gemini-2.5-pro` with its current prices and context window. | `CatalogSeeder.java`; seeder tests |
+| Cloud Run deployment (GitHub Copilot) | "Prepare this Spring Boot service for a private Cloud Run deployment backed by Cloud SQL PostgreSQL: a Dockerfile, a step-by-step deployment guide with secrets in Secret Manager, and instructions for the team and mentor to call the private service through the gcloud proxy. Don't commit any credentials." | Adds the Dockerfile and deployment guide, then the live service URL and the IAM roles (`run.invoker`, `run.viewer`) needed to use it. | `Dockerfile`; `.dockerignore`; `docs/cloud-run.md`; `README.md`; `clients/usage-cli/README.md`; `docs/e2e-checklist.md` |
+| Cloud Run rollout and catalog reseed (Google Cloud Platform / Gemini) | "Check Google Cloud Console (`mangomango-516720`) to verify Cloud SQL (`ledger-db`) and Cloud Run (`mangomango-ledger` in `us-east1`), update `mangomango-ledger` to the latest Artifact Registry image (`ac57d17090c9059cc7bc9bbef4f10c62bb909a8d`), delete stale rows from `model_price` in `ledger-db`, force a reseed revision, and verify `/api/v1/catalog` via `gcloud run services proxy` without exposing secrets." | Inspects `ledger-db` and `mangomango-ledger` in Cloud Console and Cloud Shell; updates Cloud Run from `2dd762138f30f59c49040679044076e1b22711cf` to `ac57d17090c9059cc7bc9bbef4f10c62bb909a8d` (`mangomango-ledger-00003-vpg`); deletes the 6 stale `model_price` rows via `cloud-sql-proxy` + `psql`; forces a reseed revision (`mangomango-ledger-00004-tf6` via `CATALOG_RESEED`); verifies `/api/v1/catalog` returns `gemini-2.5-pro` via `gcloud run services proxy`. | No repository files (live Cloud Run service `mangomango-ledger` and Cloud SQL `ledger-db`) |
+| Iteration 2 and CI reports | "Regenerate the Checkstyle, PMD, SpotBugs and JaCoCo reports for the current code, and write a script that saves a GitHub Actions run (summary, log and artifacts) into reports/ci/. Update the README reports section to match." | Refreshes all reports and adds `save-ci-report.sh` with two saved CI runs. | `reports/`; `scripts/save-ci-report.sh`; `README.md` |
