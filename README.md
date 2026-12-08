@@ -459,8 +459,8 @@ to the pull request that completed it. Our mentor and instructor have been invit
 
 ## AI usage
 
-Claude Code and GitHub Copilot assisted with code generation, troubleshooting and deployment
-documentation.
+Claude Code, GitHub Copilot and Gemini (Antigravity) assisted with code generation, troubleshooting,
+Cloud Run/Cloud SQL deployment operations and documentation.
 
 ### How AI-generated code is marked
 
@@ -495,7 +495,7 @@ On average across the 2 iterations, each person used approximately 76.9 million 
 including 73.4 million cached input tokens and 397,923 output tokens, with an estimated total of
 384 million tokens across the five-person team.
 
-Copilot does not report token usage per user, so no Copilot token total is available.
+Copilot does not report token usage per user, and Gemini (Antigravity) browser/Cloud Shell session token usage was not exported, so no token total is reported for those tools.
 
 ### Prompts
 
@@ -522,4 +522,5 @@ throughout the development process, as well as the files affected by the changes
 | Extend usage-cli to more endpoints | "Extend the usage-cli report to also call the budgets and savings analysis endpoints for the same client and month. Keep the command the same, add Budgets and Savings sections, and if one of the new calls fails, still print the rest of the report. Add tests with the stub server and update the client README and E2E checklist." | Adds Budgets and Savings opportunities sections; the CLI now uses three operations and still prints the report when one section fails. | `clients/usage-cli/` (`MetricsClient`, `ReportFormatter`, `UsageReportCli`, `BudgetDto`, `SavingsDto`, tests); `README.md`; `docs/e2e-checklist.md` |
 | Replace retired catalog model | "`gemini-1.5-pro` in the sample catalog has been retired. Replace it with a current Gemini Pro model at its published prices and update the seeder tests." | Swaps in `gemini-2.5-pro` with its current prices and context window. | `CatalogSeeder.java`; seeder tests |
 | Cloud Run deployment (GitHub Copilot) | "Prepare this Spring Boot service for a private Cloud Run deployment backed by Cloud SQL PostgreSQL: a Dockerfile, a step-by-step deployment guide with secrets in Secret Manager, and instructions for the team and mentor to call the private service through the gcloud proxy. Don't commit any credentials." | Adds the Dockerfile and deployment guide, then the live service URL and the IAM roles (`run.invoker`, `run.viewer`) needed to use it. | `Dockerfile`; `.dockerignore`; `docs/cloud-run.md`; `README.md`; `clients/usage-cli/README.md`; `docs/e2e-checklist.md` |
+| Cloud Run rollout and catalog reseed (Google Cloud Platform / Gemini) | "Check Google Cloud Console (`mangomango-516720`) to verify Cloud SQL (`ledger-db`) and Cloud Run (`mangomango-ledger` in `us-east1`), update `mangomango-ledger` to the latest Artifact Registry image (`ac57d17090c9059cc7bc9bbef4f10c62bb909a8d`), delete stale rows from `model_price` in `ledger-db`, force a reseed revision, and verify `/api/v1/catalog` via `gcloud run services proxy` without exposing secrets." | Inspects `ledger-db` and `mangomango-ledger` in Cloud Console and Cloud Shell; updates Cloud Run from `2dd762138f30f59c49040679044076e1b22711cf` to `ac57d17090c9059cc7bc9bbef4f10c62bb909a8d` (`mangomango-ledger-00003-vpg`); deletes the 6 stale `model_price` rows via `cloud-sql-proxy` + `psql`; forces a reseed revision (`mangomango-ledger-00004-tf6` via `CATALOG_RESEED`); verifies `/api/v1/catalog` returns `gemini-2.5-pro` via `gcloud run services proxy`. | No repository files (live Cloud Run service `mangomango-ledger` and Cloud SQL `ledger-db`) |
 | Iteration 2 and CI reports | "Regenerate the Checkstyle, PMD, SpotBugs and JaCoCo reports for the current code, and write a script that saves a GitHub Actions run (summary, log and artifacts) into reports/ci/. Update the README reports section to match." | Refreshes all reports and adds `save-ci-report.sh` with two saved CI runs. | `reports/`; `scripts/save-ci-report.sh`; `README.md` |
