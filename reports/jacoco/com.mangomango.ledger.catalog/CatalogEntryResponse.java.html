@@ -18,8 +18,9 @@ import java.time.Instant;
  * @param contextWindow maximum tokens per request
  * @param capabilityTier 1 (basic) to 5 (frontier)
  * @param effectiveDate when this version starts applying
+ * @param retiredAt when the provider retired the model, or null while it is current
  */
-<span class="fc" id="L22">public record CatalogEntryResponse(</span>
+<span class="fc" id="L23">public record CatalogEntryResponse(</span>
     Long entryId,
     String provider,
     String modelId,
@@ -29,21 +30,23 @@ import java.time.Instant;
     BigDecimal cachedInputPricePerMillion,
     int contextWindow,
     int capabilityTier,
-    Instant effectiveDate) {
+    Instant effectiveDate,
+    Instant retiredAt) {
 
   /** Converts an entity to its response form. */
   public static CatalogEntryResponse from(ModelPrice p) {
-<span class="fc" id="L36">    return new CatalogEntryResponse(</span>
-<span class="fc" id="L37">        p.getId(),</span>
-<span class="fc" id="L38">        p.getProvider(),</span>
-<span class="fc" id="L39">        p.getModelId(),</span>
-<span class="fc" id="L40">        p.getVersion(),</span>
-<span class="fc" id="L41">        p.getInputPricePerMillion(),</span>
-<span class="fc" id="L42">        p.getOutputPricePerMillion(),</span>
-<span class="fc" id="L43">        p.getCachedInputPricePerMillion(),</span>
-<span class="fc" id="L44">        p.getContextWindow(),</span>
-<span class="fc" id="L45">        p.getCapabilityTier(),</span>
-<span class="fc" id="L46">        p.getEffectiveFrom());</span>
+<span class="fc" id="L38">    return new CatalogEntryResponse(</span>
+<span class="fc" id="L39">        p.getId(),</span>
+<span class="fc" id="L40">        p.getProvider(),</span>
+<span class="fc" id="L41">        p.getModelId(),</span>
+<span class="fc" id="L42">        p.getVersion(),</span>
+<span class="fc" id="L43">        p.getInputPricePerMillion(),</span>
+<span class="fc" id="L44">        p.getOutputPricePerMillion(),</span>
+<span class="fc" id="L45">        p.getCachedInputPricePerMillion(),</span>
+<span class="fc" id="L46">        p.getContextWindow(),</span>
+<span class="fc" id="L47">        p.getCapabilityTier(),</span>
+<span class="fc" id="L48">        p.getEffectiveFrom(),</span>
+<span class="fc" id="L49">        p.getRetiredAt());</span>
   }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
