@@ -21,8 +21,10 @@ import java.time.Instant;
  * @param contextWindow maximum tokens per request
  * @param capabilityTier 1 (basic) to 5 (frontier)
  * @param effectiveDate when this price starts applying; defaults to now
+ * @param retiredAt optional time the provider retired the model; from then on it is left out of
+ *     the catalog listing, recommendations and savings analyses, but recorded usage is still priced
  */
-<span class="fc" id="L25">public record CatalogEntryRequest(</span>
+<span class="fc" id="L27">public record CatalogEntryRequest(</span>
     @NotBlank String provider,
     @NotBlank String modelId,
     @NotNull @DecimalMin(&quot;0.0&quot;) BigDecimal inputPricePerMillion,
@@ -30,5 +32,21 @@ import java.time.Instant;
     @DecimalMin(&quot;0.0&quot;) BigDecimal cachedInputPricePerMillion,
     @Min(1) int contextWindow,
     @Min(1) @Max(5) int capabilityTier,
-    Instant effectiveDate) {}
+    Instant effectiveDate,
+    Instant retiredAt) {
+
+  /** Creates a request for a current (not retired) model. */
+  public CatalogEntryRequest(
+      String provider,
+      String modelId,
+      BigDecimal inputPricePerMillion,
+      BigDecimal outputPricePerMillion,
+      BigDecimal cachedInputPricePerMillion,
+      int contextWindow,
+      int capabilityTier,
+      Instant effectiveDate) {
+<span class="fc" id="L48">    this(provider, modelId, inputPricePerMillion, outputPricePerMillion,</span>
+        cachedInputPricePerMillion, contextWindow, capabilityTier, effectiveDate, null);
+<span class="fc" id="L50">  }</span>
+}
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

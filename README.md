@@ -158,14 +158,14 @@ For a manual end-to-end check of the HTTP service and usage CLI together, see th
 ### Reports
 
 Generated from the second-iteration code with `mvn clean verify checkstyle:checkstyle`
-(441 tests, 0 failures, 0 skipped):
+(445 tests, 0 failures, 0 skipped):
 
 - **Checkstyle** (Google Java Style, main + test code): **0 violations**.
   Report: [`reports/checkstyle-result.xml`](reports/checkstyle-result.xml).
 - **PMD** (default Maven ruleset): **0 violations**. Report: [`reports/pmd-result.xml`](reports/pmd-result.xml).
 - **SpotBugs + FindSecBugs**: **0 bugs**. Report: [`reports/spotbugs-result.xml`](reports/spotbugs-result.xml);
   before/after reports in [`reports/static-analysis/`](reports/static-analysis/README.md).
-- **Branch coverage (JaCoCo): 95.0%** (267 of 281 branches); 942 of 945 lines (99.7%).
+- **Branch coverage (JaCoCo): 95.2%** (277 of 291 branches); 961 of 964 lines (99.7%).
   Report: [`reports/jacoco/index.html`](reports/jacoco/index.html) (also `jacoco.csv` / `jacoco.xml`).
   The first iteration's release (`t2-iteration-1`) had 86.1% (217 of 252).
 
