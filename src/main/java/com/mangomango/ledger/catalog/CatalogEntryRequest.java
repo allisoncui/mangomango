@@ -21,6 +21,8 @@ import java.time.Instant;
  * @param contextWindow maximum tokens per request
  * @param capabilityTier 1 (basic) to 5 (frontier)
  * @param effectiveDate when this price starts applying; defaults to now
+ * @param retiredAt optional time the provider retired the model; from then on it is left out of
+ *     the catalog listing, recommendations and savings analyses, but recorded usage is still priced
  */
 public record CatalogEntryRequest(
     @NotBlank String provider,
@@ -30,4 +32,20 @@ public record CatalogEntryRequest(
     @DecimalMin("0.0") BigDecimal cachedInputPricePerMillion,
     @Min(1) int contextWindow,
     @Min(1) @Max(5) int capabilityTier,
-    Instant effectiveDate) {}
+    Instant effectiveDate,
+    Instant retiredAt) {
+
+  /** Creates a request for a current (not retired) model. */
+  public CatalogEntryRequest(
+      String provider,
+      String modelId,
+      BigDecimal inputPricePerMillion,
+      BigDecimal outputPricePerMillion,
+      BigDecimal cachedInputPricePerMillion,
+      int contextWindow,
+      int capabilityTier,
+      Instant effectiveDate) {
+    this(provider, modelId, inputPricePerMillion, outputPricePerMillion,
+        cachedInputPricePerMillion, contextWindow, capabilityTier, effectiveDate, null);
+  }
+}

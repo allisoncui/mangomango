@@ -58,7 +58,8 @@ public class CatalogService {
                 request.contextWindow(),
                 request.capabilityTier(),
                 request.effectiveDate() == null ? now : request.effectiveDate(),
-                now));
+                now,
+                request.retiredAt()));
     CatalogEntryResponse active =
         priceAt(key, now).map(CatalogEntryResponse::from).orElse(null);
     return new CatalogWriteResponse(CatalogEntryResponse.from(saved), active);
@@ -93,7 +94,11 @@ public class CatalogService {
             key.provider(), key.modelId()));
   }
 
-  /** Returns the currently active version of every model that has one. */
+  /**
+   * Returns the currently active version of every model that has one and is not retired. This is
+   * the candidate list for recommendations and savings analyses, so retired models are never
+   * suggested; their prices stay available through {@link #priceAt} for recorded usage.
+   */
   @Transactional(readOnly = true)
   public List<ModelPrice> activeModels() {
     Instant now = clock.instant();
@@ -101,6 +106,7 @@ public class CatalogService {
         .sorted(Comparator.comparing(ModelKey::provider).thenComparing(ModelKey::modelId))
         .map(k -> priceAt(k, now))
         .flatMap(Optional::stream)
+        .filter(p -> !p.isRetiredAt(now))
         .toList();
   }
 

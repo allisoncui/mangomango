@@ -17,9 +17,10 @@ import org.springframework.stereotype.Component;
  * prices are illustrative, not authoritative; administrators should maintain real prices through
  * the catalog API.
  *
- * <p>Models here should be ones a client could actually call today. There is no way to remove a
- * model once it is seeded — the catalog API only adds versions — so a retired model would stay in
- * recommendations and savings analyses until the database is rebuilt.
+ * <p>Models the provider has retired are seeded with their retirement date: they stay in the
+ * catalog so usage recorded against them can still be priced, but recommendations and savings
+ * analyses skip them. To retire a model later, an administrator adds a version with
+ * {@code retiredAt} set through the catalog API.
  */
 @Component
 public class CatalogSeeder implements ApplicationRunner {
@@ -46,15 +47,23 @@ public class CatalogSeeder implements ApplicationRunner {
     }
     seed("openai", "gpt-4o", "2.50", "10.00", "1.25", 128_000, 4);
     seed("openai", "gpt-4o-mini", "0.15", "0.60", "0.075", 128_000, 2);
-    seed("anthropic", "claude-sonnet-4", "3.00", "15.00", "0.30", 200_000, 4);
-    seed("anthropic", "claude-haiku-3.5", "0.80", "4.00", "0.08", 200_000, 2);
-    seed("google", "gemini-2.0-flash", "0.10", "0.40", "0.025", 1_000_000, 2);
+    seed("anthropic", "claude-sonnet-4", "3.00", "15.00", "0.30", 200_000, 4,
+        "2026-06-15T00:00:00Z");
+    seed("anthropic", "claude-haiku-3.5", "0.80", "4.00", "0.08", 200_000, 2,
+        "2026-02-19T00:00:00Z");
+    seed("google", "gemini-2.0-flash", "0.10", "0.40", "0.025", 1_000_000, 2,
+        "2026-06-01T00:00:00Z");
     seed("google", "gemini-2.5-pro", "1.25", "10.00", "0.3125", 1_000_000, 4);
     LOG.info("Seeded sample model catalog with {} entries", repository.count());
   }
 
   private void seed(String provider, String model, String in, String out, String cached,
       int contextWindow, int tier) {
+    seed(provider, model, in, out, cached, contextWindow, tier, null);
+  }
+
+  private void seed(String provider, String model, String in, String out, String cached,
+      int contextWindow, int tier, String retiredAt) {
     repository.save(
         new ModelPrice(
             provider,
@@ -66,6 +75,7 @@ public class CatalogSeeder implements ApplicationRunner {
             contextWindow,
             tier,
             SEED_EFFECTIVE_FROM,
-            clock.instant()));
+            clock.instant(),
+            retiredAt == null ? null : Instant.parse(retiredAt)));
   }
 }

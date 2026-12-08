@@ -58,10 +58,14 @@ public class ModelPrice {
   @Column(nullable = false)
   private Instant createdAt;
 
+  /** When the provider retired the model, or null while it is current. */
+  @Column(name = "retired_at")
+  private Instant retiredAt;
+
   /** Required by JPA. */
   protected ModelPrice() {}
 
-  /** Creates a new pricing version; {@code provider} and {@code modelId} must be normalized. */
+  /** Creates a current (not retired) pricing version. */
   public ModelPrice(
       String provider,
       String modelId,
@@ -73,6 +77,26 @@ public class ModelPrice {
       int capabilityTier,
       Instant effectiveFrom,
       Instant createdAt) {
+    this(provider, modelId, version, inputPricePerMillion, outputPricePerMillion,
+        cachedInputPricePerMillion, contextWindow, capabilityTier, effectiveFrom, createdAt, null);
+  }
+
+  /**
+   * Creates a new pricing version; {@code provider} and {@code modelId} must be normalized.
+   * {@code retiredAt} is when the provider retired the model, or null while it is current.
+   */
+  public ModelPrice(
+      String provider,
+      String modelId,
+      int version,
+      BigDecimal inputPricePerMillion,
+      BigDecimal outputPricePerMillion,
+      BigDecimal cachedInputPricePerMillion,
+      int contextWindow,
+      int capabilityTier,
+      Instant effectiveFrom,
+      Instant createdAt,
+      Instant retiredAt) {
     this.provider = provider;
     this.modelId = modelId;
     this.version = version;
@@ -83,6 +107,7 @@ public class ModelPrice {
     this.capabilityTier = capabilityTier;
     this.effectiveFrom = effectiveFrom;
     this.createdAt = createdAt;
+    this.retiredAt = retiredAt;
   }
 
   public Long getId() {
@@ -132,6 +157,15 @@ public class ModelPrice {
 
   public Instant getCreatedAt() {
     return createdAt;
+  }
+
+  public Instant getRetiredAt() {
+    return retiredAt;
+  }
+
+  /** Returns whether the model is retired at {@code at}. */
+  public boolean isRetiredAt(Instant at) {
+    return retiredAt != null && !retiredAt.isAfter(at);
   }
 
   /** Returns the normalized provider and model identity. */

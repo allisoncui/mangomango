@@ -61,6 +61,9 @@ class CatalogSeederClassTest {
       assertThat(p.getCachedInputPricePerMillion()).isNotNull();
     });
     assertThat(prices.get(0).getInputPricePerMillion()).isEqualByComparingTo("2.50");
+    assertThat(prices).extracting(ModelPrice::getRetiredAt).containsExactly(
+        null, null, Instant.parse("2026-06-15T00:00:00Z"), Instant.parse("2026-02-19T00:00:00Z"),
+        Instant.parse("2026-06-01T00:00:00Z"), null);
   }
 
   @Test

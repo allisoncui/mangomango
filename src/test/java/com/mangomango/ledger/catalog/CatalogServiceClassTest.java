@@ -35,6 +35,7 @@ class CatalogServiceClassTest {
   private static final Instant NOW = Instant.parse("2026-10-15T12:00:00Z");
   private static final Instant PAST = Instant.parse("2025-01-01T00:00:00Z");
   private static final Instant NEXT_MONTH = Instant.parse("2026-11-01T00:00:00Z");
+  private static final Instant RETIRED = Instant.parse("2026-06-15T00:00:00Z");
   private static final ModelKey GPT = ModelKey.of("openai", "gpt-4o");
 
   private final List<ModelPrice> rows = new ArrayList<>();
@@ -152,6 +153,33 @@ class CatalogServiceClassTest {
         .isInstanceOf(ValidationException.class);
 
     assertThat(rows).isEmpty();
+    assertThat(service.activeModels()).isEmpty();
+  }
+
+  @Test
+  void retiredModelIsLeftOutOfActiveModelsButStillPricesUsage() {
+    add("admin", "openai", "gpt-4o", "2.50", PAST);
+    CatalogWriteResponse written = service.addVersion("admin", new CatalogEntryRequest(
+        "anthropic", "claude-sonnet-4", new BigDecimal("3.00"), BigDecimal.TEN, null, 200_000, 4,
+        PAST, RETIRED));
+
+    assertThat(written.stored().retiredAt()).isEqualTo(RETIRED);
+    assertThat(service.activeModels()).extracting(ModelPrice::key).containsExactly(GPT);
+    ModelKey claude = ModelKey.of("anthropic", "claude-sonnet-4");
+    assertThat(service.priceAt(claude, NOW)).get().extracting(ModelPrice::getVersion)
+        .isEqualTo(1);
+    assertThat(service.activeModel(claude).getRetiredAt()).isEqualTo(RETIRED);
+  }
+
+  @Test
+  void modelRetiringLaterStaysActiveUntilItsRetirementDate() {
+    service.addVersion("admin", new CatalogEntryRequest("openai", "gpt-4o",
+        new BigDecimal("2.50"), BigDecimal.TEN, null, 128_000, 4, PAST, NEXT_MONTH));
+
+    assertThat(service.activeModels()).extracting(ModelPrice::key).containsExactly(GPT);
+
+    clock.set(NEXT_MONTH);
+
     assertThat(service.activeModels()).isEmpty();
   }
 

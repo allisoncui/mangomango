@@ -10,6 +10,7 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.timeout;
@@ -419,6 +420,54 @@ class LedgerApiTest {
         .body("recommended", notNullValue())
         .body("recommended.scoreBreakdown.cost", notNullValue())
         .body("weights.cost", notNullValue());
+  }
+
+  @Test
+  void retiredModelIsPricedButNeverSuggested() {
+    Instant past = Instant.parse("2025-01-01T00:00:00Z");
+    final String current = addModel("openai", "current", "2.00", "2.00", 1_000_000, 3, past);
+    String retired = "retired-" + suffix;
+    Map<String, Object> model = new HashMap<>();
+    model.put("provider", "google");
+    model.put("modelId", retired);
+    model.put("inputPricePerMillion", "0.01");
+    model.put("outputPricePerMillion", "0.01");
+    model.put("contextWindow", 1_000_000);
+    model.put("capabilityTier", 3);
+    model.put("effectiveDate", past.toString());
+    model.put("retiredAt", "2026-01-01T00:00:00Z");
+    as("admin").body(model).post("/api/v1/catalog").then()
+        .statusCode(201)
+        .body("stored.retiredAt", equalTo("2026-01-01T00:00:00Z"));
+
+    // Still in the catalog for lookups and pricing, but not listed as a current model.
+    given().get("/api/v1/catalog").then()
+        .statusCode(200)
+        .body("modelId", not(hasItem(retired)));
+    given().get("/api/v1/catalog/google/{m}", retired).then()
+        .statusCode(200)
+        .body("retiredAt", equalTo("2026-01-01T00:00:00Z"));
+    as(client).body(usage("google", retired, 1_000_000, 0,
+            Instant.parse("2025-06-01T00:00:00Z"), 100, "SUCCESS", null))
+        .post("/api/v1/usage").then()
+        .statusCode(201)
+        .body("pricingVersion", equalTo(1));
+
+    // Never suggested, even though it is by far the cheapest tier-3 model.
+    as(client).body(Map.of("estimatedPromptTokens", 2000, "minCapabilityTier", 3,
+            "optimizeFor", "LOWEST_COST"))
+        .post("/api/v1/recommendations").then()
+        .statusCode(200)
+        .body("rankedOptions.modelId", not(hasItem(retired)))
+        .body("excluded.modelId", not(hasItem(retired)));
+    as(client).body(usage("openai", current, 500_000, 0,
+            Instant.parse("2026-03-05T00:00:00Z"), 100, "SUCCESS", null))
+        .post("/api/v1/usage").then().statusCode(201);
+    as(client).body(Map.of("start", "2026-03-01T00:00:00Z", "end", "2026-04-01T00:00:00Z"))
+        .post("/api/v1/savings/analysis").then()
+        .statusCode(200)
+        .body("alternatives.modelId", hasItem(current))
+        .body("alternatives.modelId", not(hasItem(retired)));
   }
 
   @Test

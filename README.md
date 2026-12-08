@@ -87,7 +87,7 @@ seconds while Spring Boot and Cloud SQL initialize; send one warm-up request bef
 ### Testing
 
 The whole suite runs push-button through **Maven Surefire** (3.5.4, inherited from the
-`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 441 unit, API, class and
+`spring-boot-starter-parent` in [`pom.xml`](pom.xml)): `mvn test` runs all 445 unit, API, class and
 integration tests in one command, and `mvn test -Dtest=<ClassName>` runs a single class.
 
 | What | Tool | Where |
@@ -243,6 +243,12 @@ service POSTs a JSON alert to `callbackUrl` after the record is committed.
 
 Each write adds a new version and never overwrites earlier prices. Admin clients only (`403`
 otherwise); any client can read. The seeded sample catalog uses illustrative prices.
+
+To retire a model, add a version with an optional `retiredAt` time. From then on the model is left
+out of `GET /api/v1/catalog`, recommendations and savings analyses, but it stays in the catalog:
+`GET /api/v1/catalog/{provider}/{modelId}` and its history still return it, and usage reported
+against it is still priced. The seed marks the sample models their providers have already retired
+(`claude-sonnet-4`, `claude-haiku-3.5`, `gemini-2.0-flash`) this way.
 
 ### 6. Cost Savings
 
